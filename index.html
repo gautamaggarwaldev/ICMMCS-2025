@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>ICMMCS 2025</title>
+	<meta name="description"
+		content="Join us at ICMMCS 2025 on 10th November 2025
+Majan University College for a transformative conference exploring the latest advancements in mathematics, management, and computer science.">
+	<meta property="og:image" content="assets/img/sponsors_log/3.png" />
+	<meta property="og:title" content="ICMMCS 2025" />
+	<meta property="og:description"
+		content="Join us at ICMMCS 2025 on 10th November 2025
+Majan University College for a transformative conference exploring the latest advancements in mathematics, management, and computer science." />
+	<meta property="og:url" content="https://www.icmmcs.org/index.html" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="ICMMCS 2025" />
+	<meta name="twitter:description"
+		content="Join us at ICMMCS 2025 on 10th November 2025
+Majan University College for a transformative conference exploring the latest advancements in mathematics, management, and computer science." />
+	<meta name="twitter:image" content="assets/img/sponsors_logo/3.png" />
+
+	<!--=====FAB ICON=======-->
+	<link rel="shortcut icon" href="assets/img/sponsors_logo/favicon.png" />
+
+	<!--===== CSS LINK =======-->
+	<link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css" />
+	<link rel="stylesheet" href="assets/css/vendor/aos.css" />
+	<link rel="stylesheet" href="assets/css/vendor/fontawesome.css" />
+	<link rel="stylesheet" href="assets/css/vendor/magnific-popup.css" />
+	<link rel="stylesheet" href="assets/css/vendor/mobile.css" />
+	<link rel="stylesheet" href="assets/css/vendor/owlcarousel.min.css" />
+	<link rel="stylesheet" href="assets/css/vendor/sidebar.css" />
+	<link rel="stylesheet" href="assets/css/vendor/slick-slider.css" />
+	<link rel="stylesheet" href="assets/css/vendor/nice-select.css" />
+	<link rel="stylesheet" href="assets/css/vendor/odometer.css" />
+	<link rel="stylesheet" href="assets/css/main.css" />
+
+	<style>
+		.image-container {
+			overflow: hidden;
+			border-radius: 10px;
+			height: 250px;
+		}
+
+		.image-container img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			transition: transform 0.5s ease;
+		}
+
+		.image-container:hover img {
+			transform: scale(1.1);
+		}
+
+		.custom-card {
+			border: none;
+			background: transparent;
+			transition: transform 0.3s ease;
+		}
+
+		.custom-card:hover {
+			transform: translateY(-10px);
+		}
+
+		.section-content {
+			max-width: 800px;
+			margin: 0 auto;
+		}
+
+		.white-box {
+			background: white;
+			border-radius: 15px;
+			padding: 3rem;
+			box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+		}
+
+		.fade-in-up {
+			opacity: 0;
+			transform: translateY(20px);
+			transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+		}
+
+		.fade-in-up.visible {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+		.hover-float {
+			transition: transform 0.3s ease;
+		}
+
+		.hover-float:hover {
+			transform: translateY(-5px);
+		}
+
+		.pulse {
+			animation: pulse 2s infinite;
+		}
+
+		.image-placeholder {
+			min-height: 400px;
+			border-radius: 8px;
+			overflow: hidden;
+			animation: fadeIn 1s ease-out;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.image-placeholder img {
+			max-height: 800px;
+			border-radius: 8px;
+		}
+
+		.content {
+			padding: 1rem;
+			display: flex;
+			flex-direction: column;
+		}
+
+		h1 {
+			font-size: 2.5rem;
+			margin-bottom: 2rem;
+			animation: slideDown 0.8s ease-out;
+		}
+
+		.timeline {
+			position: relative;
+			margin-left: 2rem;
+		}
+
+		.timeline::before {
+			content: '';
+			position: absolute;
+			left: 0;
+			top: 0;
+			height: 100%;
+			width: 2px;
+			background: #e0e0e0;
+			transform-origin: top;
+			animation: growLine 1.5s ease-out;
+		}
+
+		.step {
+			position: relative;
+			margin-bottom: 2.5rem;
+			padding-left: 2rem;
+			opacity: 0;
+			animation: fadeSlideIn 0.5s ease-out forwards;
+		}
+
+		.step:nth-child(2) {
+			animation-delay: 0.2s;
+		}
+
+		.step:nth-child(3) {
+			animation-delay: 0.4s;
+		}
+
+		.step:nth-child(4) {
+			animation-delay: 0.6s;
+		}
+
+		.step-number {
+			position: absolute;
+			left: -2.5rem;
+			top: 0;
+			width: 2rem;
+			height: 2rem;
+			background: white;
+			border: 2px solid #007bff;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-weight: bold;
+			color: #007bff;
+		}
+
+		.step h3 {
+			margin: 0;
+			color: #007bff;
+			font-size: 1.2rem;
+		}
+
+		.step p {
+			margin: 0.5rem 0 0;
+			color: #666;
+		}
+
+		.award {
+			position: absolute;
+			right: 1rem;
+			top: 4rem;
+			width: 250px;
+			height: 250px;
+			background: url('assets/img/all-images/others/award.png') no-repeat center;
+			background-size: contain;
+			animation: rotate360 1s ease-out;
+		}
+
+		@keyframes fadeIn {
+			from {
+				opacity: 0;
+			}
+
+			to {
+				opacity: 1;
+			}
+		}
+
+		@keyframes slideDown {
+			from {
+				opacity: 0;
+				transform: translateY(-20px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		@keyframes growLine {
+			from {
+				transform: scaleY(0);
+			}
+
+			to {
+				transform: scaleY(1);
+			}
+		}
+
+		@keyframes fadeSlideIn {
+			from {
+				opacity: 0;
+				transform: translateX(-20px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateX(0);
+			}
+		}
+
+		@keyframes rotate360 {
+			from {
+				transform: rotate(0deg);
+			}
+
+			to {
+				transform: rotate(360deg);
+			}
+		}
+
+		@media (max-width: 768px) {
+			.container {
+				flex-direction: column;
+			}
+
+			.image-placeholder {
+				min-height: 200px;
+			}
+
+			.award {
+				position: relative;
+				top: 0;
+				right: 0;
+				margin: 1rem auto;
+			}
+		}
+
+		@keyframes pulse {
+			0% {
+				transform: scale(1);
+			}
+
+			50% {
+				transform: scale(1.05);
+			}
+
+			100% {
+				transform: scale(1);
+			}
+		}
+
+		.slide-in {
+			animation: slideIn 0.5s ease-out forwards;
+		}
+
+		@keyframes slideIn {
+			from {
+				transform: translateX(-100%);
+				opacity: 0;
+			}
+
+			to {
+				transform: translateX(0);
+				opacity: 1;
+			}
+		}
+
+		.badge-animated {
+			animation: badgePop 0.5s ease-out;
+		}
+
+		@keyframes badgePop {
+			0% {
+				transform: scale(0);
+			}
+
+			70% {
+				transform: scale(1.2);
+			}
+
+			100% {
+				transform: scale(1);
+			}
+		}
+
+		.objective-img {
+			margin-left: 50px;
+		}
+
+		@media screen and (max-width: 768px) {
+			.objective-img {
+				margin-left: 0px;
+			}
+		}
+
+		.section {
+			opacity: 0;
+			transform: translateY(20px);
+			transition: opacity 0.8s ease, transform 1.5s ease;
+		}
+
+		.section.visible {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+		.logo-container {
+			transition: all 0.3s ease;
+			height: 100px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.logo-container:hover {
+			transform: scale(1.05);
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+		}
+
+		.logo-container img {
+			width: 180px;
+		}
+
+		.main-title {
+			font-weight: bold;
+			color: #fff;
+			/* text-align: justify; */
+			font-size: 3rem;
+		}
+
+		.organizer-card {
+			transition: all 0.3s ease;
+			border-radius: 10px;
+			overflow: hidden;
+		}
+
+		.organizer-card:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+		}
+
+		.publisher-logos {
+			margin-top: 2rem;
+		}
+
+		@media (max-width: 768px) {
+			.organizer-section {
+				margin-bottom: 2rem;
+			}
+
+			.publisher-logos .logo-container {
+				margin-bottom: 1rem;
+			}
+
+			.main-title {
+				font-size: 2.4rem;
+			}
+
+			.logo-container {
+				height: 80px;
+			}
+
+			.academic-partners-logo {
+				flex-wrap: wrap;
+			}
+		}
+
+
+		/* About Section */
+		.about-section {
+			padding: 80px 0;
+			/* background: linear-gradient(135deg, #f0f8ff 0%, #e6f0ff 100%); */
+		}
+
+		.about-card {
+			background-color: white;
+			border-radius: 10px;
+			padding: 2.5rem;
+			box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+			/* height: 100%; */
+		}
+
+		.about-image {
+			border-radius: 10px;
+			overflow: hidden;
+			margin-bottom: 1.5rem;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.info-card {
+			background-color: white;
+			border-radius: 10px;
+			padding: 1.5rem;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+			margin-bottom: 1.5rem;
+			border-left: 4px solid #3a51bb;
+		}
+
+		.info-card h5 {
+			color: #1a3a85;
+			margin-bottom: 0.75rem;
+		}
+
+		.leadership-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 30px;
+		}
+
+		.honorary {
+			display: grid;
+			grid-column: 1 / -1;
+			background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+			border-radius: 12px;
+			box-shadow: 0 8px 20px rgba(1, 144, 135, 0.1);
+			position: relative;
+			overflow: hidden;
+			padding: 40px 30px;
+			margin-bottom: 40px;
+			border: 1px solid rgba(1, 144, 135, 0.1);
+		}
+
+		.honorary:before {
+			content: "Honorary";
+			position: absolute;
+			top: 20px;
+			right: -60px;
+			background: #019087;
+			color: white;
+			padding: 5px 60px;
+			font-size: 14px;
+			transform: rotate(45deg);
+			font-weight: 500;
+			z-index: 1;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+		}
+
+		.honorary-content {
+			display: flex;
+			align-items: center;
+			gap: 30px;
+		}
+
+		.profile-img {
+			position: relative;
+			width: 160px;
+			height: 160px;
+			flex-shrink: 0;
+		}
+
+		.profile-img img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			border-radius: 50%;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+			border: 5px solid white;
+		}
+
+		.profile-info {
+			flex-grow: 1;
+		}
+
+		.profile-info h3 {
+			font-size: 26px;
+			margin-bottom: 5px;
+			color: #019087;
+		}
+
+		.profile-info .role {
+			font-size: 18px;
+			color: #6c757d;
+			font-weight: 500;
+			margin-bottom: 10px;
+		}
+
+		.chair-card {
+			background: white;
+			border-radius: 12px;
+			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+			overflow: hidden;
+			transition: transform 0.3s ease, box-shadow 0.3s ease;
+			height: 100%;
+			width: 100%;
+		}
+
+		.chair-card:hover {
+			transform: translateY(-8px);
+			box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+		}
+
+		.chair-header {
+			background: linear-gradient(135deg, #019087 0%, #40c4ba 100%);
+			padding: 20px;
+			text-align: center;
+			color: white;
+		}
+
+		.chair-header h4 {
+			font-size: 18px;
+			font-weight: 600;
+		}
+
+		.chair-content {
+			padding: 30px;
+			text-align: center;
+		}
+
+		.chair-img {
+			width: 120px;
+			height: 120px;
+			margin: 0 auto 20px;
+		}
+
+		.chair-img img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			border-radius: 50%;
+			border: 4px solid white;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+			object-position: top;
+		}
+
+		.chair-info h3 {
+			font-size: 20px;
+			margin-bottom: 8px;
+			color: #212529;
+		}
+
+		.chair-info p {
+			color: #6c757d;
+			font-size: 15px;
+		}
+
+		.chairs-section {
+			margin-top: 30px;
+		}
+
+		.section-title {
+			margin-bottom: 30px;
+			text-align: center;
+		}
+
+		.section-title h3 {
+			font-size: 28px;
+			color: #019087;
+			position: relative;
+			display: inline-block;
+			padding-bottom: 10px;
+		}
+
+		.section-title h3:after {
+			content: "";
+			position: absolute;
+			width: 50%;
+			height: 3px;
+			background: linear-gradient(90deg, #019087, #40c4ba);
+			bottom: 0;
+			left: 25%;
+			border-radius: 10px;
+		}
+
+		@media (max-width: 768px) {
+			.honorary-content {
+				flex-direction: column;
+				text-align: center;
+			}
+
+			.profile-info {
+				text-align: center;
+			}
+
+			.leadership-grid {
+				grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			}
+		}
+
+		/* Carousel Styles */
+		.carousel-container {
+			width: 100%;
+			margin: 0 auto;
+			overflow: hidden;
+			position: relative;
+			border-radius: 8px;
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+		}
+
+		.carousel-track {
+			display: flex;
+			gap: 20px;
+			animation: carousel 20s linear infinite;
+			width: max-content;
+		}
+
+		.carousel-slide {
+			min-width: 280px;
+			width: 280px;
+			height: auto;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			border-radius: 8px;
+			flex-shrink: 0;
+		}
+
+		.carousel-slide .chair-card {
+			width: 100%;
+			height: 100%;
+			margin: 0;
+		}
+
+		@keyframes carousel {
+			0% {
+				transform: translateX(0);
+			}
+
+			100% {
+				transform: translateX(calc(-50% - 10px));
+			}
+		}
+
+		/* Pause animation on hover */
+		.carousel-container:hover .carousel-track {
+			animation-play-state: paused;
+		}
+
+		/* Responsive adjustments */
+		@media (max-width: 768px) {
+			.carousel-slide {
+				min-width: 240px;
+				width: 240px;
+			}
+
+			.carousel-track {
+				animation: carousel 15s linear infinite;
+				gap: 15px;
+			}
+		}
+
+		@media (max-width: 480px) {
+			.carousel-slide {
+				min-width: 200px;
+				width: 200px;
+			}
+
+			.carousel-track {
+				animation: carousel 12s linear infinite;
+				gap: 10px;
+			}
+		}
+
+		@media (min-width: 1024px) {
+			.carousel-slide {
+				min-width: 300px;
+				width: 300px;
+			}
+
+			.carousel-track {
+				animation: carousel 25s linear infinite;
+				gap: 25px;
+			}
+		}
+
+		@media (max-width: 350px) {
+			.carousel-slide {
+				min-width: 180px;
+				width: 180px;
+			}
+		}
+
+		#co-chairs-carousel .carousel-track {
+			animation: none !important;
+			will-change: transform;
+		}
+	</style>
+
+	<!--=====  JS SCRIPT LINK =======-->
+	<script src="assets/js/vendor/jquery-3.7.1.min.js"></script>
+</head>
+
+<body class="homepage4-body">
+	<!--===== PRELOADER STARTS =======-->
+	<!-- <div class="preloader">
+		<div class="loading-container">
+			<div class="loading"></div>
+			<div id="loading-icon"><img src="assets/img/sponsors_logo/favicon.png" alt="" /></div>
+		</div>
+	</div> -->
+	<!--===== PRELOADER ENDS =======-->
+
+	<!--===== PAGE PROGRESS START=======-->
+	<div class="paginacontainer">
+		<div class="progress-wrap">
+			<svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+				<path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+			</svg>
+		</div>
+	</div>
+	<!--===== PAGE PROGRESS END=======-->
+
+	<!--=====HEADER START=======-->
+	<header>
+		<div class="header-area homepage4 header header-sticky d-none d-lg-block" id="header">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-12">
+						<div class="header-elements">
+							<a href="index.html">
+								<div class="site-logo">
+									<img src="assets/img/sponsors_logo/new_logo.jpg" alt="logo">
+								</div>
+							</a>
+							<div class="main-menu">
+								<ul>
+									<li>
+										<a href="index.html">Home </a>
+									</li>
+									<li>
+										<a href="#">Conference <i class="fa-solid fa-angle-down"></i></a>
+										<ul class="dropdown-padding">
+											<li><a href="about.html">About Conference</a></li>
+											<li><a href="paper.html">Call For Papers</a></li>
+											<li><a href="agenda.html">Conference Agenda</a></li>
+											<li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a>
+											</li>
+											<li><a href="faq.html">FAQs</a></li>
+										</ul>
+									</li>
+									<li>
+										<a href="register.html">Register</i></a>
+									</li>
+									<li>
+										<a href="sponsors.html">Sponsors</a>
+									</li>
+									<!-- <li>
+										<a href="sponsors.html">Sponsors</a>
+									</li> -->
+									<li>
+										<a href="contact.html">Contact Us</a>
+									</li>
+								</ul>
+							</div>
+							<div class="body-overlay"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</header>
+	<!--=====HEADER END =======-->
+
+	<!--===== MOBILE HEADER STARTS =======-->
+	<div class="mobile-header mobile-haeder4 d-block d-lg-none">
+		<div class="container-fluid">
+			<div class="col-12">
+				<div class="mobile-header-elements">
+					<a href="index.html">
+						<div class="site-logo" style="width: 150px;">
+							<img src="assets/img/sponsors_logo/new_logo.jpg" alt="logo">
+						</div>
+					</a>
+					<div class="mobile-nav-icon dots-menu">
+						<i class="fa-solid fa-bars-staggered"></i>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="mobile-sidebar mobile-sidebar4">
+		<div class="logosicon-area">
+			<a href="index.html">
+				<div class="site-logo" style="width: 150px;">
+					<img src="assets/img/sponsors_logo/new_logo.jpg" alt="logo">
+				</div>
+			</a>
+			<div class="menu-close">
+				<i class="fa-solid fa-xmark"></i>
+			</div>
+		</div>
+		<div class="mobile-nav mobile-nav1">
+			<ul class="mobile-nav-list nav-list1">
+				<li>
+					<a href="index.html">Home </a>
+				</li>
+				<li>
+					<a href="#">Conference <i class="fa-solid fa-angle-down"></i></a>
+					<ul class="dropdown-padding">
+						<li><a href="about.html">About Conference</a></li>
+						<li><a href="paper.html">Call For Papers</a></li>
+						<li><a href="agenda.html">Conference Agenda</a></li>
+						<li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a></li>
+						<li><a href="faq.html">FAQs</a></li>
+					</ul>
+				</li>
+				<li>
+					<a href="register.html">Register</i></a>
+				</li>
+				<li>
+					<a href="sponsors.html">Sponsors</a>
+				</li>
+				<li>
+					<a href="sponsors.html">Sponsors</a>
+				</li>
+				<li>
+					<a href="contact.html">Contact Us</a>
+				</li>
+
+			</ul>
+			<div class="allmobilesection">
+				<a class="vl-btn4" href="contact.html"><span class="demo">Contact Us</span></a>
+				<div class="single-footer">
+					<h3>Contact Info</h3>
+					<div class="footer1-contact-info">
+						<div class="contact-info-single">
+							<div class="contact-info-icon">
+								<span><i class="fa-solid fa-phone-volume"></i></span>
+							</div>
+							<div class="contact-info-text">
+								<a href="tel:9540111207">+968 93391308, <br>+91-9540111207</a>
+							</div>
+						</div>
+						<div class="contact-info-single">
+							<div class="contact-info-icon">
+								<span><i class="fa-solid fa-envelope"></i></span>
+							</div>
+							<div class="contact-info-text">
+								<a href="mailto:info@icmmcs.org">info@icmmcs.org</a>
+							</div>
+						</div>
+						<div class="single-footer">
+							<h3>Our Location</h3>
+							<div class="contact-info-single">
+								<div class="contact-info-icon">
+									<span><i class="fa-solid fa-location-dot"></i></span>
+								</div>
+								<div class="contact-info-text">
+									<a href="#">
+										Majan University College, Muscat, Oman </a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--===== MOBILE HEADER ENDS =======-->
+
+	<!--===== HERO AREA STARTS =======-->
+	<div class="hero4-section-area"
+		style="background-image: url(assets/img/squ/img2.jpeg); background-repeat: no-repeat; background-size: cover;">
+		<!-- Organizers Section -->
+		<section class=" section">
+			<div class="container">
+				<div class="row d-flex justify-content-center"
+					style="background-color: rgba(45, 45, 45, 0.5); border-radius: 12px;">
+					<div class="col-md-4 col-sm-4 my-2">
+						<div class="organizer-card py-3  border bg-white">
+							<div class="text-center mb-1">
+								<h6>Organized by</h6>
+							</div>
+							<div class="d-flex justify-content-center">
+								<div class="logo-container">
+									<img src="assets/img/sponsors_logo/muc.png" alt="Organizer Logo" class="img-fluid">
+								</div>
+								<div class="logo-container">
+									<img src="assets/img/sponsors_logo/traveon.png" alt="Organizer Logo"
+										class="img-fluid">
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4 col-sm-12 my-2">
+						<div class="organizer-card p-3 border bg-white">
+							<div class="text-center mb-1">
+								<h6>Academic Partners</h6>
+							</div>
+							<div class="d-flex justify-content-center academic-partners-logo">
+								<!-- <div class="logo-container p-2">
+									<img src="assets/img/sponsors_logo/uon.jpg" alt="Organizer Logo" class="img-fluid">
+								</div> -->
+								<div class="logo-container p-2">
+									<img src="assets/img/sponsors_logo/DBARC.png" alt="Organizer Logo"
+										class="img-fluid">
+								</div>
+								<!-- <div class="logo-container p-2">
+									<img src="assets/img/sponsors_logo/mcbe.jpg" alt="Organizer Logo" class="img-fluid">
+								</div> -->
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4 col-sm-8 my-2">
+						<div class="organizer-card p-3 border bg-white">
+							<div class="text-center mb-1">
+								<h6>Our Sponsors</h6>
+							</div>
+							<div class="d-flex justify-content-center">
+								<div class="logo-container p-2">
+									<img src="assets/img/sponsors_logo/mooshly.png" alt="Organizer Logo"
+										class="img-fluid">
+								</div>
+								<div class="logo-container p-2">
+									<img src="assets/img/sponsors_logo/egs.jpg" alt="Organizer Logo" class="img-fluid">
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- Hero Section -->
+		<section class="py-2 section">
+			<div class="container">
+				<div class="row align-items-center"
+					style="background-color: rgba(45, 45, 45, 0.5); padding: 12px 24px; border-radius: 12px;">
+					<div class="col-md-4 mb-4 mb-md-0">
+						<div class="text-center">
+							<img src="assets/img/sponsors_logo/3.png" alt="Website Logo"
+								class="img-fluid animate__animated animate__fadeIn" style="height: 290px;">
+						</div>
+					</div>
+					<div class="col-md-8">
+						<div class="text-center text-md-start animate__animated animate__fadeIn"
+							style="animation-delay: 1.15s;">
+							<h1 class="main-title mb-4">International Conference on Mathematics, Management, & Computer
+								Science 2025
+							</h1>
+							<h3
+								style="color: #BE0071; font-weight: bold; background-color: #ffffff; padding: 4px 8px; width: fit-content; border-radius: 12px;">
+								Majan University College | Muscat, Oman</h3>
+							<h4 style="margin: 12px 12px;font-size: 24px;font-weight: bolder;color: white;">10th
+								November 2025</h4>
+						</div>
+					</div>
+
+					<div
+						style="display: flex;flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; margin-top: 10px;">
+						<div class="btn-area1" data-aos="fade-left" data-aos-duration="1000">
+							<a href="register.html" class="vl-btn4">Register Now</a>
+						</div>
+						<div class="btn-area1" data-aos="fade-left" data-aos-duration="1000">
+							<a href="sponsors.html" class="vl-btn4">Our Sponsors</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- Journals  -->
+		<section class=" section">
+			<div class="container">
+				<div class="row" style="background-color: rgba(45, 45, 45, 0.5); border-radius: 12px;">
+					<div class="col-lg-12 my-2">
+						<div class="organizer-card p-3 border bg-white">
+							<div class="text-center mb-1">
+								<h6>Published Papers Indexed In*</h6>
+							</div>
+							<div class="row justify-content-center" style="gap: 4px;">
+								<div class="col-6 col-md-3 col-lg-2 p-2">
+									<div class="logo-container">
+										<img src="assets/img/sponsors_logo/abdc.jpg" alt="Organizer Logo"
+											class="img-fluid">
+									</div>
+								</div>
+								<div class="col-6 col-md-3 col-lg-2 p-2">
+									<div class="logo-container">
+										<img src="assets/img/sponsors_logo/j1.jpg" alt="Organizer Logo"
+											class="img-fluid">
+									</div>
+								</div>
+								<div class="col-6 col-md-3 col-lg-2 p-2">
+									<div class="logo-container">
+										<img src="assets/img/sponsors_logo/j2.png" alt="Organizer Logo"
+											class="img-fluid">
+									</div>
+								</div>
+								<!-- <div class="col-6 col-md-3 col-lg-2 p-2">
+									<div class="logo-container">
+										<img src="assets/img/brand/springer-logo.svg" alt="Organizer Logo" class="img-fluid">
+									</div>
+								</div>
+								<div class="col-6 col-md-3 col-lg-2 p-2">
+									<div class="logo-container">
+										<img src="assets/img/brand/tylor.svg" alt="Organizer Logo" class="img-fluid">
+									</div>
+								</div> -->
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+
+		<!-- New Journals  -->
+		<section class="section journals-section">
+			<div class="container">
+				<div class="row" style="background-color: rgba(45, 45, 45, 0.5); border-radius: 12px;">
+					<div class="col-lg-12 my-2">
+						<div class="organizer-card p-3 border bg-white">
+							<div class="text-center mb-2">
+								<span class="journals-title">Journals</span>
+								<span class="journals-subtitle">(Scopus Indexed)</span>
+							</div>
+
+							<div class="row justify-content-center g-3 journal-list">
+								<div class="col-12 col-md-6 col-lg-5">
+									<div class="journal-item">
+										<span class="journal-name">Journal of Innovative Image Processing</span>
+										<span class="journal-issn">e-ISSN:2582-4252</span>
+										<br>
+									</div>
+								</div>
+
+								<div class="col-12 col-md-6 col-lg-5">
+									<div class="journal-item">
+										<span class="journal-name">Journal of Trends in Computer Science and Smart
+											Technology</span>
+										<span class="journal-issn">e-ISSN:2582-4104</span>
+									</div>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+
+
+
+	</div>
+	<!--===== HERO AREA ENDS =======-->
+
+	<!-- Publishers Section -->
+	<!-- <section class="section bg-light py-5">
+		<div class="container">
+			<div class="row publisher-logos">
+				<div class="mb-4">
+					<h5 class="border-bottom pb-2">Publication Partners:</h5>
+				</div>
+				<div class="col-6 col-md-3 col-lg-2 mb-3">
+					<div class="p-3 border rounded text-center
+						<div class="d-flex"
+							style="justify-content: center; align-items: center; padding: 4px; flex-direction: column;">
+							<h3
+								style="font-size: 30px;margin-bottom: 4px;font-weight: bold;padding: 4px;background-color: rgb(254, 136, 56);border-radius: 8px;width: 100%;text-align: center;">
+								CJSIM</h3>
+							<a href="https://www.tarupublications.com/journal/CJSIM" target="_blank">
+								<p>Print ISSN: 0973-7766</p>
+								<p>Online ISSN: 2168-930X</p>
+							</a>
+						</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3 col-lg-2 mb-3">
+					<div class="p-3 border rounded text-center">
+						<div class="d-flex"
+							style="justify-content: center; align-items: center; padding: 4px; flex-direction: column;">
+							<h3
+								style="font-size: 30px;margin-bottom: 4px;font-weight: bold;padding: 4px;background-color: #FF69B4;border-radius: 8px;width: 100%;text-align: center;">
+								JDMSC</h3>
+							<a href="https://www.tarupublications.com/journal/JDMSC" target="_blank">
+								<p>Print ISSN: 0972-0529</p>
+								<p>Online ISSN: 2169-0065</p>
+							</a>
+						</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3 col-lg-2 mb-3">
+					<div class="p-3 border rounded text-center">
+						<div class="d-flex"
+							style="justify-content: center; align-items: center; padding: 4px; flex-direction: column;">
+							<h3
+								style="font-size: 30px;margin-bottom: 4px;font-weight: bold;padding: 4px;background-color: #1E90FF;border-radius: 8px;width: 100%;text-align: center;">
+								JDSGT</h3>
+							<a href="https://www.tarupublications.com/journal/JDSGT" target="_blank">
+								<p>Print ISSN: 1726-037X</p>
+								<p>Online ISSN: 2169-0057</p>
+							</a>
+						</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3 col-lg-2 mb-3">
+					<div class="p-3 border rounded text-center">
+						<div class="d-flex"
+							style="justify-content: center; align-items: center; padding: 4px; flex-direction: column;">
+							<h3
+								style="font-size: 30px;margin-bottom: 4px;font-weight: bold;padding: 4px;background-color: #20B2AA;border-radius: 8px;width: 100%;text-align: center;">
+								JIOS</h3>
+							<a href="https://www.tarupublications.com/journal/JIOS" target="_blank">
+								<p>Print ISSN: 0252-2667</p>
+								<p>Online ISSN: 2169-0103</p>
+							</a>
+						</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3 col-lg-2 mb-3">
+					<div class="p-3 border rounded text-center">
+						<div class="d-flex"
+							style="justify-content: center; align-items: center; padding: 4px; flex-direction: column;">
+							<h3
+								style="font-size: 30px;margin-bottom: 4px;font-weight: bold;padding: 4px;background-color: rgba(79, 254, 228, 0.847);border-radius: 8px;width: 100%;text-align: center;">
+								JIM</h3>
+							<a href="https://www.tarupublications.com/journal/JIM" target="_blank">
+								<p>Print ISSN: 0972-0502</p>
+								<p>Online ISSN: 2169-012X</p>
+							</a>
+						</div>
+					</div>
+				</div>
+				<div class="col-6 col-md-3 col-lg-2 mb-3">
+					<div class="p-3 border rounded text-center">
+						<div class="d-flex"
+							style="justify-content: center; align-items: center; padding: 4px; flex-direction: column;">
+							<h3
+								style="font-size: 30px;margin-bottom: 4px;font-weight: bold;padding: 4px;background-color: #98FF98;border-radius: 8px;width: 100%;text-align: center;">
+								JSMS</h3>
+							<a href="https://www.tarupublications.com/journal/CJSIM" target="_blank">
+								<p>Print ISSN: 0973-0510</p>
+								<p>Online ISSN: 2169-0014</p>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section> -->
+
+	<!--===== ABOUT AREA STARTS =======-->
+	<div class="about4-section-area sp1">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-lg-12 m-auto">
+					<!-- About Section -->
+					<section id="about" class="about-section about4-heading heading6">
+						<div class="container">
+							<h2 class="section-title text-center mb-5" data-aos="fade-up" data-aos-duration="500">About
+								the Conference
+							</h2>
+							<div class="row">
+								<div class="col-lg-6 mb-4" data-aos="fade-right" data-aos-duration="500">
+									<div class="about-image">
+										<img src="assets/img/squ/img2.jpeg" class="img-fluid rounded" alt="Conference"
+											style="width: 90%;">
+									</div>
+									<div class="about-card">
+										<h4>Join the Premier Academic Event of 2025</h4>
+										<p>The International Conference on Mathematics, Management, and Computer Science
+											(ICMMCS) is a
+											prestigious gathering of researchers, academics, and industry professionals
+											from around the world.
+										</p>
+										<p>This conference provides a platform for sharing cutting-edge research,
+											fostering collaborations,
+											and addressing contemporary challenges across multiple disciplines.</p>
+										<p>With over 150 delegates expected from 20+ countries, ICMMCS 2025 promises to
+											be an enriching
+											experience for all participants.</p>
+										<!-- <div class="text-center mt-4">
+											<a href="assets/brouchur/conference-brouchur.pdf" target="_blank" class="btn btn-success">Download
+												Brochure</a>
+										</div> -->
+									</div>
+								</div>
+								<div class="col-lg-6" data-aos="fade-left" data-aos-delay="500">
+									<!-- Important Dates Section -->
+									<div class="info-card mb-4">
+										<h5 class="d-flex align-items-center mb-4">
+											<i class="fas fa-calendar-alt me-2" style="color: #019087;"></i>
+											Important Dates
+										</h5>
+										<div class="timeline-container">
+											<div class="timeline-item d-flex mb-3">
+												<div class="timeline-marker"
+													style="min-width: 12px; height: 12px; border-radius: 50%; background-color: #019087; margin-top: 5px;">
+												</div>
+												<div class="timeline-content ms-3">
+													<h6 class="mb-1" style="color: #019087;">Call For Papers</h6>
+													<p class="mb-0" style="color: #666;">July 15, 2025</p>
+												</div>
+											</div>
+											<div class="timeline-item d-flex mb-3">
+												<div class="timeline-marker"
+													style="min-width: 12px; height: 12px; border-radius: 50%; background-color: #019087; margin-top: 5px;">
+												</div>
+												<div class="timeline-content ms-3">
+													<h6 class="mb-1" style="color: #019087;">Last Date of Paper
+														Submission</h6>
+													<p class="mb-0" style="color: #666;">September 15, 2025</p>
+												</div>
+											</div>
+											<div class="timeline-item d-flex mb-3">
+												<div class="timeline-marker"
+													style="min-width: 12px; height: 12px; border-radius: 50%; background-color: #019087; margin-top: 5px;">
+												</div>
+												<div class="timeline-content ms-3">
+													<h6 class="mb-1" style="color: #019087;">Notification of Acceptance
+													</h6>
+													<p class="mb-0" style="color: #666;">Within 10 Business Days after
+														submission</p>
+												</div>
+											</div>
+											<div class="timeline-item d-flex mb-3">
+												<div class="timeline-marker"
+													style="min-width: 12px; height: 12px; border-radius: 50%; background-color: #019087; margin-top: 5px;">
+												</div>
+												<div class="timeline-content ms-3">
+													<h6 class="mb-1" style="color: #019087;">Last Date for Camera Ready
+													</h6>
+													<p class="mb-0" style="color: #666;">October 15, 2025</p>
+												</div>
+											</div>
+											<div class="timeline-item d-flex mb-3">
+												<div class="timeline-marker"
+													style="min-width: 12px; height: 12px; border-radius: 50%; background-color: #019087; margin-top: 5px;">
+												</div>
+												<div class="timeline-content ms-3">
+													<h6 class="mb-1" style="color: #019087;">Last Date of Registration
+													</h6>
+													<p class="mb-0" style="color: #666;">October 25, 2025</p>
+												</div>
+											</div>
+											<div class="timeline-item d-flex">
+												<div class="timeline-marker"
+													style="min-width: 12px; height: 12px; border-radius: 50%; background-color: #019087; margin-top: 5px;">
+												</div>
+												<div class="timeline-content ms-3">
+													<h6 class="mb-1" style="color: #019087;">Conference Dates</h6>
+													<p class="mb-0" style="color: #666;">November 10, 2025</p>
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<div class="info-card">
+										<h5 class="d-flex align-items-center mb-3">
+											<i class="fas fa-map-marker-alt me-2" style="color: #019087;"></i>
+											Venue
+										</h5>
+										<p class="mb-0" style="color: #666;">Majan University College, Muscat, Sultanate
+											of Oman</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+				</div>
+			</div>
+		</div>
+
+		<!--===== TRACKS SECTION START =====-->
+		<section id="tracks" class="py-5" style="background-color: #f8f9fa;">
+			<div class="container">
+				<div class="row justify-content-center mb-4">
+					<div class="col-lg-8 text-center heading6">
+						<h2 class="mb-3" style="color: #019087;">Tracks</h2>
+						<div class="mt-2" style="width: 60px; height: 3px; background-color: #019087; margin: 0 auto;">
+						</div>
+					</div>
+				</div>
+
+				<div class="row g-4">
+					<!-- Mathematics Tracks -->
+					<div class="col-lg-6">
+						<div class="h-100 p-4 rounded-4 shadow-sm" style="background: #ffffff;">
+							<h5 class="mb-3" style="color: #019087;">Mathematics Tracks</h5>
+							<ol class="mb-0 ps-3">
+								<li>Pure Mathematics</li>
+								<li>Applied Mathematics</li>
+								<li>Computational Mathematics</li>
+								<li>Statistics and Data Science</li>
+								<li>Mathematics in Finance & Economics</li>
+								<li>Mathematics in Engineering & Physics</li>
+								<li>Mathematics Education</li>
+							</ol>
+						</div>
+					</div>
+
+					<!-- Management Tracks -->
+					<div class="col-lg-6">
+						<div class="h-100 p-4 rounded-4 shadow-sm" style="background: #ffffff;">
+							<h5 class="mb-3" style="color: #019087;">Management Tracks</h5>
+							<ol class="mb-0 ps-3">
+								<li>Strategic Management & Innovation</li>
+								<li>Marketing and Consumer Behavior</li>
+								<li>Finance & Investment</li>
+								<li>Operations & Supply Chain Management</li>
+								<li>Human Resource Management</li>
+								<li>Entrepreneurship & Startups</li>
+								<li>Business Analytics & Decision Sciences</li>
+							</ol>
+						</div>
+					</div>
+
+					<!-- Computer Science Tracks -->
+					<div class="col-lg-6">
+						<div class="h-100 p-4 rounded-4 shadow-sm" style="background: #ffffff;">
+							<h5 class="mb-3" style="color: #019087;">Computer Science Tracks</h5>
+							<ol class="mb-0 ps-3">
+								<li>Artificial Intelligence & Machine Learning</li>
+								<li>Cybersecurity & Blockchain</li>
+								<li>Data Science & Big Data</li>
+								<li>Software Engineering & Systems</li>
+								<li>Internet of Things (IoT) & Edge Computing</li>
+								<li>Human-Computer Interaction & UI/UX</li>
+								<li>Computer Vision & Natural Language Processing</li>
+								<li>Quantum Computing & Emerging Technologies</li>
+							</ol>
+						</div>
+					</div>
+
+					<!-- Interdisciplinary / Joint Tracks -->
+					<div class="col-lg-6">
+						<div class="h-100 p-4 rounded-4 shadow-sm" style="background: #ffffff;">
+							<h5 class="mb-3" style="color: #019087;">Interdisciplinary / Joint Tracks</h5>
+							<ol class="mb-0 ps-3">
+								<li>AI Applications in Business & Economics</li>
+								<li>Mathematics for Machine Learning</li>
+								<li>Data-Driven Decision Making</li>
+								<li>Digital Transformation in Enterprises</li>
+								<li>Smart Cities, Sustainability & Tech</li>
+								<li>Tech-Enabled Education and E-Learning</li>
+							</ol>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!--===== TRACKS SECTION END =====-->
+
+		<!--===== OBJECTIVES =======-->
+		<div class="container-fluid bg-light py-5">
+			<div class="container">
+				<div class="row justify-content-center mb-5">
+					<div class="col-lg-8 text-center heading6">
+						<h2 class="mb-4">Objectives of ICMMCS 2025</h2>
+					</div>
+				</div>
+
+				<div class="row justify-content-center">
+					<div class="col-lg-10 objective-img"
+						style="display: flex; justify-content: center;align-items: center;">
+						<img src="assets/img/all-images/others/image.png" alt="objectives" class="rounded">
+					</div>
+				</div>
+
+				<!-- Call to Action Section -->
+				<div class="row mt-3">
+					<div class="col-12 text-center" style="width: 75%;margin: auto;">
+						<p class="lead mb-4" style="text-align: justify;">ICMMCS 2025 aims to inspire future innovations
+							by
+							providing a vibrant platform for
+							thought leaders, industry experts, and young researchers to explore challenges and drive
+							forward-thinking
+							solutions.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div
+			style="background-image: url(assets/img/squ/img2.jpeg);background-repeat: no-repeat; background-size: cover;">
+			<div class="" style="background-color: rgba(255, 255, 255, 0.7);">
+				<div class="container heading6 py-5">
+					<h2 class="fw-bold mb-5 text-center" data-aos="fade-up">Who Attends?</h2>
+					<div class="row g-4">
+						<div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+							<div class="attendee-card p-4 border border-success rounded text-center shadow-sm"
+								style="height: 220px;">
+								<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"
+									fill="none" stroke="#019087" stroke-width="2" stroke-linecap="round"
+									stroke-linejoin="round" class="lucide lucide-notebook-pen mb-3">
+									<path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+									<path d="M2 6h4" />
+									<path d="M2 10h4" />
+									<path d="M2 14h4" />
+									<path d="M2 18h4" />
+									<path
+										d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+								</svg>
+								<h4 class="fw-bold">Researchers</h5>
+									<p style="color: black;">Academic scholars presenting groundbreaking studies</p>
+							</div>
+						</div>
+						<div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+							<div class="attendee-card p-4 border border-success rounded text-center shadow-sm"
+								style="height: 220px;">
+								<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"
+									fill="none" stroke="#019087" stroke-width="2" stroke-linecap="round"
+									stroke-linejoin="round" class="lucide lucide-school mb-3">
+									<path d="M14 22v-4a2 2 0 1 0-4 0v4" />
+									<path
+										d="m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10" />
+									<path d="M18 5v17" />
+									<path d="m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6" />
+									<path d="M6 5v17" />
+									<circle cx="12" cy="9" r="2" />
+								</svg>
+								<h4 class="fw-bold">Academics</h5>
+									<p style="color: black;">Pioneers sharing insights and advanced expertise </p>
+							</div>
+						</div>
+						<div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+							<div class="attendee-card p-4 border border-success rounded text-center shadow-sm"
+								style="height: 220px;">
+								<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"
+									fill="none" stroke="#019087" stroke-width="2" stroke-linecap="round"
+									stroke-linejoin="round" class="lucide lucide-pen-tool mb-3">
+									<path
+										d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z" />
+									<path
+										d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18" />
+									<path d="m2.3 2.3 7.286 7.286" />
+									<circle cx="11" cy="11" r="2" />
+								</svg>
+								<h4 class="fw-bold">Professionals</h5>
+									<p style="color: black;">Industry experts exploring the latest trends and
+										innovations</p>
+							</div>
+						</div>
+						<div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+							<div class="attendee-card p-4 border border-success rounded text-center shadow-sm"
+								style="height: 220px;">
+								<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24"
+									fill="none" stroke="#019087" stroke-width="2" stroke-linecap="round"
+									stroke-linejoin="round" class="lucide lucide-user-pen mb-3">
+									<path d="M11.5 15H7a4 4 0 0 0-4 4v2" />
+									<path
+										d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+									<circle cx="10" cy="7" r="4" />
+								</svg>
+								<h4 class="fw-bold">Students</h5>
+									<p style="color: black;">Emerging innovators eager to learn and network</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--===== ABOUT AREA ENDS =======-->
+
+	<!--===== HONORARY CHAIR AREA STARTS =======-->
+	<section class="py-5" style="background-color: #f9f9f9;">
+		<div class="container">
+			<!-- <div class="row justify-content-center">
+				<div class="col-lg-12 m-auto">
+					<div class="brand-header heading6 space-margin60">
+						<h2 class="text-anime-style-3 text-center mb-5">Conference Leadership</h2>
+					</div>
+				</div>
+			</div> -->
+
+			<div class="container" style="display: flex; flex-direction: column; align-items: center;">
+				<!-- <div class="honorary">
+					<div class="honorary-content">
+						<div class="profile-img">
+							<img src="assets/img/proff/bkDas.jpg" alt="B.K. Das">
+						</div>
+						<div class="profile-info">
+							<h3>B.K. Dass</h3>
+							<div class="role">Honorary Chair</div>
+							<p>Visiting Professor in China, Italy and Thailand. <br>(Formerly Professor, University of Delhi, India)
+								<br>(PhD, DSc)
+							</p>
+						</div>
+					</div>
+				</div> -->
+
+				<div class="chairs-section" style="width: 100%;">
+					<div class="section-title heading6" style="text-align: center;">
+						<h2>Conference Chairs</h2>
+					</div>
+
+					<div class="leadership-grid">
+						<div class="chair-card">
+							<div class="chair-content">
+								<div class="chair-img">
+									<img src="assets/img/proff/dVirmani.jpg" alt="R.C. Poonia">
+								</div>
+								<div class="chair-info">
+									<h3>D. Virmani</h3>
+									<p>GGSIP University, India</p>
+									<!-- <p>(PhD from DU, India)</p> -->
+								</div>
+							</div>
+						</div>
+
+						<div class="chair-card">
+							<div class="chair-content">
+								<div class="chair-img">
+									<img src="assets/img/proff/dssaa.png" alt="Dr. Salem Said Al Abri">
+								</div>
+								<div class="chair-info">
+									<h3>Dr. Salem Said Al Abri</h3>
+									<p>University of Nizwa, Oman</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="chair-card">
+							<div class="chair-content">
+								<div class="chair-img">
+									<img src="assets/img/proff/mat.png" alt="Madeleine Al Tahan">
+								</div>
+								<div class="chair-info">
+									<h3>Madeleine Al Tahan</h3>
+									<p>Abu Dhabi University, UAE</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="chair-card">
+							<div class="chair-content">
+								<div class="chair-img">
+									<img src="assets/img/proff/sShakya.jpg" alt="S. Shakya">
+								</div>
+								<div class="chair-info">
+									<h3>S. Shakya</h3>
+									<p>Tribhuvan University, Nepal</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="chair-card">
+							<div class="chair-content">
+								<div class="chair-img">
+									<img src="assets/img/proff/dCS.jpg" alt="Charles Shieh">
+								</div>
+								<div class="chair-info">
+									<h3>Charles Shieh</h3>
+									<p>Huaqiao University, China</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="chair-card">
+							<div class="chair-content">
+								<div class="chair-img">
+									<img src="assets/img/proff/vEmilia.jpeg" alt="Charles Shieh">
+								</div>
+								<div class="chair-info">
+									<h3>Valentina Emilia Balas</h3>
+									<p>Aurel Vlaicu University of Arad, Romania</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="chair-card">
+							<div class="chair-content">
+								<div class="chair-img">
+									<img src="assets/img/proff/xZhi.jpg" alt="Charles Shieh">
+								</div>
+								<div class="chair-info">
+									<h3>Xiao-Zhi Gao</h3>
+									<p>University of Eastern, Finland</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!--===== HONORARY CHAIR AREA ENDS =======-->
+
+	<!--===== Conference Co-Chair AREA STARTS =======-->
+	<div class="team3-section-area p-5" style="background-color: #ffffff;">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12">
+					<div class="team2-header text-center heading6 mb-3">
+						<h2 class="text-anime-style-3 text-center">Conference Co-Chairs</h2>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-12">
+					<div id="co-chairs-carousel" class="carousel-container">
+						<!-- <div class="carousel-track"> -->
+						<div class="carousel-track">
+							<!-- Original slides -->
+							<div class="carousel-slide">
+								<div class="chair-card">
+									<div class="chair-content">
+										<div class="chair-img">
+											<img src="assets/img/proff/gAggarwal.jpg" alt="G Aggarwal">
+										</div>
+										<div class="chair-info">
+											<h3>G Aggarwal</h3>
+											<p>Amity University Tashkent, Uzbekistan</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="carousel-slide">
+								<div class="chair-card">
+									<div class="chair-content">
+										<div class="chair-img">
+											<img src="assets/img/proff/vk.png" alt="Vijay Kumar">
+										</div>
+										<div class="chair-info">
+											<h3>Vijay Kumar</h3>
+											<p>Amity University Haryana, India</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="carousel-slide">
+								<div class="chair-card">
+									<div class="chair-content">
+										<div class="chair-img">
+											<img src="assets/img/proff/aps.png" alt="S. Shakya">
+										</div>
+										<div class="chair-info">
+											<h3>Amrit Pal Singh
+											</h3>
+											<p>GGSI University, India</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<!-- Duplicate slides for seamless loop -->
+							<!-- <div class="carousel-slide">
+								<div class="chair-card">
+									<div class="chair-content">
+										<div class="chair-img">
+											<img src="assets/img/proff/gAggarwal.jpg" alt="G Aggarwal">
+										</div>
+										<div class="chair-info">
+											<h3>G Aggarwal</h3>
+											<p>Amity University Tashkent, Uzbekistan</p>
+										</div>
+									</div>
+								</div>
+							</div> -->
+							<!-- <div class="carousel-slide">
+								<div class="chair-card">
+									<div class="chair-content">
+										<div class="chair-img">
+											<img src="assets/img/proff/sShakya.jpg" alt="S. Shakya">
+										</div>
+										<div class="chair-info">
+											<h3>S. Shakya</h3>
+											<p>Tribhuvan University, Nepal</p>
+										</div>
+									</div>
+								</div>
+							</div> -->
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	</div>
+	<!--===== Conference Co-Chair AREA ENDS =======-->
+
+	<!--===== International Advisory Board STARTS =======-->
+	<div class="team3-section-area p-5" style="background-color: #ffffff;">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12">
+					<div class="team2-header text-center heading6 mb-3">
+						<h2 class="text-anime-style-3">International Advisory Committee</h2>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-12">
+					<div id="scientific-committee-carousel" class="carousel-container">
+						<div class="carousel-track">
+							<!-- Original slides -->
+							<!-- <div class="carousel-slide">
+								<div class="chair-card">
+									<div class="chair-content">
+										<div class="chair-img">
+											<img src="assets/img/proff/pZenn.png" alt="Mauro Zannetti">
+										</div>
+										<div class="chair-info">
+											<h3>Mauro Zannetti</h3>
+											<p>University of L'Aquila, Italy</p>
+										</div>
+									</div>
+								</div>
+							</div> -->
+							<div class="carousel-slide">
+								<div class="chair-card">
+									<div class="chair-content">
+										<div class="chair-img">
+											<img src="assets/img/proff/aKhurana.jpg" alt="Ashish Khurana">
+										</div>
+										<div class="chair-info">
+											<h3>Ashish Khurana</h3>
+											<p>MBA (Boston University) <br> MS (BITS Pilani)</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="carousel-slide">
+								<div class="chair-card">
+									<div class="chair-content">
+										<div class="chair-img">
+											<img src="assets/img/proff/pChris.jpg" alt="Christopher Presto">
+										</div>
+										<div class="chair-info">
+											<h3>Christopher Presto</h3>
+											<p>CEO, Mooshly LLC, Japan</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="carousel-slide">
+								<div class="chair-card">
+									<div class="chair-content">
+										<div class="chair-img">
+											<img src="assets/img/proff/fm.jpeg" alt="Fabrizio Maturo">
+										</div>
+										<div class="chair-info">
+											<h3>Fabrizio Maturo</h3>
+											<p>Universitas Mercatorum, Italy</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<!-- Duplicate slides for seamless loop -->
+							<!-- <div class="carousel-slide">
+								<div class="chair-card">
+									<div class="chair-content">
+										<div class="chair-img">
+											<img src="assets/img/proff/pZenn.png" alt="Mauro Zannetti">
+										</div>
+										<div class="chair-info">
+											<h3>Mauro Zannetti</h3>
+											<p>University of L'Aquila, Italy</p>
+										</div>
+									</div>
+								</div>
+							</div> -->
+							<div class="carousel-slide">
+								<div class="chair-card">
+									<div class="chair-content">
+										<div class="chair-img">
+											<img src="assets/img/proff/aKhurana.jpg" alt="Ashish Khurana">
+										</div>
+										<div class="chair-info">
+											<h3>Ashish Khurana</h3>
+											<p>MBA (Boston University) <br> MS (BITS Pilani)</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="carousel-slide">
+								<div class="chair-card">
+									<div class="chair-content">
+										<div class="chair-img">
+											<img src="assets/img/proff/pChris.jpg" alt="Christopher Presto">
+										</div>
+										<div class="chair-info">
+											<h3>Christopher Presto</h3>
+											<p>CEO, Mooshly LLC, Japan</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="carousel-slide">
+								<div class="chair-card">
+									<div class="chair-content">
+										<div class="chair-img">
+											<img src="assets/img/proff/fm.jpeg" alt="Fabrizio Maturo">
+										</div>
+										<div class="chair-info">
+											<h3>Fabrizio Maturo</h3>
+											<p>Universitas Mercatorum, Rome, Italy</p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	</div>
+	<!--===== International Advisory Board ENDS =======-->
+
+	<!--===== Organising Committee STARTS =======-->
+	<div class="team3-section-area p-5" style="background-color: #f9f9f9;">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12">
+					<div class="team2-header text-center heading6 mb-4">
+						<h2 class="text-anime-style-3">Organising Committee</h2>
+					</div>
+				</div>
+			</div>
+			<div class="row g-4">
+				<!-- Column 1 -->
+				<div class="col-lg-4 col-md-6">
+					<div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid #019087 !important;">
+						<div class="card-body">
+							<ul class="list-unstyled mb-0">
+								<li class="mb-3 d-flex align-items-center">
+									<i class="fas fa-circle me-2" style="font-size: 8px; color: #019087;"></i>
+									<span>Prof. Kulvinder Singh, EGS Group</span>
+								</li>
+								<li class="mb-3 d-flex align-items-center">
+									<i class="fas fa-circle me-2" style="font-size: 8px; color: #019087;"></i>
+									<span>Mr. Ajit Waghe, Traveon Ventures, Mumbai</span>
+								</li>
+								<li class="mb-3 d-flex align-items-center">
+									<i class="fas fa-circle me-2" style="font-size: 8px; color: #019087;"></i>
+									<span>Dr. Piyush Bhardwaj, EGS Group</span>
+								</li>
+								<li class="d-flex align-items-center">
+									<i class="fas fa-circle me-2" style="font-size: 8px; color: #019087;"></i>
+									<span>Dr. Rajbala Gautam, BRAC, Delhi</span>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<!-- Column 2 -->
+				<div class="col-lg-4 col-md-6">
+					<div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid #019087 !important;">
+						<div class="card-body">
+							<ul class="list-unstyled mb-0">
+								<li class="mb-3 d-flex align-items-center">
+									<i class="fas fa-circle me-2" style="font-size: 8px; color: #019087;"></i>
+									<span>Mr. Abhineet Gupta, Traveon Ventures, Delhi</span>
+								</li>
+								<li class="mb-3 d-flex align-items-center">
+									<i class="fas fa-circle me-2" style="font-size: 8px; color: #019087;"></i>
+									<span>Dr. Neha Singh, MAIT, Delhi</span>
+								</li>
+								<li class="mb-3 d-flex align-items-center">
+									<i class="fas fa-circle me-2" style="font-size: 8px; color: #019087;"></i>
+									<span>Prof. Sada Nand Prasad, BRAC, Delhi</span>
+								</li>
+								<li class="d-flex align-items-center">
+									<i class="fas fa-circle me-2" style="font-size: 8px; color: #019087;"></i>
+									<span>Mr. Dinesh Bhardwaj, BPIT, Delhi</span>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<!-- Column 3 -->
+				<div class="col-lg-4 col-md-6">
+					<div class="card h-100 border-0 shadow-sm" style="border-left: 4px solid #019087 !important;">
+						<div class="card-body">
+							<ul class="list-unstyled mb-0">
+								<li class="mb-3 d-flex align-items-center">
+									<i class="fas fa-circle me-2" style="font-size: 8px; color: #019087;"></i>
+									<span>Prof. Monica Ahlawat, BRAC, Delhi</span>
+								</li>
+								<li class="mb-3 d-flex align-items-center">
+									<i class="fas fa-circle me-2" style="font-size: 8px; color: #019087;"></i>
+									<span>Prof. Sarla Bhardwaj, BRAC, Delhi</span>
+								</li>
+								<li class="d-flex align-items-center">
+									<i class="fas fa-circle me-2" style="font-size: 8px; color: #019087;"></i>
+									<span>Prof. Sujit Kumar, BRAC, Delhi</span>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--===== Organising Committee ENDS =======-->
+
+	<!--===== The Organisers STARTS =======-->
+	<div class="team3-section-area p-5" style="background-color: #ffffff;">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12">
+					<div class="team2-header text-center heading6 mb-4">
+						<h2 class="text-anime-style-3">Organisers</h2>
+					</div>
+				</div>
+			</div>
+			<div class="row g-4">
+				<div class="col-lg-6 col-md-6">
+					<div class="organizer-info-card h-100 p-4 border rounded shadow-sm"
+						style="border-color: #019087 !important;">
+						<div class="d-flex align-items-center mb-3">
+							<img src="assets/img/sponsors_logo/muc.png" alt="Majan University College" class="me-3"
+								style="width: 60px; height: 60px; object-fit: contain;">
+							<h4 class="fw-bold mb-0" style="color: #019087;">Majan University College</h4>
+						</div>
+						<p class="mb-0" style="color: #666; line-height: 1.6;">Majan University College, Oman's first
+							private Higher Education Institution, is a hub of excellence and innovation. Renowned for
+							quality education and research, it fosters
+							global partnerships, interdisciplinary learning, and future-ready graduates at the heart of
+							Muscat.</p>
+					</div>
+				</div>
+				<div class="col-lg-6 col-md-6">
+					<div class="organizer-info-card h-100 p-4 border rounded shadow-sm"
+						style="border-color: #019087 !important;">
+						<div class="d-flex align-items-center mb-3">
+							<img src="assets/img/sponsors_logo/traveon.png" alt="Traveon Ventures" class="me-3"
+								style="width: 60px; height: 60px; object-fit: contain;">
+							<h4 class="fw-bold mb-0" style="color: #019087;">Traveon Ventures LLP</h4>
+						</div>
+						<p class="mb-0" style="color: #666; line-height: 1.6;">Traveon Ventures LLP leads in innovative
+							academic
+							event management. We deliver high-impact, research-driven experiences, empowering
+							institutions to connect,
+							engage, and inspire. From large conferences to niche forums, we set the benchmark in
+							precision,
+							creativity, and execution.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--===== The Organisers ENDS =======-->
+
+	<!-- Why Choose ICMMCS -->
+	<div class="" style="background-color: aliceblue;">
+		<div class="container py-5">
+			<div class="white-box animate__animated animate__fadeIn">
+				<div class="text-center mb-5">
+					<div class="row">
+						<div class="col-lg-7 m-auto">
+							<div class="brand-header heading6 text-center">
+								<h2 class="text-anime-style-3">Why Attend?</h2>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="row g-4">
+					<!-- Present Research -->
+					<div class="col-md-3">
+						<div class="custom-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s">
+							<div class="image-container mb-3">
+								<img src="./assets/img/all-images/event/event-img1.png" alt="Conference presentation"
+									class="img-fluid">
+							</div>
+							<h5 class="text-center">Present Research</h5>
+						</div>
+					</div>
+
+					<!-- Engage in Discussions -->
+					<div class="col-md-3">
+						<div class="custom-card animate__animated animate__fadeInUp" style="animation-delay: 0.4s">
+							<div class="image-container mb-3">
+								<img src="./assets/img/elements/gd.jpg" alt="Group discussion" class="img-fluid">
+							</div>
+							<h5 class="text-center">Engage in Discussions</h5>
+						</div>
+					</div>
+
+					<!-- Network Globally -->
+					<div class="col-md-3">
+						<div class="custom-card animate__animated animate__fadeInUp" style="animation-delay: 0.6s">
+							<div class="image-container mb-3">
+								<img src="./assets/img/elements/network.jpg" alt="Networking event" class="img-fluid">
+							</div>
+							<h5 class="text-center">Network Globally</h5>
+						</div>
+					</div>
+
+					<!-- Experience Muscat -->
+					<div class="col-md-3">
+						<div class="custom-card animate__animated animate__fadeInUp" style="animation-delay: 0.8s">
+							<div class="image-container mb-3">
+								<img src="./assets/img/elements/muscut.jpg" alt="Muscat heritage" class="img-fluid">
+							</div>
+							<h5 class="text-center">Experience the Host City</h5>
+						</div>
+					</div>
+				</div>
+
+				<div class="section-content mt-5 animate__animated animate__fadeIn"
+					style="animation-delay: 1s; max-width: 990px;">
+					<p class="text-justify lead">
+						Present your research, engage in thought-provoking discussions, network globally, and experience
+						oman's
+						rich heritage. Join us for an enriching and transformative experience where knowledge knows no
+						bounds and
+						new possibilities emerge!
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--===== VENUE AREA STARTS =======-->
+	<section class="py-5" style="background-color: #f0f0f0;">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-5 m-auto mt-5">
+					<div class="brand-header heading6 space-margin60 text-center">
+						<div class="space16"></div>
+						<h2 class="text-anime-style-3">Venue and Timing</h2>
+					</div>
+				</div>
+			</div>
+			<div class="row g-4">
+				<!-- Left Column - Information -->
+				<div class="col-lg-6" data-aos="fade-right" data-aos-duration="1000">
+					<!-- Location -->
+					<div class="d-flex mb-4">
+						<div class="bg-light p-3 rounded me-3" style="height: 60px;">
+							<a href="https://www.google.com/maps/place/Majan+University+College+MUC+%D9%83%D9%84%D9%8A%D8%A9+%D9%85%D8%AC%D8%A7%D9%86+%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D9%8A%D8%A9%E2%80%AD/@23.6156709,58.5441163,17z/data=!4m14!1m7!3m6!1s0x3e91f82f10586a9d:0xc572cbddbcf467e3!2zTWFqYW4gVW5pdmVyc2l0eSBDb2xsZWdlIE1VQyDZg9mE2YrYqSDZhdis2KfZhiDYp9mE2KzYp9mF2LnZitip!8m2!3d23.6156709!4d58.5466912!16s%2Fg%2F11c5s_16pd!3m5!1s0x3e91f82f10586a9d:0xc572cbddbcf467e3!8m2!3d23.6156709!4d58.5466912!16s%2Fg%2F11c5s_16pd?entry=ttu&g_ep=EgoyMDI1MDcxMy4wIKXMDSoASAFQAw%3D%3D"
+								target="_blank" rel="noopener noreferrer">
+								<i class="fas fa-map-marker-alt fs-4" style="color: #019087;"></i>
+							</a>
+						</div>
+						<div>
+							<h3 class="fs-4 fw-semibold mb-2" style="color: #019087;">Location</h3>
+							<p class="text-secondary mb-0">
+								Majan University College, Muscat, Oman
+							</p>
+						</div>
+					</div>
+
+					<!-- Dates -->
+					<div class="d-flex mb-4">
+						<div class="bg-light p-3 rounded me-3">
+							<i class="fas fa-calendar fs-4" style="color: #019087;"></i>
+						</div>
+						<div>
+							<h3 class="fs-4 fw-semibold mb-2" style="color: #019087;">Date</h3>
+							<p class="text-secondary mb-0">November 10, 2025</p>
+						</div>
+					</div>
+
+					<!-- Conference Sessions -->
+					<div class="d-flex mb-4">
+						<div class="bg-light p-3 rounded me-3" style="height: 60px;">
+							<i class="fas fa-clock fs-4" style="color: #019087;"></i>
+						</div>
+						<div>
+							<h3 class="fs-4 fw-semibold mb-2" style="color: #019087;">Conference Sessions</h3>
+							<p class="text-secondary mb-0">8:00 AM to 6:00 PM</p>
+						</div>
+					</div>
+
+					<!-- Gala Dinner -->
+					<!-- <div class="d-flex mb-4">
+						<div class="bg-light p-3 rounded me-3" style="height: 60px;">
+							<i class="fas fa-users fs-4" style="color: #019087;"></i>
+						</div>
+						<div>
+							<h3 class="fs-4 fw-semibold mb-2" style="color: #019087;">Gala Dinner & Networking</h3>
+							<p class="text-secondary mb-0">7:00 PM onwards</p>
+						</div>
+					</div> -->
+				</div>
+				<!-- Right Column - Image or other content -->
+				<div class="col-lg-6" data-aos="fade-left" data-aos-duration="1000">
+					<div class="img1 image-anime reveal">
+						<img src="assets/img/brand/muc.png" alt="Venue Image" class="img-fluid rounded shadow-sm"
+							style="height: 320px;">
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!--===== VENUE AREA ENDS =======-->
+
+	<!--===== CONTACT AREA STARTS =======-->
+	<div class="contact-inner-section sp1" style="background-color: antiquewhite;">
+		<div class="container">
+			<div class="row mb-5">
+				<div class="col-lg-7 m-auto">
+					<div class="brand-header heading6 text-center">
+						<h2 class="text-anime-style-3 mb-3">Contact Us</h2>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-6">
+					<div class="img1 image-anime">
+						<img src="assets/img/elements/contactNew.jpeg" alt="" />
+					</div>
+				</div>
+
+				<div class="col-lg-6" data-aos="zoom-in" data-aos-duration="1000">
+					<div class="contact4-boxarea">
+						<h3 class="text-anime-style-3" style="color: #019087;text-transform: none;">Get In Touch Now
+						</h3>
+						<div class="space8"></div>
+						<form id="contactForm" onsubmit="handleSubmit(event)">
+							<div class="row">
+								<div class="col-lg-6 col-md-6">
+									<div class="input-area">
+										<input type="text" id="name" name="name" placeholder="Name" />
+									</div>
+								</div>
+								<div class="col-lg-6 col-md-6">
+									<div class="input-area">
+										<input type="text" id="phone" name="phone" placeholder="Phone" />
+									</div>
+								</div>
+
+								<div class="col-lg-12 col-md-6">
+									<div class="input-area">
+										<input type="email" id="email" name="email" placeholder="Email" />
+									</div>
+								</div>
+								<div class="col-lg-12 col-md-6">
+									<div class="input-area">
+										<input type="text" id="subject" name="subject" placeholder="Subject" />
+									</div>
+								</div>
+								<div class="col-lg-12">
+									<div class="input-area">
+										<textarea id="message" name="message" placeholder="Message"></textarea>
+									</div>
+								</div>
+
+								<div class="col-lg-12">
+									<div class="space24"></div>
+									<div class="input-area text-end">
+										<button type="submit" id="submitBtn" class="vl-btn1">Send Message</button>
+									</div>
+								</div>
+							</div>
+						</form>
+						<div id="successMessage" style="display: none; color: green; margin-top: 10px;">
+							Thank you for your message! We'll get back to you soon.
+						</div>
+						<div id="errorMessage" style="display: none; color: red; margin-top: 10px;">
+							There was an error sending your message. Please try again.
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--===== CONTACT AREA ENDS =======-->
+
+	<!--===== FOOTER AREA STARTS =======-->
+	<div class="footer4-sertion-area">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-3 col-md-6">
+					<div class="footer-logo-area">
+						<a href="index.html">
+							<div class="site-logo">
+								<img src="assets/img/sponsors_logo/footer_logo.png" alt="logo">
+							</div>
+						</a>
+						<div class="space16"></div>
+						<p>We are committed to provide the Intersection of Mathematical Insight, Management Excellence,
+							and
+							Technological Innovation.</p>
+						<div class="space24"></div>
+						<!-- <ul>
+							<li>
+								<a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+							</li>
+							<li>
+								<a href="#"><i class="fa-brands fa-instagram"></i></a>
+							</li>
+							<li>
+								<a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+							</li>
+							<li>
+								<a href="#" class="m-0"><i class="fa-brands fa-pinterest-p"></i></a>
+							</li>
+						</ul> -->
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-6">
+					<div class="link-content">
+						<h3>Quick Links</h3>
+						<ul>
+							<li><a href="about.html">Conference</a></li>
+							<li><a href="features.html">Features</a></li>
+							<li><a href="sponsors.html">Events</a></li>
+							<li><a href="register.html">Register</a></li>
+							<li><a href="sponsors.html">Sponsors</a></li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="col-lg-3 col-md-6">
+					<div class="link-content2">
+						<h3>Contact Us</h3>
+						<ul>
+							<li>
+								<a href="tel:+91-9540111207" target="_blank" style="display: flex;">
+									<img src="assets/img/icons/phn1.svg" alt="" />
+									<div class="">
+										<span>+91-9540111207</span> <br>
+										<span style="margin-right: 10px;">+91-9540111307</span>
+									</div>
+								</a>
+							</li>
+							<li>
+								<a href="#" target="_blank"><img src="assets/img/icons/location1.svg" alt="" />Majan
+									University College,
+									Muscat, Sultanate of Oman
+								</a>
+							</li>
+							<li>
+								<a href="mailto:info@icmmcs.org" target="_blank"><img src="assets/img/icons/mail1.svg"
+										alt="" />info@icmmcs.org</a>
+							</li>
+							<li>
+								<a href="https://www.icmmcs.org" target="_blank"><img src="assets/img/icons/world1.svg"
+										alt="" />www.icmmcs.org</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-4 col-md-6">
+					<div class="footer-social-box">
+						<h3>Muscat Visuals</h3>
+						<div class="space12"></div>
+						<div class="row">
+							<div class="col-lg-4 col-md-4 col-4">
+								<div class="img1">
+									<img src="https://xclusive-oman.s3.amazonaws.com/traveon/packageImg-1752134198441-rkztmg.jpg"
+										alt="" />
+									<div class="icons">
+										<a href="https://www.instagram.com/traveonventures/"><i
+												class="fa-brands fa-instagram"></i></a>
+									</div>
+								</div>
+							</div>
+							<div class="col-lg-4 col-md-4 col-4">
+								<div class="img1">
+									<img src="https://xclusive-oman.s3.amazonaws.com/traveon/packageImg-1752134290684-u36yz8.jpg"
+										alt="" />
+									<div class="icons">
+										<a href="https://www.instagram.com/traveonventures/"><i
+												class="fa-brands fa-instagram"></i></a>
+									</div>
+								</div>
+							</div>
+							<div class="col-lg-4 col-md-4 col-4">
+								<div class="img1">
+									<img src="https://xclusive-oman.s3.amazonaws.com/traveon/packageImg-1752134309987-89nqj3.jpg"
+										alt="" />
+									<div class="icons">
+										<a href="https://www.instagram.com/traveonventures/"><i
+												class="fa-brands fa-instagram"></i></a>
+									</div>
+								</div>
+							</div>
+							<div class="col-lg-4 col-md-4 col-4">
+								<div class="img1">
+									<img src="https://xclusive-oman.s3.amazonaws.com/traveon/packageImg-1752134324458-18ytpl.jpg"
+										alt="" />
+									<div class="icons">
+										<a href="https://www.instagram.com/traveonventures/"><i
+												class="fa-brands fa-instagram"></i></a>
+									</div>
+								</div>
+							</div>
+							<div class="col-lg-4 col-md-4 col-4">
+								<div class="img1">
+									<img src="https://xclusive-oman.s3.amazonaws.com/traveon/packageImg-1752134351489-auc026.jpg"
+										alt="" />
+									<div class="icons">
+										<a href="https://www.instagram.com/traveonventures/"><i
+												class="fa-brands fa-instagram"></i></a>
+									</div>
+								</div>
+							</div>
+							<div class="col-lg-4 col-md-4 col-4">
+								<div class="img1">
+									<img src="assets/img/elements/muscut.jpg" alt="" />
+									<div class="icons">
+										<a href="https://www.instagram.com/traveonventures/"><i
+												class="fa-brands fa-instagram"></i></a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="space60"></div>
+			<div class="row">
+				<div class="col-lg-12">
+					<div class="copyright">
+						<p>&copy; Copyright 2025 - Traveon Ventures LLP. All Right Reserved</p>
+					</div>
+					<div class="privacy" style="display: flex; justify-content: end; gap: 20px;">
+						<a href="event-policy.html">Event Policies</a> |
+						<a href="code-of-conduct.html">Code Of Conduct</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--===== FOOTER AREA ENDS =======-->
+
+	<!--===== JS SCRIPT LINK =======-->
+	<script src="assets/js/vendor/bootstrap.min.js"></script>
+	<script src="assets/js/vendor/fontawesome.js"></script>
+	<script src="assets/js/vendor/aos.js"></script>
+	<script src="assets/js/vendor/jquery.appear.js"></script>
+	<script src="assets/js/vendor/jquery.odometer.min.js"></script>
+	<script src="assets/js/vendor/sidebar.js"></script>
+	<script src="assets/js/vendor/magnific-popup.js"></script>
+	<script src="assets/js/vendor/gsap.min.js"></script>
+	<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+	<script src="assets/js/vendor/Splitetext.js"></script>
+	<script src="assets/js/vendor/mobilemenu.js"></script>
+	<script src="assets/js/vendor/owlcarousel.min.js"></script>
+	<script src="assets/js/vendor/nice-select.js"></script>
+	<script src="assets/js/vendor/waypoints.js"></script>
+	<script src="assets/js/vendor/slick-slider.js"></script>
+	<script src="assets/js/vendor/circle-progress.js"></script>
+	<script src="assets/js/main.js"></script>
+
+	<script>
+		// Animation for sections
+		function handleScroll() {
+			const sections = document.querySelectorAll('.section');
+
+			sections.forEach(section => {
+				const sectionTop = section.getBoundingClientRect().top;
+				const windowHeight = window.innerHeight;
+
+				if (sectionTop < windowHeight * 0.85) {
+					section.classList.add('visible');
+				}
+			});
+		}
+
+		// Initialize animations
+		window.addEventListener('scroll', handleScroll);
+		window.addEventListener('load', handleScroll);
+
+		// Smooth scrolling for anchor links
+		document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+			anchor.addEventListener('click', function (e) {
+				e.preventDefault();
+
+				const targetId = this.getAttribute('href');
+				const targetElement = document.querySelector(targetId);
+
+				if (targetElement) {
+					window.scrollTo({
+						top: targetElement.offsetTop - 80,
+						behavior: 'smooth'
+					});
+				}
+			});
+		});
+
+		// Add animation to elements when they come into view
+		const observerOptions = {
+			root: null,
+			rootMargin: '0px',
+			threshold: 0.25
+		};
+
+		const observer = new IntersectionObserver((entries, observer) => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('animate__animated');
+					entry.target.classList.add('animate__fadeInUp');
+					observer.unobserve(entry.target);
+				}
+			});
+		}, observerOptions);
+
+		// Target elements for intersection observer
+		document.querySelectorAll('.theme-box, .opportunities-box').forEach(element => {
+			observer.observe(element);
+		});
+
+		// Button hover effects
+		const buttons = document.querySelectorAll('.btn-custom');
+		buttons.forEach(button => {
+			button.addEventListener('mouseenter', function () {
+				this.style.transform = 'translateY(-5px)';
+				this.style.boxShadow = '0 8px 15px rgba(0,0,0,0.2)';
+			});
+
+			button.addEventListener('mouseleave', function () {
+				this.style.transform = '';
+				this.style.boxShadow = '';
+			});
+		});
+
+		// Logo hover effects
+		const logoContainers = document.querySelectorAll('.logo-container');
+		logoContainers.forEach(container => {
+			container.addEventListener('mouseenter', function () {
+				this.style.transform = 'scale(1.05)';
+			});
+
+			container.addEventListener('mouseleave', function () {
+				this.style.transform = '';
+			});
+		});
+
+		// Add additional pages dynamically
+		function loadPage(pageName) {
+			const pageContainer = document.getElementById('page-container');
+
+			// Here you would typically fetch the content via AJAX
+			// For demo purposes, we'll just toggle visibility
+			const pages = document.querySelectorAll('[id$="-page"]');
+			pages.forEach(page => {
+				page.style.display = 'none';
+			});
+
+			const targetPage = document.getElementById(pageName + '-page');
+			if (targetPage) {
+				targetPage.style.display = 'block';
+				window.scrollTo({
+					top: 0,
+					behavior: 'smooth'
+				});
+			}
+		}
+
+		// Mobile menu toggle
+		const toggleButton = document.querySelector('.navbar-toggler');
+		const navbarCollapse = document.querySelector('.navbar-collapse');
+
+		if (toggleButton && navbarCollapse) {
+			toggleButton.addEventListener('click', function () {
+				navbarCollapse.classList.toggle('show');
+			});
+		}
+
+		// Responsive adjustments
+		function handleResponsiveChanges() {
+			const windowWidth = window.innerWidth;
+
+			if (windowWidth < 768) {
+				// Mobile adjustments
+				document.querySelectorAll('.organizer-card').forEach(card => {
+					card.classList.add('mb-3');
+				});
+			} else {
+				// Desktop adjustments
+				document.querySelectorAll('.organizer-card').forEach(card => {
+					card.classList.remove('mb-3');
+				});
+			}
+		}
+
+		// Call responsive adjustments on load and resize
+		window.addEventListener('load', handleResponsiveChanges);
+		window.addEventListener('resize', handleResponsiveChanges);
+
+		async function handleSubmit(event) {
+			event.preventDefault();
+
+			const submitBtn = document.getElementById('submitBtn');
+			const successMessage = document.getElementById('successMessage');
+			const errorMessage = document.getElementById('errorMessage');
+
+			submitBtn.disabled = true;
+			successMessage.style.display = 'none';
+			errorMessage.style.display = 'none';
+
+			const formData = {
+				name: document.getElementById('name').value,
+				phone: document.getElementById('phone').value,
+				email: document.getElementById('email').value,
+				subject: document.getElementById('subject').value,
+				message: document.getElementById('message').value
+			};
+
+			try {
+				const response = await fetch('https://icmmcs-backend-production.up.railway.app/api/contact', {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json',
+					},
+					body: JSON.stringify(formData)
+				});
+
+				if (response.ok) {
+					document.getElementById('contactForm').reset();
+					successMessage.style.display = 'block';
+				} else {
+					throw new Error('Failed to send message');
+				}
+			} catch (error) {
+				console.error('Error:', error);
+				errorMessage.style.display = 'block';
+			} finally {
+				submitBtn.disabled = false;
+			}
+		}
+
+		// Smooth infinite carousel for Conference Co-Chairs
+		(function () {
+			const carousel = document.getElementById('co-chairs-carousel');
+			if (!carousel) return;
+			const track = carousel.querySelector('.carousel-track');
+			const slides = Array.from(track.children);
+			const slideCount = slides.length;
+			const slideWidth = slides[0].offsetWidth + parseInt(getComputedStyle(track).gap || 20, 10);
+
+			// Clone slides for seamless looping
+			slides.forEach(slide => {
+				const clone = slide.cloneNode(true);
+				clone.classList.add('clone');
+				track.appendChild(clone);
+			});
+
+			let position = 0;
+			let rafId;
+			const speed = 0.5; // px per frame, adjust for speed
+
+			function animate() {
+				position -= speed;
+				// When we've scrolled past the original slides, reset position
+				if (Math.abs(position) >= slideWidth * slideCount) {
+					position = 0;
+				}
+				track.style.transform = `translateX(${position}px)`;
+				rafId = requestAnimationFrame(animate);
+			}
+
+			// Pause on hover
+			carousel.addEventListener('mouseenter', () => cancelAnimationFrame(rafId));
+			carousel.addEventListener('mouseleave', () => animate());
+
+			// Start animation
+			animate();
+		})();
+	</script>
+</body>
+
+</html>
