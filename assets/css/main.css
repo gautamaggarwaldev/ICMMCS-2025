@@ -24215,16 +24215,7 @@ body {
   box-shadow: 0 10px 26px rgba(16, 24, 40, 0.08);
 }
 
-.journals-title {
-  font-size: 15.72px;
-  margin-bottom: 4px;
-  color: #000; /* dark slate */
-}
 
-.journals-subtitle {
-  font-size: 15.72px;
-  color: #000; /* muted */
-}
 
 .journal-list {
   max-width: 920px;
