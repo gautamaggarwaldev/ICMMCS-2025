@@ -72,7 +72,16 @@ $(".tx-search-close").on("click", function (e) {
     }
 //========== VIDEO POPUP ENDS ============= //
 AOS.init;
-AOS.init({disable: 'mobile'});
+// AOS.init({disable: 'mobile'});
+AOS.init({
+  startEvent: 'DOMContentLoaded',
+  offset: 60,          // trigger a bit earlier
+  duration: 400,       // was ~1000ms via CSS, now ~0.4s
+  easing: 'ease-out',
+  once: true,          // don't re-animate on scroll up
+  mirror: false,
+  disable: false       // keep on mobile (set true if you want to skip on phones)
+});
 
 //========== NICE SELECT ============= //
 $('select').niceSelect();
@@ -677,15 +686,15 @@ targetDate.setSeconds(targetDate.getSeconds() + 44);
 //========== GSAP AREA ============= //
 
 if ($('.text-anime-style-1').length) {
-  let staggerAmount 	= 0.05,
+  let staggerAmount 	= 0.035,
   translateXValue = 0,
-  delayValue 		= 0.5,
+  delayValue 		= 0.08,
    animatedTextElements = document.querySelectorAll('.text-anime-style-1');
 
   animatedTextElements.forEach((element) => {
   let animationSplitText = new SplitText(element, { type: "chars, words" });
     gsap.from(animationSplitText.words, {
-    duration: 1,
+    duration: 0.45,
     delay: delayValue,
     x: 20,
     autoAlpha: 0,
@@ -696,16 +705,16 @@ if ($('.text-anime-style-1').length) {
   }
 
   if ($('.text-anime-style-2').length) {
-  let	 staggerAmount 		= 0.05,
-   translateXValue	= 20,
-   delayValue 		= 0.5,
+  let	 staggerAmount 		= 0.035,
+   translateXValue	= 14,
+   delayValue 		= 0.08,
    easeType 			= "power2.out",
    animatedTextElements = document.querySelectorAll('.text-anime-style-2');
 
   animatedTextElements.forEach((element) => {
   let animationSplitText = new SplitText(element, { type: "chars, words" });
     gsap.from(animationSplitText.chars, {
-      duration: 1,
+      duration: 0.45,
       delay: delayValue,
       x: translateXValue,
       autoAlpha: 0,
@@ -743,7 +752,7 @@ if ($('.text-anime-style-1').length) {
     y: "0",
     rotateX: "0",
     opacity: 1,
-    duration: 1,
+    duration: 0.60,
     ease: Back.easeOut,
     stagger: 0.02,
   });
@@ -755,8 +764,8 @@ if($('.reveal').length)
 let revealContainers=document.querySelectorAll(".reveal");
 revealContainers.forEach((container)=>{let image=container.querySelector("img");
 let tl=gsap.timeline({scrollTrigger:{trigger:container,toggleActions:"play none none none"}});
-tl.set(container,{autoAlpha:1});tl.from(container,1.5,{xPercent:-100,ease:Power2.out});
-tl.from(image,1.5,{xPercent:100,scale:1.3,delay:-1.5,ease:Power2.out});})
+tl.set(container,{autoAlpha:1});tl.from(container,0.75,{xPercent:-100,ease:Power2.out});
+tl.from(image,0.75,{xPercent:100,scale:1.12,delay:-0.70,ease:Power2.out});})
 ;}
     
 
