@@ -139,6 +139,10 @@
 			box-shadow: 0 0 0 0.2rem rgba(1, 144, 135, 0.25);
 		}
 
+		#loginForm .form-control::placeholder { opacity: .85; transition: opacity .15s ease-in-out; }
+  		#loginForm .form-control:focus::placeholder { opacity: 0; }
+  		#loginForm .form-control:focus::-webkit-input-placeholder { opacity: 0; }
+
 		.btn-login {
 			background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
 			border: none;
