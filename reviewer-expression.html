@@ -1,11 +1,746 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8" />
+  <title>Peer Reviewer Expression of Interest Form — ICMMCS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <link rel="shortcut icon" href="assets/img/sponsors_logo/favicon.png" />
+
+  <!-- Theme CSS (unchanged) -->
+  <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/css/vendor/aos.css" />
+  <link rel="stylesheet" href="assets/css/vendor/fontawesome.css" />
+  <link rel="stylesheet" href="assets/css/vendor/magnific-popup.css" />
+  <link rel="stylesheet" href="assets/css/vendor/mobile.css" />
+  <link rel="stylesheet" href="assets/css/vendor/owlcarousel.min.css" />
+  <link rel="stylesheet" href="assets/css/vendor/sidebar.css" />
+  <link rel="stylesheet" href="assets/css/vendor/slick-slider.css" />
+  <link rel="stylesheet" href="assets/css/vendor/nice-select.css" />
+  <link rel="stylesheet" href="assets/css/vendor/odometer.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+
+  <!-- Page-local styles (inline) -->
+  <style>
+    :root {
+      --accent: #019087;
+      --accent2: #0fb3a9;
+      --muted: #6c757d;
+      --ring: rgba(1, 144, 135, .25);
+    }
+
+    /* keep theme overlay from covering content on desktop */
+    @media (min-width: 992px) {
+      .header-area .body-overlay {
+        display: none !important;
+      }
+    }
+
+    /* simple hero */
+    .hero {
+      /* background: linear-gradient(135deg, #e8fffb 0%, #f7fbff 50%, #eaf8ff 100%); */
+      border-bottom: 1px solid #e9eef3;
+      padding: 48px 0 24px;
+      z-index: 1;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-weight: 800;
+      color: #1d2b2a;
+      letter-spacing: .2px;
+    }
+
+    /* page/form */
+    #rf-page {
+      padding: 32px 0 64px;
+      background: #f6f8fb;
+      position: relative;
+      z-index: 1;
+    }
+
+    .rf-card {
+      background: #fff;
+      border: 1px solid #eef2f6;
+      border-radius: 18px;
+      /* box-shadow: 0 10px 20px rgba(0, 0, 0, .03), 0 2px 8px rgba(0, 0, 0, .02); */
+      padding: 24px 24px 28px;
+    }
+
+    .rf-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #2b2b2b;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .rf-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+
+    .rf-label {
+      font-weight: 600;
+      color: #2b2b2b;
+    }
+
+    .rf-req::after {
+      content: " *";
+      color: #dc3545;
+    }
+
+    .rf-help {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-top: .35rem;
+    }
+
+    .rf-input,
+    .rf-select,
+    .rf-textarea {
+      border: 2px solid #e9ecef;
+      border-radius: 12px;
+      padding: .85rem .95rem;
+      background: #fff;
+    }
+
+    .rf-input:focus,
+    .rf-select:focus,
+    .rf-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 .2rem var(--ring);
+    }
+
+    .rf-textarea {
+      min-height: 110px;
+    }
+
+    .rf-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: .8rem 1.1rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(1, 144, 135, .18);
+    }
+
+    .rf-btn:hover {
+      filter: brightness(.98);
+    }
+
+    .btn-outline-secondary {
+      border-radius: 12px;
+    }
+
+    .header-area.header-sticky {
+      z-index: 1050;
+    }
+
+    /* optional fallback spacing if JS hasn’t run yet */
+    @media (min-width: 992px) {
+      .hero {
+        margin-top: 96px;
+      }
+    }
+
+    @media (max-width: 991.98px) {
+      .hero {
+        margin-top: 70px;
+      }
+    }
+
+
+
+
+    /* --- Sticky header: full-width on scroll --- */
+    .header-area.header-sticky {
+      z-index: 1060;
+      /* above content */
+    }
+
+    /* enter sticky mode */
+    .header-area.header-sticky.is-stuck {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100vw;
+      background: transparent;
+      /* inner element has the bg */
+      transform: translateY(-100%);
+      transition: transform .3s ease;
+    }
+
+    /* visible state */
+    .header-area.header-sticky.is-stuck.show {
+      transform: translateY(0);
+    }
+
+    /* break out of the theme's max-width container while sticky */
+    .header-area.header-sticky.is-stuck>.container,
+    .header-area.header-sticky.is-stuck .row,
+    .header-area.header-sticky.is-stuck .col-lg-12 {
+      max-width: 100% !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    /* make the white bar span the full viewport */
+    .header-area.header-sticky .header-elements {
+      background: rgba(255, 255, 255, .78);
+      backdrop-filter: saturate(160%) blur(12px);
+      border: 1px solid rgba(255, 255, 255, .6);
+      border-radius: 18px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, .08);
+      transition: border-radius .25s ease, padding .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+
+    .header-area.header-sticky.is-stuck .header-elements {
+      border-radius: 0 !important;
+      background: rgba(255, 255, 255, .98);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .10);
+      padding-block: 12px !important;
+      padding-left: 24px !important;
+      padding-right: 24px !important;
+      /* set to 0 if you want edge-to-edge content */
+    }
+
+    /* keep content above any overlays */
+    .hero,
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* desktop: never let theme overlay cover the page */
+    @media (min-width: 992px) {
+      .header-area .body-overlay {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
-<body>
-    
+
+<body class="homepage4-body">
+
+  <!--===== PAGE PROGRESS START =======-->
+  <div class="paginacontainer">
+    <div class="progress-wrap">
+      <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+      </svg>
+    </div>
+  </div>
+  <!--===== PAGE PROGRESS END =======-->
+
+  <!--===== HEADER START (unchanged) =======-->
+  <header>
+    <div class="header-area homepage4 header header-sticky d-none d-lg-block" id="header">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="header-elements">
+              <a href="index.html">
+                <div class="site-logo"><img src="assets/img/sponsors_logo/new_logo.jpg" alt="logo"></div>
+              </a>
+              <div class="main-menu">
+                <ul>
+                  <li><a href="index.html">Home </a></li>
+                  <li>
+                    <a href="#">Conference <i class="fa-solid fa-angle-down"></i></a>
+                    <ul class="dropdown-padding">
+                      <li><a href="about.html">About Conference</a></li>
+                      <li><a href="paper.html">Call For Papers</a></li>
+                      <li><a href="agenda.html">Conference Agenda</a></li>
+                      <li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a></li>
+                      <li><a href="reviewer-expression.html">Reviewer Expression</a></li>
+                      <li><a href="faq.html">FAQs</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="register.html">Register</a></li>
+                  <li><a href="sponsors.html">Sponsors</a></li>
+                  <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+              </div>
+              <div class="body-overlay"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!--===== HEADER END =======-->
+
+  <!--===== MOBILE HEADER START =======-->
+  <div class="mobile-header mobile-haeder4 d-block d-lg-none">
+    <div class="container-fluid">
+      <div class="col-12">
+        <div class="mobile-header-elements">
+          <a href="index.html">
+            <div class="site-logo" style="width:150px;"><img src="assets/img/sponsors_logo/new_logo.jpg" alt="logo">
+            </div>
+          </a>
+          <div class="mobile-nav-icon dots-menu"><i class="fa-solid fa-bars-staggered"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-sidebar mobile-sidebar4">
+    <div class="logosicon-area">
+      <a href="index.html">
+        <div class="site-logo" style="width:150px;"><img src="assets/img/sponsors_logo/new_logo.jpg" alt="logo"></div>
+      </a>
+      <div class="menu-close"><i class="fa-solid fa-xmark"></i></div>
+    </div>
+    <div class="mobile-nav mobile-nav1">
+      <ul class="mobile-nav-list nav-list1">
+        <li><a href="index.html">Home </a></li>
+        <li>
+          <a href="#">Conference <i class="fa-solid fa-angle-down"></i></a>
+          <ul class="dropdown-padding">
+            <li><a href="about.html">About Conference</a></li>
+            <li><a href="paper.html">Call For Papers</a></li>
+            <li><a href="agenda.html">Conference Agenda</a></li>
+            <li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a></li>
+            <li><a href="reviewer-expression.html">Reviewer Expression</a></li>
+            <li><a href="faq.html">FAQs</a></li>
+          </ul>
+        </li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="sponsors.html">Sponsors</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+      <div class="allmobilesection">
+        <a class="vl-btn4" href="contact.html"><span class="demo">Contact Us</span></a>
+        <div class="single-footer">
+          <h3>Contact Info</h3>
+          <div class="footer1-contact-info">
+            <div class="contact-info-single">
+              <div class="contact-info-icon"><span><i class="fa-solid fa-phone-volume"></i></span></div>
+              <div class="contact-info-text"><a href="tel:+919540111207">+91-9540111207</a></div>
+            </div>
+            <div class="contact-info-single">
+              <div class="contact-info-icon"><span><i class="fa-solid fa-envelope"></i></span></div>
+              <div class="contact-info-text"><a href="mailto:info@icmmcs.org">info@icmmcs.org</a></div>
+            </div>
+            <div class="single-footer">
+              <h3>Our Location</h3>
+              <div class="contact-info-single">
+                <div class="contact-info-icon"><span><i class="fa-solid fa-location-dot"></i></span></div>
+                <div class="contact-info-text"><a href="#">Majan University College, Muscat, Oman</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--===== MOBILE HEADER END =======-->
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="row justify-content-center text-center">
+        <div class="col-lg-10">
+          <h1 class="mb-2" style="color: #019087;">Peer Reviewer Expression of Interest Form</h1>
+          <p class="mb-0 text-muted">
+            Share your expertise and join our reviewer network. Fields marked with (<span class="text-danger">*</span>)
+            are required.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE (FORM) ===== -->
+  <section id="rf-page">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-xl-9 col-lg-10">
+          <div class="rf-card" id="rf-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="rf-title">
+                <span class="badge rounded-pill rf-badge"><i class="fa-solid fa-pen-clip"></i></span>
+                Reviewer Details
+              </div>
+              <span class="text-muted small">ICMMCS</span>
+            </div>
+
+            <form id="reviewerForm" novalidate>
+              <div class="row g-3">
+                <!-- Name -->
+                <div class="col-md-6">
+                  <label class="rf-label rf-req" for="name">Name</label>
+                  <input id="name" type="text" class="form-control rf-input" placeholder="Your full name" required>
+                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
+                    Please enter your title/forenames and surname.
+                  </small>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-6">
+                  <label class="rf-label rf-req" for="email">Email</label>
+                  <input id="email" type="email" class="form-control rf-input" placeholder="you@example.com" required>
+                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
+                    We will contact you if we receive applications suitable for your skills and experience.
+                  </small>
+                </div>
+
+                <!-- Current Job Title -->
+                <div class="col-md-6">
+                  <label class="rf-label rf-req" for="currentJobTitle">Current Job Title</label>
+                  <input id="currentJobTitle" type="text" class="form-control rf-input"
+                    placeholder="e.g. Associate Professor" required>
+                </div>
+
+                <!-- Institution / Organisation -->
+                <div class="col-md-6">
+                  <label class="rf-label rf-req" for="institution">Institution / Organisation</label>
+                  <input id="institution" type="text" class="form-control rf-input"
+                    placeholder="Your institution / organisation" required>
+                </div>
+
+                <!-- Education -->
+                <div class="col-12">
+                  <label class="rf-label" for="education">Education</label>
+                  <textarea id="education" class="form-control rf-textarea"
+                    placeholder='List degrees (comma separated) e.g. "PhD in CS, MSc AI"'></textarea>
+                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
+                    List relevant undergraduate and postgraduate degrees and specify whether you have completed a
+                    doctorate.
+                  </small>
+                </div>
+
+                <!-- Subject Area -->
+                <div class="col-12">
+                  <label class="rf-label" for="subjectArea">Subject Area</label>
+                  <textarea id="subjectArea" class="form-control rf-textarea"
+                    placeholder='e.g. "Applied Mathematics, Cybersecurity, Artificial Intelligence, Marketing, Machine Learning, Organizational Behavior"'></textarea>
+                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
+                    For example: Applied Mathematics, Cybersecurity, Artificial Intelligence, Marketing, Machine
+                    Learning, Organizational Behavior.
+                  </small>
+                </div>
+
+                <!-- Methodological Expertise -->
+                <div class="col-12">
+                  <label class="rf-label" for="methodologicalExpertise">Methodological Expertise</label>
+                  <textarea id="methodologicalExpertise" class="form-control rf-textarea"
+                    placeholder='e.g. "Quantitative research, Qualitative research"'></textarea>
+                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
+                    For example: quantitative research, qualitative research.
+                  </small>
+                </div>
+
+                <!-- Research / Subject Interests -->
+                <div class="col-12">
+                  <label class="rf-label" for="researchInterest">Research / Subject Interests</label>
+                  <textarea id="researchInterest" class="form-control rf-textarea"
+                    placeholder="Comma-separated values or a short description"></textarea>
+                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
+                    Please include details of your research and/or teaching interests.
+                  </small>
+                </div>
+
+                <!-- Previous Peer Review Experience -->
+                <div class="col-12">
+                  <label class="rf-label" for="previousPeerReviewExperience">Previous Peer Review Experience</label>
+                  <textarea id="previousPeerReviewExperience" class="form-control rf-textarea"
+                    placeholder="Briefly describe any review experience"></textarea>
+                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
+                    Not essential; if applicable briefly detail any experience (e.g., grants, journal articles, student
+                    projects).
+                  </small>
+                </div>
+
+                <!-- Conflict of Interest -->
+                <div class="col-12">
+                  <label class="rf-label" for="conflictOfInterest">Conflict of Interest</label>
+                  <textarea id="conflictOfInterest" class="form-control rf-textarea"
+                    placeholder="List institutions/organisations that could be conflicts"></textarea>
+                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
+                    Do not act as a reviewer if a conflict exists (e.g., friend/relative; you helped prepare the bid;
+                    application from your own institution; or from an institution where you have an active consultative,
+                    personal, or employment role). Also list any such institutions/organisations.
+                  </small>
+                </div>
+
+                <!-- Upload CV -->
+                <div class="col-12">
+                  <label class="rf-label" for="cvFile">Upload your CV (PDF/DOCX)</label>
+                  <input id="cvFile" type="file" class="form-control rf-input" accept=".pdf,.docx">
+                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
+                    Accepted formats: .pdf, .docx (max 10MB).
+                  </small>
+                </div>
+              </div>
+
+              <div class="mt-4 d-flex gap-2">
+                <button id="submitBtn" type="submit" class="rf-btn">
+                  <span class="spinner-border spinner-border-sm me-1 d-none" id="btnSpinner" role="status"
+                    aria-hidden="true"></span>
+                  Submit Form
+                </button>
+                <button type="reset" class="btn btn-outline-secondary">Clear</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Toast (already wired by your script) -->
+          <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080">
+            <div id="formToast" class="toast align-items-center text-bg-success border-0" role="alert"
+              aria-live="assertive" aria-atomic="true">
+              <div class="d-flex">
+                <div class="toast-body" id="toastMessage">Form submitted successfully.</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                  aria-label="Close"></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!--===== FOOTER AREA STARTS (unchanged) =======-->
+  <div class="footer4-sertion-area">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-logo-area">
+            <a href="index.html">
+              <div class="site-logo"><img src="assets/img/sponsors_logo/footer_logo.png" alt="logo"></div>
+            </a>
+            <div class="space16"></div>
+            <p>We are committed to provide the Intersection of Mathematical Insight, Management Excellence, and
+              Technological Innovation.</p>
+            <div class="space24"></div>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <div class="link-content">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="about.html">Conference</a></li>
+              <li><a href="features.html">Features</a></li>
+              <li><a href="sponsors.html">Events</a></li>
+              <li><a href="register.html">Register</a></li>
+              <li><a href="sponsors.html">Sponsors</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <div class="link-content2">
+            <h3>Contact Us</h3>
+            <ul>
+              <li>
+                <a href="tel:+91-9540111207" target="_blank" style="display:flex;">
+                  <img src="assets/img/icons/phn1.svg" alt="" />
+                  <div><span>+91-9540111207</span> <br><span style="margin-right:10px;">+91-9540111307</span></div>
+                </a>
+              </li>
+              <li><a href="#" target="_blank"><img src="assets/img/icons/location1.svg" alt="" />Majan University
+                  College, Muscat, Sultanate of Oman</a></li>
+              <li><a href="mailto:info@icmmcs.org" target="_blank"><img src="assets/img/icons/mail1.svg"
+                    alt="" />info@icmmcs.org</a></li>
+              <li><a href="https://www.icmmcs.org" target="_blank"><img src="assets/img/icons/world1.svg"
+                    alt="" />www.icmmcs.org</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-social-box">
+            <h3>Images of Host City</h3>
+            <div class="space12"></div>
+            <div class="row">
+              <div class="col-4">
+                <div class="img1"><img
+                    src="https://xclusive-oman.s3.amazonaws.com/traveon/packageImg-1752134198441-rkztmg.jpg" alt="" />
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="img1"><img
+                    src="https://xclusive-oman.s3.amazonaws.com/traveon/packageImg-1752134290684-u36yz8.jpg" alt="" />
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="img1"><img
+                    src="https://xclusive-oman.s3.amazonaws.com/traveon/packageImg-1752134309987-89nqj3.jpg" alt="" />
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="img1"><img
+                    src="https://xclusive-oman.s3.amazonaws.com/traveon/packageImg-1752134324458-18ytpl.jpg" alt="" />
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="img1"><img
+                    src="https://xclusive-oman.s3.amazonaws.com/traveon/packageImg-1752134351489-auc026.jpg" alt="" />
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="img1"><img src="assets/img/elements/muscut.jpg" alt="" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="space60"></div>
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="copyright">
+            <p>&copy; Copyright 2025 - Traveon Ventures LLP. All Right Reserved</p>
+          </div>
+          <div class="privacy" style="display:flex; justify-content:end; gap:20px;">
+            <a href="event-policy.html">Event Policies</a> | <a href="code-of-conduct.html">Code Of Conduct</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--===== FOOTER END =======-->
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+  <!-- Page script -->
+  <script>
+    const API_URL = "http://localhost:5000/api/reviewer-expression";
+    const form = document.getElementById("reviewerForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const btnSpinner = document.getElementById("btnSpinner");
+    const toastEl = document.getElementById("formToast");
+    const toastMsg = document.getElementById("toastMessage");
+    const toast = new bootstrap.Toast(toastEl, { delay: 4000 });
+
+    const splitCSV = (s) => {
+      if (!s) return [];
+      s = s.trim();
+      if (s.startsWith("[") && s.endsWith("]")) { try { return JSON.parse(s); } catch { } }
+      return s.split(",").map(x => x.trim()).filter(Boolean);
+    };
+
+    function setLoading(v) { submitBtn.disabled = v; btnSpinner.classList.toggle("d-none", !v); }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const currentJobTitle = document.getElementById("currentJobTitle").value.trim();
+      const institution = document.getElementById("institution").value.trim();
+
+      if (!name || !email || !currentJobTitle || !institution) {
+        toastMsg.textContent = "Please fill all required fields (Name, Email, Job Title, Institution).";
+        toastEl.classList.remove("text-bg-success"); toastEl.classList.add("text-bg-danger"); toast.show();
+        return;
+      }
+
+      const payload = {
+        name, email, currentJobTitle, institution,
+        education: splitCSV(document.getElementById("education").value),
+        subjectArea: splitCSV(document.getElementById("subjectArea").value),
+        methodologicalExpertise: splitCSV(document.getElementById("methodologicalExpertise").value),
+        researchInterest: splitCSV(document.getElementById("researchInterest").value),
+        previousPeerReviewExperience: document.getElementById("previousPeerReviewExperience").value.trim() || null,
+        conflictOfInterest: document.getElementById("conflictOfInterest").value.trim() || null
+      };
+
+      const fd = new FormData();
+      fd.append("data", JSON.stringify(payload));
+      const cv = document.getElementById("cvFile").files[0];
+      if (cv) {
+        if (cv.size > 10 * 1024 * 1024) {
+          toastMsg.textContent = "CV is too large (max 10MB).";
+          toastEl.classList.remove("text-bg-success"); toastEl.classList.add("text-bg-danger"); toast.show();
+          return;
+        }
+        fd.append("cvFile", cv);
+      }
+
+      try {
+        setLoading(true);
+        const res = await fetch(API_URL, { method: "POST", body: fd });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.message || "Submission failed");
+        toastMsg.textContent = "Form submitted successfully. Thank you!";
+        toastEl.classList.remove("text-bg-danger"); toastEl.classList.add("text-bg-success"); toast.show();
+        form.reset();
+      } catch (err) {
+        toastMsg.textContent = err.message || "Something went wrong";
+        toastEl.classList.remove("text-bg-success"); toastEl.classList.add("text-bg-danger"); toast.show();
+      } finally {
+        setLoading(false);
+      }
+    });
+    (function () {
+      function currentHeaderEl() {
+        const desk = document.querySelector('.header-area.header-sticky');
+        const mob = document.querySelector('.mobile-header');
+        // use whichever is visible
+        if (desk && getComputedStyle(desk).display !== 'none') return desk;
+        if (mob && getComputedStyle(mob).display !== 'none') return mob;
+        return null;
+      }
+      function offsetHero() {
+        const hero = document.querySelector('.hero');
+        const header = currentHeaderEl();
+        if (!hero || !header) return;
+        const h = header.getBoundingClientRect().height;
+        hero.style.marginTop = h + 'px';
+        hero.style.scrollMarginTop = h + 'px'; // anchors scroll correctly too
+      }
+      window.addEventListener('load', offsetHero);
+      window.addEventListener('resize', offsetHero);
+    })();
+
+    (function () {
+      const header = document.querySelector('.header-area.header-sticky');
+      if (!header) return;
+
+      let stuck = false;
+
+      function setBodyOffset() {
+        document.body.style.paddingTop = stuck ? header.offsetHeight + 'px' : '';
+      }
+
+      function onScroll() {
+        const y = window.scrollY || document.documentElement.scrollTop;
+
+        if (y > 80) {                     // threshold to enter sticky
+          if (!stuck) {
+            header.classList.add('is-stuck', 'show');  // full-width and visible
+            stuck = true;
+            setBodyOffset();
+          }
+        } else if (stuck) {               // leave sticky near top
+          header.classList.remove('is-stuck', 'show');
+          stuck = false;
+          setBodyOffset();
+        }
+      }
+
+      window.addEventListener('load', () => { onScroll(); });
+      window.addEventListener('resize', setBodyOffset);
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
 </body>
+
 </html>

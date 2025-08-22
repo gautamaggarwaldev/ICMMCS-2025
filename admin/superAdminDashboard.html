@@ -358,6 +358,20 @@
 				display: none !important;
 			}
 		}
+
+
+		/* Let the dropdown escape the cell in the EOI Status column */
+		#reviewerExpressionsTable td.status-cell {
+			overflow: visible !important;
+			position: relative;
+			/* anchor for the menu */
+			z-index: 2;
+		}
+
+		/* keep menus above the table */
+		#reviewerExpressionsTable .dropdown-menu {
+			z-index: 5000;
+		}
 	</style>
 </head>
 
@@ -408,6 +422,12 @@
 					<i class="fas fa-users-cog"></i>Reviewing Committee
 				</a>
 			</li>
+			<li class="nav-item">
+				<a class="nav-link" href="#" onclick="showSection('reviewer-expressions')">
+					<i class="fas fa-user-check"></i>Expression of Interest
+				</a>
+			</li>
+
 			<li class="nav-item">
 				<a class="nav-link" href="#" onclick="showSection('analytics')">
 					<i class="fas fa-chart-bar"></i>Analytics
@@ -674,6 +694,44 @@
 						</tr>
 					</thead>
 					<tbody></tbody>
+				</table>
+			</div>
+		</div>
+
+
+		<!-- Reviewer Expressions Section -->
+		<div id="reviewerExpressionsSection" class="content-section d-none">
+			<h2 class="section-title">Reviewer Expressions of Interest</h2>
+			<div class="d-flex justify-content-between align-items-center mb-3">
+				<div class="d-flex gap-2">
+					<button class="btn btn-success" id="btnExportReviewerCsv">
+						<i class="fas fa-download me-2"></i>Export CSV
+					</button>
+				</div>
+				<div class="d-flex align-items-center gap-3">
+					<span class="me-2">Total:</span>
+					<span class="badge bg-primary" id="reviewerExpressionsCount">0</span>
+				</div>
+			</div>
+			<div class="table-responsive" style="overflow: visible !important; position: relative; z-index: 1;">
+				<table id="reviewerExpressionsTable" class="table table-hover" style="width: 100%;">
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Name</th>
+							<th>Email</th>
+							<th>Job Title</th>
+							<th>Institution</th>
+							<th>Education</th>
+							<th>Subject Areas</th>
+							<th>Methods</th>
+							<th>Interests</th>
+							<th>CV</th>
+							<th>Status</th>
+							<th>Submitted</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
 				</table>
 			</div>
 		</div>
@@ -1452,7 +1510,8 @@
 
 	<!-- JavaScript Libraries -->
 	<script src="../assets/js/vendor/jquery-3.7.1.min.js"></script>
-	<script src="../assets/js/vendor/bootstrap.min.js"></script>
+	<!-- use your local bundle path or the CDN below -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 	<script src="../assets/js/vendor/jquery.dataTables.min.js"></script>
 	<script src="../assets/js/vendor/dataTables.bootstrap5.min.js"></script>
 	<script src="../assets/js/vendor/dataTables.buttons.min.js"></script>
@@ -1463,6 +1522,8 @@
 
 	<script>
 		const API_BASE = 'https://icmmcs-backend-production.up.railway.app/api';
+		// const API_BASE_RE = 'http://localhost:5000/api';
+		// const API_BASE = 'https://localhost:5000/api';
 		let currentData = {};
 
 		// Check authentication on page load
@@ -1532,8 +1593,9 @@
 				'sponsors': 'sponsorsSection',
 				'reviewing-committee': 'reviewingCommitteeSection',
 				'analytics': 'analyticsSection',
-				'contacts': 'contactsSection'
-			};
+				'contacts': 'contactsSection',
+				'reviewer-expressions': 'reviewerExpressionsSection'
+			};;
 
 			// Show selected section
 			const sectionId = sectionMap[sectionName] || sectionName + 'Section';
@@ -1570,6 +1632,9 @@
 					break;
 				case 'contacts':
 					loadContacts();
+					break;
+				case 'reviewer-expressions':
+					loadReviewerExpressions();
 					break;
 			}
 		}
@@ -3718,6 +3783,206 @@
 				hideLoading();
 			}
 		}
+
+		// ========= Reviewer Expressions (Super Admin) =========
+		async function loadReviewerExpressions() {
+			try {
+				showLoading();
+				const res = await fetch(`${API_BASE}/reviewer-expression/all`, { headers: getAuthHeaders() });
+				if (!res.ok) {
+					const text = await res.text().catch(() => '');
+					throw new Error(`HTTP ${res.status} ${text}`);
+				}
+				const json = await res.json();
+				const rows = Array.isArray(json) ? json : (json.data || []);
+				currentData.reviewerExpressions = rows;
+				displayReviewerExpressions(rows);
+			} catch (err) {
+				console.error('Error loading reviewer expressions:', err);
+				showAlert(`Failed to load reviewer expressions. ${err.message || ''}`, 'danger');
+			} finally {
+				hideLoading();
+			}
+		}
+
+		function badgeForStatus(status) {
+			const s = (status || '').toUpperCase();
+			if (s === 'ACCEPTED') return '<span class="badge bg-success">Accepted</span>';
+			if (s === 'REJECTED') return '<span class="badge bg-danger">Rejected</span>';
+			return '<span class="badge bg-warning text-dark">Pending</span>';
+		}
+
+		function sanitizeArray(val) {
+			if (Array.isArray(val)) return val.filter(Boolean).join(', ');
+			if (val == null) return '';
+			try {
+				const parsed = typeof val === 'string' ? JSON.parse(val) : val;
+				if (Array.isArray(parsed)) return parsed.filter(Boolean).join(', ');
+			} catch (_) { }
+			return String(val || '');
+		}
+
+		function displayReviewerExpressions(rows) {
+			document.getElementById('reviewerExpressionsCount').textContent = rows.length;
+
+			if ($.fn.DataTable.isDataTable('#reviewerExpressionsTable')) {
+				$('#reviewerExpressionsTable').DataTable().destroy();
+			}
+
+			$('#reviewerExpressionsTable').DataTable({
+				data: rows,
+				dom: 'Bfrtip',
+				buttons: [{ extend: 'csvHtml5', title: `reviewer-expressions-${new Date().toISOString().slice(0, 10)}` }],
+				columns: [
+					{ data: 'id', title: 'ID', className: 'd-none d-xl-table-cell' },
+					{ data: 'name', title: 'Name' },
+					{ data: 'email', title: 'Email', className: 'd-none d-lg-table-cell' },
+					{ data: 'currentJobTitle', title: 'Job Title', className: 'd-none d-lg-table-cell' },
+					{ data: 'institution', title: 'Institution', className: 'd-none d-xl-table-cell' },
+					{ data: 'education', title: 'Education', className: 'd-none d-xl-table-cell', render: sanitizeArray },
+					{ data: 'subjectArea', title: 'Subject Areas', className: 'd-none d-xl-table-cell', render: sanitizeArray },
+					{ data: 'methodologicalExpertise', title: 'Methods', className: 'd-none d-xl-table-cell', render: sanitizeArray },
+					{ data: 'researchInterest', title: 'Interests', className: 'd-none d-xl-table-cell', render: sanitizeArray },
+					{
+						data: 'cvUrl', title: 'CV', className: 'd-none d-xl-table-cell',
+						render: function (url) { return url ? `<a href="${url}" target="_blank">View CV</a>` : '' }
+					},
+					{
+						data: 'status',
+						title: 'Status',
+						className: 'status-cell',
+						createdCell: function (td) {
+							// Let the menu overflow out of the cell, but DO NOT force high z-index here
+							td.style.overflow = 'visible';
+							td.style.position = 'relative';
+						},
+						render: function (val, type, row) {
+							const curr = (val || 'PENDING').toUpperCase();
+							const btnClass =
+								curr === 'ACCEPTED' ? 'btn-success' :
+									curr === 'REJECTED' ? 'btn-danger' :
+										'btn-warning text-dark'; // PENDING
+
+							return `
+      <div class="dropdown" style="position:relative; overflow:visible;">
+        <button class="btn btn-sm ${btnClass} dropdown-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                data-bs-boundary="viewport"
+                data-bs-offset="0,8"
+                aria-expanded="false"
+                style="position:relative;">
+          ${curr}
+        </button>
+        <ul class="dropdown-menu shadow"
+            style="min-width:180px; background:#ffffff; border:1px solid rgba(0,0,0,.1); z-index:2001;">
+          <li>
+            <a class="dropdown-item js-set-status" href="#"
+               data-id="${row.id}" data-status="PENDING">
+              <span class="badge bg-warning text-dark me-2">●</span>Pending
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item js-set-status" href="#"
+               data-id="${row.id}" data-status="ACCEPTED">
+              <span class="badge bg-success me-2">●</span>Accepted
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item js-set-status" href="#"
+               data-id="${row.id}" data-status="REJECTED">
+              <span class="badge bg-danger me-2">●</span>Rejected
+            </a>
+          </li>
+        </ul>
+      </div>`;
+						}
+					},
+
+
+					{
+						data: 'createdAt', title: 'Submitted',
+						render: function (dt) { return dt ? new Date(dt).toLocaleString() : '' }
+					},
+					{
+						data: null, title: 'Actions', orderable: false, render: function (_, __, row) {
+							return `
+          <button class="btn btn-sm btn-outline-danger js-delete-reviewer" data-id="${row.id}">
+            <i class="fas fa-trash"></i>
+          </button>`;
+						}
+					}
+				],
+				order: [[11, 'desc']], // Submitted
+				responsive: true,
+				pageLength: 10
+			});
+		}
+
+		// Status change
+		$(document).on('click', '.js-set-status', async function (e) {
+			e.preventDefault();
+			const id = this.getAttribute('data-id');
+			const nextStatus = this.getAttribute('data-status');
+			try {
+				showLoading();
+				const res = await fetch(`${API_BASE}/reviewer-expression/${id}/status`, {
+					method: 'PATCH',
+					headers: getAuthHeaders(),
+					body: JSON.stringify({ status: nextStatus })
+				});
+				const text = await res.text().catch(() => '');
+				if (!res.ok) throw new Error(`HTTP ${res.status} ${text}`);
+				showAlert('Status updated', 'success');
+				await loadReviewerExpressions();
+			} catch (err) {
+				console.error('Status update failed:', err);
+				showAlert(`Failed to update status. ${err.message || ''}`, 'danger');
+			} finally {
+				hideLoading();
+			}
+		});
+
+		// Raise z-index only for the dropdown that is open; reset on hide
+		document.addEventListener('show.bs.dropdown', function (e) {
+			const dd = e.target.closest('.dropdown');
+			if (dd) dd.style.zIndex = 2000;   // above neighbors
+		});
+
+		document.addEventListener('hidden.bs.dropdown', function (e) {
+			const dd = e.target.closest('.dropdown');
+			if (dd) dd.style.zIndex = '';     // reset
+		});
+
+
+		// Delete
+		$(document).on('click', '.js-delete-reviewer', async function (e) {
+			e.preventDefault();
+			const id = this.getAttribute('data-id');
+			if (!confirm('Delete this record? This cannot be undone.')) return;
+			try {
+				showLoading();
+				const res = await fetch(`${API_BASE}/reviewer-expression/${id}`, {
+					method: 'DELETE',
+					headers: getAuthHeaders()
+				});
+				const text = await res.text().catch(() => '');
+				if (!res.ok) throw new Error(`HTTP ${res.status} ${text}`);
+				showAlert('Record deleted', 'success');
+				await loadReviewerExpressions();
+			} catch (err) {
+				console.error('Delete failed:', err);
+				showAlert(`Failed to delete. ${err.message || ''}`, 'danger');
+			} finally {
+				hideLoading();
+			}
+		});
+
+		// CSV button wires to DataTables exporter
+		$(document).on('click', '#btnExportReviewerCsv', function () {
+			const dt = $('#reviewerExpressionsTable').DataTable();
+			if (dt) dt.button(0).trigger();
+		});
 	</script>
 	<!-- Delete Admin Modal -->
 	<div class="modal fade" id="deleteAdminModal" tabindex="-1" aria-labelledby="deleteAdminModalLabel"
