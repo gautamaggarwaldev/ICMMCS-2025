@@ -396,6 +396,17 @@
                   </small>
                 </div>
 
+                <!-- Phone -->
+                <div class="col-md-6">
+                  <label class="rf-label rf-req" for="phone">Phone</label>
+                  <input id="phone" type="tel" class="form-control rf-input" placeholder="+91 1234567890"
+                    inputmode="tel" required>
+                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
+                    We will contact you if we receive applications suitable for your skills and experience.
+                  </small>
+                </div>
+
+
                 <!-- Current Job Title -->
                 <div class="col-md-6">
                   <label class="rf-label rf-req" for="currentJobTitle">Current Job Title</label>
@@ -622,6 +633,7 @@
   <!-- Page script -->
   <script>
     const API_URL = "https://icmmcs-backend-production.up.railway.app/api/reviewer-expression";
+    // const API_URL = "http://localhost:5000/api/reviewer-expression";
     const form = document.getElementById("reviewerForm");
     const submitBtn = document.getElementById("submitBtn");
     const btnSpinner = document.getElementById("btnSpinner");
@@ -643,17 +655,19 @@
 
       const name = document.getElementById("name").value.trim();
       const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
       const currentJobTitle = document.getElementById("currentJobTitle").value.trim();
       const institution = document.getElementById("institution").value.trim();
 
-      if (!name || !email || !currentJobTitle || !institution) {
-        toastMsg.textContent = "Please fill all required fields (Name, Email, Job Title, Institution).";
+      if (!name || !email || !currentJobTitle || !institution || !phone) {
+        toastMsg.textContent = "Please fill all required fields (Name, Email, Phone, Job Title, Institution).";
         toastEl.classList.remove("text-bg-success"); toastEl.classList.add("text-bg-danger"); toast.show();
         return;
       }
 
+
       const payload = {
-        name, email, currentJobTitle, institution,
+        name, email, phone, currentJobTitle, institution,
         education: splitCSV(document.getElementById("education").value),
         subjectArea: splitCSV(document.getElementById("subjectArea").value),
         methodologicalExpertise: splitCSV(document.getElementById("methodologicalExpertise").value),
