@@ -616,6 +616,7 @@
 					<thead>
 						<tr>
 							<th style="min-width: 100px;">Files</th>
+							<th style="min-width: 120px;">Paper Id</th>
 							<th style="min-width: 120px;">Author</th>
 							<th style="min-width: 150px;">Email</th>
 							<th style="min-width: 150px;">Institution</th>
@@ -624,6 +625,7 @@
 							<th style="min-width: 100px;">Country</th>
 							<th style="min-width: 130px;">Review Status</th>
 							<th style="min-width: 150px;">Referred By</th>
+							<th style="min-width: 140px;">Turnitin Report</th>
 							<th style="min-width: 150px;">Actions</th>
 						</tr>
 					</thead>
@@ -1509,6 +1511,10 @@
 		</div>
 	</div>
 
+	<input id="turnitinFileInput" type="file" accept=".pdf,.doc,.docx,.zip,.rar" class="d-none" />
+
+
+
 	<!-- JavaScript Libraries -->
 	<script src="../assets/js/vendor/jquery-3.7.1.min.js"></script>
 	<!-- use your local bundle path or the CDN below -->
@@ -2280,6 +2286,7 @@
 		async function loadSpeakers() {
 			try {
 				showLoading();
+				// const response = await fetch(`${API_BASE}/admin/speakers`, {
 				const response = await fetch(`${API_BASE}/admin/speakers`, {
 					headers: getAuthHeaders()
 				});
@@ -2335,6 +2342,37 @@
 							return filesHtml || '<span class="text-muted">-</span>';
 						}
 					},
+					// (1) NEW: Paper ID
+					{
+						data: 'paperId',
+						title: 'Paper ID',
+						className: 'text-nowrap',
+						render: function (data) {
+							return data
+							? `<span class="badge bg-dark">${data}</span>`
+							: '<span class="text-muted">-</span>';
+						}
+					},
+					// Turnitin Report 
+					{
+						data: 'turnitinReportUrl',
+						title: 'Turnitin Report',
+						className: 'text-center',
+						render: function (val, type, row) {
+							const has = !!val;
+							const viewBtn = has
+							? `<a href="${val}" target="_blank" class="btn btn-sm btn-outline-secondary me-1" title="View Turnitin Report">
+								<i class="fas fa-file-alt"></i>
+								</a>` : '';
+
+							const uploadBtn = `<button class="btn btn-sm btn-outline-warning" title="Upload Turnitin Report"
+												onclick="openTurnitinUploader('${row.id}')">
+												<i class="fas fa-upload"></i>
+											</button>`;
+							return `${viewBtn}${uploadBtn}`;
+						}
+					},
+
 					{
 						data: 'name',
 						title: 'Author',
@@ -2470,6 +2508,7 @@
 				autoWidth: false,
 				columnDefs: [
 					{ width: "100px", targets: 0 },
+					{ width: "110px", targets: 1 }, // Paper ID
 					{ width: "150px", targets: 1 },
 					{ width: "180px", targets: 2 },
 					{ width: "180px", targets: 3 },
@@ -2535,6 +2574,7 @@
 						<div class="col-md-6">
 							<h6 class="text-primary mb-3">Paper Information</h6>
 							<table class="table table-sm">
+								<tr><td><strong>Paper ID:</strong></td><td>${speaker.paperId || '-'}</td></tr>  <!-- ⬅️ add this -->
 								<tr><td><strong>Paper Title:</strong></td><td>${speaker.paperTitle || '-'}</td></tr>
 								<tr><td><strong>Primary Subject:</strong></td><td>${speaker.primarySubject ? speaker.primarySubject.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : '-'}</td></tr>
 								<tr><td><strong>Keywords:</strong></td><td>${speaker.keywords || '-'}</td></tr>
@@ -2670,11 +2710,11 @@
 
 				// Show/hide statistics cards
 				const statsCards = document.getElementById('speakerStatsCards');
-				if (statsCards.style.display === 'none') {
+				// if (statsCards.style.display === 'none') {
 					statsCards.style.display = 'block';
-				} else {
-					statsCards.style.display = 'none';
-				}
+				// } else {
+					// statsCards.style.display = 'none';
+				// }
 			} catch (error) {
 				console.error('Error loading speaker statistics:', error);
 				showAlert('Error loading speaker statistics: ' + error.message, 'danger');
@@ -2825,6 +2865,47 @@
 				hideLoading();
 			}
 		}
+
+		let turnitinUploadTargetId = null;
+
+		function openTurnitinUploader(speakerId) {
+			turnitinUploadTargetId = speakerId;
+			document.getElementById('turnitinFileInput').click();
+		}
+
+		document.getElementById('turnitinFileInput').addEventListener('change', async (e) => {
+			const file = e.target.files && e.target.files[0];
+			if (!file || !turnitinUploadTargetId) return;
+
+			const fd = new FormData();
+			fd.append('turnitinReport', file);
+
+			try {
+			// show any spinner you already use
+			// showLoading();
+
+			const res = await fetch(`${API_BASE}/speaker/speakers/${turnitinUploadTargetId}/turnitin-report`, {
+				method: 'POST',
+				headers: { 'Authorization': `Bearer ${localStorage.getItem('adminToken') || ''}` },
+				body: fd
+			});
+
+			const out = await res.json();
+			if (!res.ok) throw new Error(out.message || 'Upload failed');
+
+			// toast / success message if you have one
+			// showToast('Turnitin report uploaded');
+
+			// refresh speakers list
+			await loadSpeakers();
+			} catch (err) {
+			alert('Turnitin upload failed: ' + err.message);
+			} finally {
+			e.target.value = '';           // reset input
+			turnitinUploadTargetId = null; // reset
+			// hideLoading();
+			}
+		});
 
 		function editSpeaker(speakerId) {
 			const speaker = currentData.speakers.find(s => s.id === speakerId);
