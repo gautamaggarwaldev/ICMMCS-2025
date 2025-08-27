@@ -560,8 +560,8 @@
 			</div>
 
 			<!-- Statistics Cards -->
-			<div class="row mb-4" id="speakerStatsCards" style="display: none;">
-				<div class="col-md-2">
+			<div class="row g-3 align-items-stretch" id="speakerStatsCards">
+				<div class="col-6 col-sm-4 col-md-3 col-lg-2">
 					<div class="card bg-primary text-white">
 						<div class="card-body text-center">
 							<h4 id="totalPapers">0</h4>
@@ -2369,7 +2369,14 @@
 												onclick="openTurnitinUploader('${row.id}')">
 												<i class="fas fa-upload"></i>
 											</button>`;
-							return `${viewBtn}${uploadBtn}`;
+											
+							const deleteBtn = has
+											? `<button class="btn btn-sm btn-outline-danger" title="Delete Turnitin Report"
+													onclick="deleteTurnitinReport('${row.id}')">
+												<i class="fas fa-trash-alt"></i>
+											</button>`
+											: '';
+							return `${viewBtn}${uploadBtn}${deleteBtn}`;
 						}
 					},
 
@@ -2524,7 +2531,7 @@
 					{
 						extend: 'csv',
 						text: '<i class="fas fa-download"></i> CSV',
-						className: 'btn btn-success btn-sm'
+						className: 'btn btn-success btn-sm mt-4'
 					}
 				],
 				language: {
@@ -2687,37 +2694,57 @@
 		}
 
 		// Show speaker statistics
+		// async function showSpeakerStats() {
+		// 	try {
+		// 		const response = await fetch(`${API_BASE}/speaker/stats`, {
+		// 			headers: getAuthHeaders()
+		// 		});
+
+		// 		if (!response.ok) {
+		// 			throw new Error('Failed to fetch speaker statistics');
+		// 		}
+
+		// 		const result = await response.json();
+		// 		const stats = result.stats;
+
+		// 		// Update statistics cards
+		// 		document.getElementById('totalPapers').textContent = stats.total || 0;
+		// 		document.getElementById('pendingPapers').textContent = stats.pending || 0;
+		// 		document.getElementById('underReviewPapers').textContent = stats.underReview || 0;
+		// 		document.getElementById('approvedPapers').textContent = stats.approved || 0;
+		// 		document.getElementById('rejectedPapers').textContent = stats.rejected || 0;
+		// 		document.getElementById('needsRevisionPapers').textContent = stats.needsRevision || 0;
+
+		// 		// Show/hide statistics cards
+		// 		const statsCards = document.getElementById('speakerStatsCards');
+		// 		if (statsCards.style.display === 'none') {
+		// 			statsCards.style.display = 'block';
+		// 		} else {
+		// 			statsCards.style.display = 'none';
+		// 		}
+		// 	} catch (error) {
+		// 		console.error('Error loading speaker statistics:', error);
+		// 		showAlert('Error loading speaker statistics: ' + error.message, 'danger');
+		// 	}
+		// }
+
 		async function showSpeakerStats() {
 			try {
-				const response = await fetch(`${API_BASE}/admin/speakers/stats`, {
-					headers: getAuthHeaders()
-				});
+			const res = await fetch(`${API_BASE}/speaker/stats`, { headers: getAuthHeaders() });
+			if (!res.ok) throw new Error('Failed to fetch speaker statistics');
+			const { stats } = await res.json();
 
-				if (!response.ok) {
-					throw new Error('Failed to fetch speaker statistics');
-				}
+			document.getElementById('totalPapers').textContent        = stats.total || 0;
+			document.getElementById('pendingPapers').textContent      = stats.pending || 0;
+			document.getElementById('underReviewPapers').textContent  = stats.underReview || 0;
+			document.getElementById('approvedPapers').textContent     = stats.approved || 0;
+			document.getElementById('rejectedPapers').textContent     = stats.rejected || 0;
+			document.getElementById('needsRevisionPapers').textContent= stats.needsRevision || 0;
 
-				const result = await response.json();
-				const stats = result.stats;
-
-				// Update statistics cards
-				document.getElementById('totalPapers').textContent = stats.total || 0;
-				document.getElementById('pendingPapers').textContent = stats.pending || 0;
-				document.getElementById('underReviewPapers').textContent = stats.underReview || 0;
-				document.getElementById('approvedPapers').textContent = stats.approved || 0;
-				document.getElementById('rejectedPapers').textContent = stats.rejected || 0;
-				document.getElementById('needsRevisionPapers').textContent = stats.needsRevision || 0;
-
-				// Show/hide statistics cards
-				const statsCards = document.getElementById('speakerStatsCards');
-				// if (statsCards.style.display === 'none') {
-					statsCards.style.display = 'block';
-				// } else {
-					// statsCards.style.display = 'none';
-				// }
-			} catch (error) {
-				console.error('Error loading speaker statistics:', error);
-				showAlert('Error loading speaker statistics: ' + error.message, 'danger');
+			// no show/hide toggle anymore
+			} catch (err) {
+			console.error('Error loading speaker statistics:', err);
+			showAlert('Error loading speaker statistics: ' + err.message, 'danger');
 			}
 		}
 
@@ -2881,8 +2908,8 @@
 			fd.append('turnitinReport', file);
 
 			try {
-			// show any spinner you already use
-			// showLoading();
+
+			showLoading && showLoading();
 
 			const res = await fetch(`${API_BASE}/speaker/speakers/${turnitinUploadTargetId}/turnitin-report`, {
 				method: 'POST',
@@ -2893,8 +2920,7 @@
 			const out = await res.json();
 			if (!res.ok) throw new Error(out.message || 'Upload failed');
 
-			// toast / success message if you have one
-			// showToast('Turnitin report uploaded');
+			showAlert && showAlert('Turnitin report uploaded successfully', 'success');
 
 			// refresh speakers list
 			await loadSpeakers();
@@ -2903,9 +2929,37 @@
 			} finally {
 			e.target.value = '';           // reset input
 			turnitinUploadTargetId = null; // reset
-			// hideLoading();
+			hideLoading && hideLoading();
 			}
 		});
+
+		async function deleteTurnitinReport(speakerId) {
+			if (!confirm('Delete this Turnitin report for this presenter?')) return;
+
+			try {
+				showLoading && showLoading();
+
+				const res = await fetch(`${API_BASE}/speaker/speakers/${speakerId}/turnitin-report`, {
+				method: 'DELETE',
+				headers: {
+					'Authorization': `Bearer ${localStorage.getItem('token') || ''}`
+				}
+				});
+
+				// Backend returns JSON with { success, message, speaker? }
+				const out = await res.json();
+				if (!res.ok) throw new Error(out.message || 'Delete failed');
+
+				showAlert && showAlert('Turnitin report deleted successfully', 'success');
+				await loadSpeakers(); // refresh table
+			} catch (err) {
+				console.error('Delete Turnitin report failed:', err);
+				showAlert && showAlert('Delete failed: ' + err.message, 'danger');
+			} finally {
+				hideLoading && hideLoading();
+			}
+		}
+
 
 		function editSpeaker(speakerId) {
 			const speaker = currentData.speakers.find(s => s.id === speakerId);
