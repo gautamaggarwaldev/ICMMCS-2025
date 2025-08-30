@@ -731,7 +731,8 @@ Majan University College for a transformative conference exploring the latest a
 			console.log(formData);
 
 			try {
-				const response = await fetch('https://icmmcs-backend-production.up.railway.app/api/sponsor/register', {
+				// const response = await fetch('https://icmmcs-backend-production.up.railway.app/api/sponsor/register', {
+				const response = await fetch('https://icmmcs-backend.onrender.com/api/sponsor/register', {
 					method: 'POST',
 					headers: {
 						'Content-Type': 'application/json'
