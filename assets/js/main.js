@@ -75,13 +75,35 @@ AOS.init;
 // AOS.init({disable: 'mobile'});
 AOS.init({
   startEvent: 'DOMContentLoaded',
-  offset: 60,          // trigger a bit earlier
+  offset: 0,          // trigger a bit earlier
   duration: 400,       // was ~1000ms via CSS, now ~0.4s
   easing: 'ease-out',
   once: true,          // don't re-animate on scroll up
   mirror: false,
   disable: false       // keep on mobile (set true if you want to skip on phones)
 });
+
+// Ensure above-the-fold content is visible immediately (no need to scroll)
+window.addEventListener('load', function () {
+  try {
+    if (window.AOS && typeof AOS.refreshHard === 'function') {
+      AOS.refreshHard();
+    } else if (window.AOS && typeof AOS.refresh === 'function') {
+      AOS.refresh();
+    }
+  } catch (e) {}
+
+  // Force-add aos-animate for elements already in the viewport
+  var els = document.querySelectorAll('[data-aos]');
+  var h = window.innerHeight || document.documentElement.clientHeight;
+  els.forEach(function (el) {
+    var rect = el.getBoundingClientRect();
+    if (rect.top < h * 0.95) {
+      el.classList.add('aos-animate');
+    }
+  });
+});
+
 
 //========== NICE SELECT ============= //
 $('select').niceSelect();
