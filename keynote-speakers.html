@@ -10,7 +10,24 @@
     <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
+    <meta name="description"
+        content="Join us at ICMMCS 2025 on 10th November 2025
+Majan University College for a transformative conference exploring the latest advancements in mathematics, management, and computer science.">
+    <meta property="og:image" content="assets/img/sponsors_log/3.png" />
+    <meta property="og:title" content="ICMMCS 2025" />
+    <meta property="og:description"
+        content="Join us at ICMMCS 2025 on 10th November 2025
+Majan University College for a transformative conference exploring the latest advancements in mathematics, management, and computer science." />
+    <meta property="og:url" content="https://www.icmmcs.org/faq.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ICMMCS 2025" />
+    <meta name="twitter:description"
+        content="Join us at ICMMCS 2025 on 10th November 2025
+Majan University College for a transformative conference exploring the latest advancements in mathematics, management, and computer science." />
+    <meta name="twitter:image" content="assets/img/sponsors_logo/3.png" />
+
     <link rel="shortcut icon" href="assets/img/sponsors_logo/favicon.png" />
+
 
     <!-- Theme CSS (unchanged) -->
     <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css" />
@@ -25,6 +42,26 @@
     <link rel="stylesheet" href="assets/css/vendor/odometer.css" />
     <link rel="stylesheet" href="assets/css/main.css" />
 
+    <script src="assets/js/vendor/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/vendor/bootstrap.min.js"></script>
+    <script src="assets/js/vendor/fontawesome.js"></script>
+    <script src="assets/js/vendor/aos.js"></script>
+    <script src="assets/js/vendor/jquery.appear.js"></script>
+    <script src="assets/js/vendor/jquery.odometer.min.js"></script>
+    <script src="assets/js/vendor/sidebar.js"></script>
+    <script src="assets/js/vendor/magnific-popup.js"></script>
+    <script src="assets/js/vendor/gsap.min.js"></script>
+    <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+    <script src="assets/js/vendor/Splitetext.js"></script>
+    <script src="assets/js/vendor/mobilemenu.js"></script>
+    <script src="assets/js/vendor/owlcarousel.min.js"></script>
+    <script src="assets/js/vendor/nice-select.js"></script>
+    <script src="assets/js/vendor/waypoints.js"></script>
+    <script src="assets/js/vendor/slick-slider.js"></script>
+    <script src="assets/js/vendor/circle-progress.js"></script>
+    <script src="assets/js/main.js"></script>
+
+
     <style>
         /* --- sticky header & overlap fix --- */
 
@@ -32,65 +69,6 @@
         /* Sticky base */
         /* ===== Reset unexpected top spacing ===== */
         /* Base sticky look (at page top) */
-        #header {
-            position: sticky;
-            top: 0;
-            z-index: 1050;
-        }
-
-        /* “card” look at the top */
-        #header .header-elements {
-            background: #fff;
-            border-radius: 16px;
-            padding: 22px 28px;
-            box-shadow: 0 24px 48px rgba(0, 0, 0, .08);
-            transition: padding .2s ease, border-radius .2s ease, box-shadow .2s ease, background .2s ease;
-        }
-
-        /* Full-width docked bar after scroll */
-        #header.scrolled {
-            position: fixed;
-            /* always visible */
-            top: 0;
-            left: 0;
-            right: 0;
-            width: 100%;
-            background: #fff;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, .08);
-        }
-
-        #header.scrolled .container {
-            max-width: 100% !important;
-            padding-left: 0 !important;
-            padding-right: 0 !important;
-        }
-
-        #header.scrolled .row {
-            --bs-gutter-x: 0;
-        }
-
-        #header.scrolled .col-lg-12 {
-            padding-left: 0 !important;
-            padding-right: 0 !important;
-        }
-
-        /* Flatten the inner “card” when docked */
-        #header.scrolled .header-elements {
-            background: transparent;
-            border-radius: 0;
-            padding: 12px 24px;
-            box-shadow: none;
-        }
-
-        /* keep a little gap below the header block */
-        #header+* {
-            margin-top: 10px;
-        }
-
-        /* anchor jumps don’t hide under the bar */
-        .keynote-heading {
-            scroll-margin-top: calc(var(--hdr-h, 86px) + 10px);
-        }
 
 
 
@@ -98,38 +76,6 @@
 
 
 
-
-
-
-        /* push the page content below the header (height set by JS) */
-        body {
-            padding-top: calc(var(--hdr-h, 90px) + 12px);
-        }
-
-        /* when you jump to anchors like #keynotes, don't hide the title under the header */
-        .keynote-heading {
-            scroll-margin-top: calc(var(--hdr-h, 90px) + 16px);
-        }
-
-        /* --- reveal-on-scroll animation --- */
-        .reveal {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity .7s ease, transform .7s ease;
-            transition-delay: var(--d, 0ms);
-            /* per-element stagger */
-        }
-
-        .reveal.is-visible {
-            opacity: 1;
-            transform: none;
-        }
-
-        /* optional: a tiny hover lift on cards */
-        .keynote-card:hover {
-            transform: translateY(-4px);
-            transition: transform .2s;
-        }
 
 
         /* Keynotes */
@@ -148,32 +94,40 @@
         } */
 
         /* FULL-WIDTH HERO HEADING (like your Contact Us screenshot)  */
+        /* FULL-WIDTH HERO HEADING behind/around the header area */
+        /* HERO band like contact.html and painted behind the header */
         .keynote-heading {
-            /* make it bleed outside the .container to span the whole page */
+            /* span full width */
             margin-left: calc(-50vw + 50%);
             margin-right: calc(-50vw + 50%);
             width: 100vw;
 
-            /* hero look */
+            /* the teal band */
             background: linear-gradient(180deg, #019087 0%, #00857e 100%);
             color: #fff;
             border-radius: 0;
-            /* straight edges like the screenshot */
-            padding: clamp(48px, 8vw, 120px) 16px;
-            /* tall band */
             text-align: center;
+
+            /* visual height of the band */
+            --heroPad: clamp(48px, 8vw, 120px);
+
+            /* pull the band UP by header height so its bg starts at screen top */
+            margin-top: calc(-1 * var(--hdr-h, 90px));
+
+            /* then push the content down so the title sits correctly */
+            padding: calc(var(--heroPad) + var(--hdr-h, 90px)) 16px var(--heroPad) 16px;
+
             box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .06);
         }
 
-        /* the text */
         .keynote-heading h2 {
             margin: 0;
             text-transform: uppercase;
             font-weight: 800;
             letter-spacing: .03em;
             font-size: clamp(28px, 6vw, 64px);
-            /* scales like the CONTACT US title */
         }
+
 
 
         .keynote-card {
@@ -254,22 +208,23 @@
                                             <li><a href="paper.html">Call For Papers</a></li>
                                             <li><a href="agenda.html">Conference Agenda</a></li>
                                             <!-- <li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a> -->
-                                            </li>
-                                            <li><a href="reviewer-expression.html">Reviewer Expression</a></li>
-                                            <li><a href="faq.html">FAQs</a></li>
-                                        </ul>
                                     </li>
-                                    <li>
-										<a href="#">Speakers <i class="fa-solid fa-angle-down"></i></a>
-										<ul class="dropdown-padding">
-											<li><a href="keynote-speakers.html">Keynote Speakers</a>
-											<li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a>
-									</li>
-								</ul>
-								</li>
-                                    <li><a href="register.html">Register</a></li>
-                                    <li><a href="sponsors.html">Exhibitors</a></li>
-                                    <li><a href="contact.html">Contact Us</a></li>
+                                    <li><a href="reviewer-expression.html">Reviewer Expression</a></li>
+                                    <li><a href="faq.html">FAQs</a></li>
+                                </ul>
+                                </li>
+                                <li>
+                                    <a href="#">Speakers <i class="fa-solid fa-angle-down"></i></a>
+                                    <ul class="dropdown-padding">
+                                        <li><a href="keynote-speakers.html">Keynote Speakers</a>
+                                        <li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li><a href="register.html">Register</a></li>
+                                <li><a href="sponsors.html">Exhibitors</a></li>
+                                <li><a href="venue.html">Venue</a></li>
+                                <li><a href="contact.html">Contact Us</a></li>
                                 </ul>
                             </div>
                             <div class="body-overlay"></div>
@@ -319,15 +274,18 @@
                     </ul>
                 </li>
                 <li>
-										<a href="#">Speakers <i class="fa-solid fa-angle-down"></i></a>
-										<ul class="dropdown-padding">
-											<li><a href="keynote-speakers.html">Keynote Speakers</a>
-											<li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a>
-									</li>
-								</ul>
-								</li>
+                    <a href="#">Speakers <i class="fa-solid fa-angle-down"></i></a>
+                    <ul class="dropdown-padding">
+                        <li><a href="keynote-speakers.html">Keynote Speakers</a>
+                        <li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a>
+                        </li>
+                    </ul>
+                </li>
                 <li><a href="register.html">Register</a></li>
                 <li><a href="sponsors.html">Exhibitors</a></li>
+                <li>
+                    <a href="venue.html">Venue</a>
+                </li>
                 <li><a href="contact.html">Contact Us</a></li>
             </ul>
             <div class="allmobilesection">
@@ -552,6 +510,7 @@
                             <li><a href="sponsors.html">Events</a></li>
                             <li><a href="register.html">Register</a></li>
                             <li><a href="sponsors.html">Exhibitors</a></li>
+                            <li><a href="venue.html">Venue</a></li>
                         </ul>
                     </div>
                 </div>
@@ -635,24 +594,7 @@
         </div>
     </div>
     <!--===== FOOTER END =======-->
-    <script>
-        (function () {
-            const header = document.getElementById('header');
-            function setOffsets() {
-                // when fixed, give the page the same top padding as header height
-                const h = header.offsetHeight;
-                document.documentElement.style.setProperty('--hdr-h', h + 'px');
-                document.body.style.paddingTop = header.classList.contains('scrolled') ? h + 'px' : '0px';
-            }
-            function onScroll() {
-                header.classList.toggle('scrolled', (window.scrollY || document.documentElement.scrollTop) > 40);
-                setOffsets();
-            }
-            onScroll();
-            window.addEventListener('scroll', onScroll, { passive: true });
-            window.addEventListener('resize', setOffsets);
-        })();
-    </script>
+
 
 
 

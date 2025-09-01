@@ -5,15 +5,26 @@
   <meta charset="utf-8" />
   <title>Peer Reviewer Expression of Interest Form — ICMMCS</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="Join us at ICMMCS 2025 on 10th November 2025
+Majan University College for a transformative conference exploring the latest advancements in mathematics, management, and computer science.">
+  <meta property="og:image" content="assets/img/sponsors_log/3.png" />
+  <meta property="og:title" content="ICMMCS 2025" />
+  <meta property="og:description"
+    content="Join us at ICMMCS 2025 on 10th November 2025
+Majan University College for a transformative conference exploring the latest advancements in mathematics, management, and computer science." />
+  <meta property="og:url" content="https://www.icmmcs.org/faq.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ICMMCS 2025" />
+  <meta name="twitter:description"
+    content="Join us at ICMMCS 2025 on 10th November 2025
+Majan University College for a transformative conference exploring the latest advancements in mathematics, management, and computer science." />
+  <meta name="twitter:image" content="assets/img/sponsors_logo/3.png" />
 
-  <!-- Bootstrap 5 -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Font Awesome -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-
+  <!-- Favicon -->
   <link rel="shortcut icon" href="assets/img/sponsors_logo/favicon.png" />
 
-  <!-- Theme CSS (unchanged) -->
+  <!-- Theme CSS (same stack as contact.html) -->
   <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css" />
   <link rel="stylesheet" href="assets/css/vendor/aos.css" />
   <link rel="stylesheet" href="assets/css/vendor/fontawesome.css" />
@@ -26,7 +37,27 @@
   <link rel="stylesheet" href="assets/css/vendor/odometer.css" />
   <link rel="stylesheet" href="assets/css/main.css" />
 
-  <!-- Page-local styles (inline) -->
+  <!--===== JS SCRIPT LINK =======-->
+  <script src="assets/js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="assets/js/vendor/bootstrap.min.js"></script>
+  <script src="assets/js/vendor/fontawesome.js"></script>
+  <script src="assets/js/vendor/aos.js"></script>
+  <script src="assets/js/vendor/jquery.appear.js"></script>
+  <script src="assets/js/vendor/jquery.odometer.min.js"></script>
+  <script src="assets/js/vendor/sidebar.js"></script>
+  <script src="assets/js/vendor/magnific-popup.js"></script>
+  <script src="assets/js/vendor/gsap.min.js"></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/js/vendor/Splitetext.js"></script>
+  <script src="assets/js/vendor/mobilemenu.js"></script>
+  <script src="assets/js/vendor/owlcarousel.min.js"></script>
+  <script src="assets/js/vendor/nice-select.js"></script>
+  <script src="assets/js/vendor/waypoints.js"></script>
+  <script src="assets/js/vendor/slick-slider.js"></script>
+  <script src="assets/js/vendor/circle-progress.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <!-- Page-local styles (form only; no header CSS here) -->
   <style>
     :root {
       --accent: #019087;
@@ -35,29 +66,7 @@
       --ring: rgba(1, 144, 135, .25);
     }
 
-    /* keep theme overlay from covering content on desktop */
-    @media (min-width: 992px) {
-      .header-area .body-overlay {
-        display: none !important;
-      }
-    }
-
-    /* simple hero */
-    .hero {
-      /* background: linear-gradient(135deg, #e8fffb 0%, #f7fbff 50%, #eaf8ff 100%); */
-      border-bottom: 1px solid #e9eef3;
-      padding: 48px 0 24px;
-      z-index: 1;
-      position: relative;
-    }
-
-    .hero h1 {
-      font-weight: 800;
-      color: #1d2b2a;
-      letter-spacing: .2px;
-    }
-
-    /* page/form */
+    /* Page block under hero */
     #rf-page {
       padding: 32px 0 64px;
       background: #f6f8fb;
@@ -69,7 +78,6 @@
       background: #fff;
       border: 1px solid #eef2f6;
       border-radius: 18px;
-      /* box-shadow: 0 10px 20px rgba(0, 0, 0, .03), 0 2px 8px rgba(0, 0, 0, .02); */
       padding: 24px 24px 28px;
     }
 
@@ -139,95 +147,6 @@
     .btn-outline-secondary {
       border-radius: 12px;
     }
-
-    .header-area.header-sticky {
-      z-index: 1050;
-    }
-
-    /* optional fallback spacing if JS hasn’t run yet */
-    @media (min-width: 992px) {
-      .hero {
-        margin-top: 96px;
-      }
-    }
-
-    @media (max-width: 991.98px) {
-      .hero {
-        margin-top: 70px;
-      }
-    }
-
-
-
-
-    /* --- Sticky header: full-width on scroll --- */
-    .header-area.header-sticky {
-      z-index: 1060;
-      /* above content */
-    }
-
-    /* enter sticky mode */
-    .header-area.header-sticky.is-stuck {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      width: 100vw;
-      background: transparent;
-      /* inner element has the bg */
-      transform: translateY(-100%);
-      transition: transform .3s ease;
-    }
-
-    /* visible state */
-    .header-area.header-sticky.is-stuck.show {
-      transform: translateY(0);
-    }
-
-    /* break out of the theme's max-width container while sticky */
-    .header-area.header-sticky.is-stuck>.container,
-    .header-area.header-sticky.is-stuck .row,
-    .header-area.header-sticky.is-stuck .col-lg-12 {
-      max-width: 100% !important;
-      width: 100% !important;
-      margin: 0 !important;
-      padding-left: 0 !important;
-      padding-right: 0 !important;
-    }
-
-    /* make the white bar span the full viewport */
-    .header-area.header-sticky .header-elements {
-      background: rgba(255, 255, 255, .78);
-      backdrop-filter: saturate(160%) blur(12px);
-      border: 1px solid rgba(255, 255, 255, .6);
-      border-radius: 18px;
-      box-shadow: 0 8px 26px rgba(0, 0, 0, .08);
-      transition: border-radius .25s ease, padding .25s ease, box-shadow .25s ease, background .25s ease;
-    }
-
-    .header-area.header-sticky.is-stuck .header-elements {
-      border-radius: 0 !important;
-      background: rgba(255, 255, 255, .98);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, .10);
-      padding-block: 12px !important;
-      padding-left: 24px !important;
-      padding-right: 24px !important;
-      /* set to 0 if you want edge-to-edge content */
-    }
-
-    /* keep content above any overlays */
-    .hero,
-    .page-wrap {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* desktop: never let theme overlay cover the page */
-    @media (min-width: 992px) {
-      .header-area .body-overlay {
-        display: none !important;
-      }
-    }
   </style>
 </head>
 
@@ -243,7 +162,7 @@
   </div>
   <!--===== PAGE PROGRESS END =======-->
 
-  <!--===== HEADER START (unchanged) =======-->
+  <!--===== HEADER START (same markup as contact.html) =======-->
   <header>
     <div class="header-area homepage4 header header-sticky d-none d-lg-block" id="header">
       <div class="container">
@@ -262,21 +181,20 @@
                       <li><a href="about.html">About Conference</a></li>
                       <li><a href="paper.html">Call For Papers</a></li>
                       <li><a href="agenda.html">Conference Agenda</a></li>
-                      <!-- <li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a></li> -->
                       <li><a href="reviewer-expression.html">Reviewer Expression</a></li>
                       <li><a href="faq.html">FAQs</a></li>
                     </ul>
                   </li>
                   <li>
-										<a href="#">Speakers <i class="fa-solid fa-angle-down"></i></a>
-										<ul class="dropdown-padding">
-											<li><a href="keynote-speakers.html">Keynote Speakers</a>
-											<li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a>
-									</li>
-								</ul>
-								</li>
+                    <a href="#">Speakers <i class="fa-solid fa-angle-down"></i></a>
+                    <ul class="dropdown-padding">
+                      <li><a href="keynote-speakers.html">Keynote Speakers</a>
+                      <li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a>
+                    </ul>
+                  </li>
                   <li><a href="register.html">Register</a></li>
                   <li><a href="sponsors.html">Exhibitors</a></li>
+                  <li><a href="venue.html">Venue</a></li>
                   <li><a href="contact.html">Contact Us</a></li>
                 </ul>
               </div>
@@ -319,21 +237,20 @@
             <li><a href="about.html">About Conference</a></li>
             <li><a href="paper.html">Call For Papers</a></li>
             <li><a href="agenda.html">Conference Agenda</a></li>
-            <!-- <li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a></li> -->
             <li><a href="reviewer-expression.html">Reviewer Expression</a></li>
             <li><a href="faq.html">FAQs</a></li>
           </ul>
         </li>
         <li>
-										<a href="#">Speakers <i class="fa-solid fa-angle-down"></i></a>
-										<ul class="dropdown-padding">
-											<li><a href="keynote-speakers.html">Keynote Speakers</a>
-											<li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a>
-									</li>
-								</ul>
-								</li>
+          <a href="#">Speakers <i class="fa-solid fa-angle-down"></i></a>
+          <ul class="dropdown-padding">
+            <li><a href="keynote-speakers.html">Keynote Speakers</a>
+            <li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a>
+          </ul>
+        </li>
         <li><a href="register.html">Register</a></li>
         <li><a href="sponsors.html">Exhibitors</a></li>
+        <li><a href="venue.html">Venue</a></li>
         <li><a href="contact.html">Contact Us</a></li>
       </ul>
       <div class="allmobilesection">
@@ -363,20 +280,18 @@
   </div>
   <!--===== MOBILE HEADER END =======-->
 
-  <!-- HERO -->
-  <section class="hero">
+  <!--===== HERO (same as contact.html) =======-->
+  <div class="inner-page-header" style="background-color:#019087;">
     <div class="container">
-      <div class="row justify-content-center text-center">
-        <div class="col-lg-10">
-          <h1 class="mb-2" style="color: #019087;">Peer Reviewer Expression of Interest Form</h1>
-          <p class="mb-0 text-muted">
-            Share your expertise and join our reviewer network. Fields marked with (<span class="text-danger">*</span>)
-            are required.
-          </p>
+      <div class="row">
+        <div class="col-lg-9 m-auto">
+          <div class="heading1 text-center">
+            <h1>Peer Reviewer Expression of Interest Form</h1>
+          </div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- ===== PAGE (FORM) ===== -->
   <section id="rf-page">
@@ -398,18 +313,15 @@
                 <div class="col-md-6">
                   <label class="rf-label rf-req" for="name">Name</label>
                   <input id="name" type="text" class="form-control rf-input" placeholder="Your full name" required>
-                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
-                    Please enter your title/forenames and surname.
-                  </small>
+                  <small class="rf-help">Please enter your title/forenames and surname.</small>
                 </div>
 
                 <!-- Email -->
                 <div class="col-md-6">
                   <label class="rf-label rf-req" for="email">Email</label>
                   <input id="email" type="email" class="form-control rf-input" placeholder="you@example.com" required>
-                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
-                    We will contact you if we receive applications suitable for your skills and experience.
-                  </small>
+                  <small class="rf-help">We will contact you if we receive applications suitable for your skills and
+                    experience.</small>
                 </div>
 
                 <!-- Phone -->
@@ -417,11 +329,9 @@
                   <label class="rf-label rf-req" for="phone">Phone</label>
                   <input id="phone" type="tel" class="form-control rf-input" placeholder="+91 1234567890"
                     inputmode="tel" required>
-                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
-                    We will contact you if we receive applications suitable for your skills and experience.
-                  </small>
+                  <small class="rf-help">We will contact you if we receive applications suitable for your skills and
+                    experience.</small>
                 </div>
-
 
                 <!-- Current Job Title -->
                 <div class="col-md-6">
@@ -442,10 +352,8 @@
                   <label class="rf-label" for="education">Education</label>
                   <textarea id="education" class="form-control rf-textarea"
                     placeholder='List degrees (comma separated) e.g. "PhD in CS, MSc AI"'></textarea>
-                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
-                    List relevant undergraduate and postgraduate degrees and specify whether you have completed a
-                    doctorate.
-                  </small>
+                  <small class="rf-help">List relevant undergraduate and postgraduate degrees and specify whether you
+                    have completed a doctorate.</small>
                 </div>
 
                 <!-- Subject Area -->
@@ -453,10 +361,8 @@
                   <label class="rf-label" for="subjectArea">Subject Area</label>
                   <textarea id="subjectArea" class="form-control rf-textarea"
                     placeholder='e.g. "Applied Mathematics, Cybersecurity, Artificial Intelligence, Marketing, Machine Learning, Organizational Behavior"'></textarea>
-                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
-                    For example: Applied Mathematics, Cybersecurity, Artificial Intelligence, Marketing, Machine
-                    Learning, Organizational Behavior.
-                  </small>
+                  <small class="rf-help">For example: Applied Mathematics, Cybersecurity, Artificial Intelligence,
+                    Marketing, Machine Learning, Organizational Behavior.</small>
                 </div>
 
                 <!-- Methodological Expertise -->
@@ -464,9 +370,7 @@
                   <label class="rf-label" for="methodologicalExpertise">Methodological Expertise</label>
                   <textarea id="methodologicalExpertise" class="form-control rf-textarea"
                     placeholder='e.g. "Quantitative research, Qualitative research"'></textarea>
-                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
-                    For example: quantitative research, qualitative research.
-                  </small>
+                  <small class="rf-help">For example: quantitative research, qualitative research.</small>
                 </div>
 
                 <!-- Research / Subject Interests -->
@@ -474,9 +378,7 @@
                   <label class="rf-label" for="researchInterest">Research / Subject Interests</label>
                   <textarea id="researchInterest" class="form-control rf-textarea"
                     placeholder="Comma-separated values or a short description"></textarea>
-                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
-                    Please include details of your research and/or teaching interests.
-                  </small>
+                  <small class="rf-help">Please include details of your research and/or teaching interests.</small>
                 </div>
 
                 <!-- Previous Peer Review Experience -->
@@ -484,10 +386,8 @@
                   <label class="rf-label" for="previousPeerReviewExperience">Previous Peer Review Experience</label>
                   <textarea id="previousPeerReviewExperience" class="form-control rf-textarea"
                     placeholder="Briefly describe any review experience"></textarea>
-                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
-                    Not essential; if applicable briefly detail any experience (e.g., grants, journal articles, student
-                    projects).
-                  </small>
+                  <small class="rf-help">Not essential; if applicable briefly detail any experience (e.g., grants,
+                    journal articles, student projects).</small>
                 </div>
 
                 <!-- Conflict of Interest -->
@@ -495,20 +395,15 @@
                   <label class="rf-label" for="conflictOfInterest">Conflict of Interest</label>
                   <textarea id="conflictOfInterest" class="form-control rf-textarea"
                     placeholder="List institutions/organisations that could be conflicts"></textarea>
-                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
-                    Do not act as a reviewer if a conflict exists (e.g., friend/relative; you helped prepare the bid;
-                    application from your own institution; or from an institution where you have an active consultative,
-                    personal, or employment role). Also list any such institutions/organisations.
-                  </small>
+                  <small class="rf-help">Do not act as a reviewer if a conflict exists… Also list any such
+                    institutions/organisations.</small>
                 </div>
 
                 <!-- Upload CV -->
                 <div class="col-12">
                   <label class="rf-label" for="cvFile">Upload your CV (PDF/DOCX)</label>
                   <input id="cvFile" type="file" class="form-control rf-input" accept=".pdf,.docx">
-                  <small class="rf-help" style="color:#6c757d;font-size:.875rem;">
-                    Accepted formats: .pdf, .docx (max 10MB).
-                  </small>
+                  <small class="rf-help">Accepted formats: .pdf, .docx (max 10MB).</small>
                 </div>
               </div>
 
@@ -523,7 +418,7 @@
             </form>
           </div>
 
-          <!-- Toast (already wired by your script) -->
+          <!-- Toast -->
           <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080">
             <div id="formToast" class="toast align-items-center text-bg-success border-0" role="alert"
               aria-live="assertive" aria-atomic="true">
@@ -540,8 +435,7 @@
     </div>
   </section>
 
-
-  <!--===== FOOTER AREA STARTS (unchanged) =======-->
+  <!--===== FOOTER AREA STARTS =======-->
   <div class="footer4-sertion-area">
     <div class="container">
       <div class="row">
@@ -565,6 +459,7 @@
               <li><a href="sponsors.html">Events</a></li>
               <li><a href="register.html">Register</a></li>
               <li><a href="sponsors.html">Exhibitors</a></li>
+              <li><a href="venue.html">Venue</a></li>
             </ul>
           </div>
         </div>
@@ -641,16 +536,28 @@
   </div>
   <!--===== FOOTER END =======-->
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- JS (same order as contact.html; drives header scroll animation) -->
+  <script src="assets/js/vendor/bootstrap.min.js"></script>
+  <script src="assets/js/vendor/fontawesome.js"></script>
+  <script src="assets/js/vendor/aos.js"></script>
+  <script src="assets/js/vendor/jquery.appear.js"></script>
+  <script src="assets/js/vendor/jquery.odometer.min.js"></script>
+  <script src="assets/js/vendor/sidebar.js"></script>
+  <script src="assets/js/vendor/magnific-popup.js"></script>
+  <script src="assets/js/vendor/gsap.min.js"></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/js/vendor/Splitetext.js"></script>
+  <script src="assets/js/vendor/mobilemenu.js"></script>
+  <script src="assets/js/vendor/owlcarousel.min.js"></script>
+  <script src="assets/js/vendor/nice-select.js"></script>
+  <script src="assets/js/vendor/waypoints.js"></script>
+  <script src="assets/js/vendor/slick-slider.js"></script>
+  <script src="assets/js/vendor/circle-progress.js"></script>
+  <script src="assets/js/main.js"></script>
 
-
-
-  <!-- Page script -->
+  <!-- Page script (form submission) -->
   <script>
-    // const API_URL = "https://icmmcs-backend-production.up.railway.app/api/reviewer-expression";
     const API_URL = "https://icmmcs-backend.onrender.com/api/reviewer-expression";
-    // const API_URL = "http://localhost:5000/api/reviewer-expression";
     const form = document.getElementById("reviewerForm");
     const submitBtn = document.getElementById("submitBtn");
     const btnSpinner = document.getElementById("btnSpinner");
@@ -681,7 +588,6 @@
         toastEl.classList.remove("text-bg-success"); toastEl.classList.add("text-bg-danger"); toast.show();
         return;
       }
-
 
       const payload = {
         name, email, phone, currentJobTitle, institution,
@@ -720,57 +626,6 @@
         setLoading(false);
       }
     });
-    (function () {
-      function currentHeaderEl() {
-        const desk = document.querySelector('.header-area.header-sticky');
-        const mob = document.querySelector('.mobile-header');
-        // use whichever is visible
-        if (desk && getComputedStyle(desk).display !== 'none') return desk;
-        if (mob && getComputedStyle(mob).display !== 'none') return mob;
-        return null;
-      }
-      function offsetHero() {
-        const hero = document.querySelector('.hero');
-        const header = currentHeaderEl();
-        if (!hero || !header) return;
-        const h = header.getBoundingClientRect().height;
-        hero.style.marginTop = h + 'px';
-        hero.style.scrollMarginTop = h + 'px'; // anchors scroll correctly too
-      }
-      window.addEventListener('load', offsetHero);
-      window.addEventListener('resize', offsetHero);
-    })();
-
-    (function () {
-      const header = document.querySelector('.header-area.header-sticky');
-      if (!header) return;
-
-      let stuck = false;
-
-      function setBodyOffset() {
-        document.body.style.paddingTop = stuck ? header.offsetHeight + 'px' : '';
-      }
-
-      function onScroll() {
-        const y = window.scrollY || document.documentElement.scrollTop;
-
-        if (y > 80) {                     // threshold to enter sticky
-          if (!stuck) {
-            header.classList.add('is-stuck', 'show');  // full-width and visible
-            stuck = true;
-            setBodyOffset();
-          }
-        } else if (stuck) {               // leave sticky near top
-          header.classList.remove('is-stuck', 'show');
-          stuck = false;
-          setBodyOffset();
-        }
-      }
-
-      window.addEventListener('load', () => { onScroll(); });
-      window.addEventListener('resize', setBodyOffset);
-      window.addEventListener('scroll', onScroll, { passive: true });
-    })();
   </script>
 </body>
 
