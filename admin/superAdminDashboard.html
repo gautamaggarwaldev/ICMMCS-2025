@@ -1909,8 +1909,23 @@
 
 			<div class="mt-3 d-flex align-items-center">
 				<span class="me-2 text-muted">Referred Users:</span>
-				<span class="badge bg-primary">${admin.referredUsers || 0}</span>
+				<span class="badge bg-primary">${
+					Array.isArray(admin.referredUsers)
+						? admin.referredUsers.length
+						: (admin.referredUsersCount ?? admin.referredCount ?? 0)
+				}</span>
+
 			</div>
+			${admin.referredUsers?.length > 0 ? `
+ 								<div class="mt-2">
+ 									<small class="text-muted">Recent Referrals:</small>
+ 									<ul class="list-unstyled mt-1" style="max-height: 100px; overflow-y: auto;">
+ 										${admin.referredUsers.slice(-3).map(user => `
+ 											<li class="small">${user.name} (${user.email})</li>
+ 										`).join('')}
+ 									</ul>
+ 								</div>
+ 							` : ''}
 			</div>
 		</div>
 		`;
