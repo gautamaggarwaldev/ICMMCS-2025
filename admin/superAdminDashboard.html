@@ -372,6 +372,52 @@
 		#reviewerExpressionsTable .dropdown-menu {
 			z-index: 5000;
 		}
+
+
+
+
+
+		/* --- Admin Management card fixes --- */
+#adminsSection .admin-card{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden; /* keep inner elements from spilling out */
+}
+
+/* wrap long emails instead of overflowing */
+#adminsSection h5.text-primary{
+  overflow-wrap: anywhere; /* modern wrapping */
+  word-break: break-word;  /* fallback */
+  margin: 0;
+  padding-right: .25rem;
+}
+
+/* make space for the copy button inside the dashed referral box */
+#adminsSection .referral-code{
+  padding-right: 2.5rem;  /* room for .copy-btn */
+  min-height: 48px;
+}
+
+/* ensure the floating copy button doesn't collide visually */
+#adminsSection .copy-btn{
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* links/buttons inside cards can wrap and won’t push width */
+#adminsSection .btn,
+#adminsSection .btn-sm{
+  white-space: normal;
+}
+
+/* keep the dropdown aligned to the right and render above neighbors */
+#adminsSection .dropdown-menu{
+  z-index: 2000;
+}
+
 	</style>
 </head>
 
@@ -1744,70 +1790,134 @@
 			}
 		}
 
-		function displayAdmins(admins) {
-			const container = document.getElementById('adminsContainer');
-			container.innerHTML = '';
+// 		function displayAdmins(admins) {
+// 			const container = document.getElementById('adminsContainer');
+// 			container.innerHTML = '';
 
-			admins.forEach(admin => {
-				const adminCard = `
-					<div class="col-md-6 col-lg-4 mb-4">
-						<div class="admin-card">
-							<div class="d-flex justify-content-between align-items-start mb-3">
-								<h5 class="text-primary">${admin.email}</h5>
-								<div class="dropdown">
-									<button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
-										<i class="fas fa-ellipsis-v"></i>
-									</button>
-									<ul class="dropdown-menu">
-										<li>
-  <a class="dropdown-item js-delete-admin"
-     href="#"
-     data-admin-id="${admin.id}"
-     data-admin-email="${encodeURIComponent(admin.email)}">
-    <i class="fas fa-trash text-danger me-2"></i>Delete
-  </a>
-</li>
+// 			admins.forEach(admin => {
+// 				const adminCard = `
+// 					<div class="col-md-6 col-lg-4 mb-4">
+// 						<div class="admin-card">
+// 							<div class="d-flex justify-content-between align-items-start mb-3">
+// 								<h5 class="text-primary">${admin.email}</h5>
+// 								<div class="dropdown">
+// 									<button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+// 										<i class="fas fa-ellipsis-v"></i>
+// 									</button>
+// 									<ul class="dropdown-menu">
+// 										<li>
+//   <a class="dropdown-item js-delete-admin"
+//      href="#"
+//      data-admin-id="${admin.id}"
+//      data-admin-email="${encodeURIComponent(admin.email)}">
+//     <i class="fas fa-trash text-danger me-2"></i>Delete
+//   </a>
+// </li>
 
-									</ul>
-								</div>
-							</div>
-							<div class="referral-code">
-								${admin.referralCode}
-								<button class="copy-btn" onclick="copyToClipboard('${admin.referralCode}')">
-									<i class="fas fa-copy"></i>
-								</button>
-							</div>
-							<div class="mt-3">
-								<small class="text-muted">Referral Links:</small>
-								<div class="d-grid gap-2 mt-2">
-									<button class="btn btn-sm btn-outline-primary" onclick="copyToClipboard('${window.location.origin}/../register.html?ref=${admin.referralCode}')">
-										<i class="fas fa-link me-1"></i>Conference Registration
-									</button>
-									<button class="btn btn-sm btn-outline-success" onclick="copyToClipboard('${window.location.origin}/../paper.html?ref=${admin.referralCode}')">
-										<i class="fas fa-link me-1"></i>Speaker Registration
-									</button>
-								</div>
-							</div>
-							<div class="mt-3">
-								<small class="text-muted">Referred Users: </small>
-								<span class="badge bg-primary">${admin.referredUsers?.length || 0}</span>
-							</div>
-							${admin.referredUsers?.length > 0 ? `
-								<div class="mt-2">
-									<small class="text-muted">Recent Referrals:</small>
-									<ul class="list-unstyled mt-1" style="max-height: 100px; overflow-y: auto;">
-										${admin.referredUsers.slice(-3).map(user => `
-											<li class="small">${user.name} (${user.email})</li>
-										`).join('')}
-									</ul>
-								</div>
-							` : ''}
-						</div>
-					</div>
-				`;
-				container.innerHTML += adminCard;
-			});
-		}
+// 									</ul>
+// 								</div>
+// 							</div>
+// 							<div class="referral-code">
+// 								${admin.referralCode}
+// 								<button class="copy-btn" onclick="copyToClipboard('${admin.referralCode}')">
+// 									<i class="fas fa-copy"></i>
+// 								</button>
+// 							</div>
+// 							<div class="mt-3">
+// 								<small class="text-muted">Referral Links:</small>
+// 								<div class="d-grid gap-2 mt-2">
+// 									<button class="btn btn-sm btn-outline-primary" onclick="copyToClipboard('${window.location.origin}/../register.html?ref=${admin.referralCode}')">
+// 										<i class="fas fa-link me-1"></i>Conference Registration
+// 									</button>
+// 									<button class="btn btn-sm btn-outline-success" onclick="copyToClipboard('${window.location.origin}/../paper.html?ref=${admin.referralCode}')">
+// 										<i class="fas fa-link me-1"></i>Speaker Registration
+// 									</button>
+// 								</div>
+// 							</div>
+// 							<div class="mt-3">
+// 								<small class="text-muted">Referred Users: </small>
+// 								<span class="badge bg-primary">${admin.referredUsers?.length || 0}</span>
+// 							</div>
+// 							${admin.referredUsers?.length > 0 ? `
+// 								<div class="mt-2">
+// 									<small class="text-muted">Recent Referrals:</small>
+// 									<ul class="list-unstyled mt-1" style="max-height: 100px; overflow-y: auto;">
+// 										${admin.referredUsers.slice(-3).map(user => `
+// 											<li class="small">${user.name} (${user.email})</li>
+// 										`).join('')}
+// 									</ul>
+// 								</div>
+// 							` : ''}
+// 						</div>
+// 					</div>
+// 				`;
+// 				container.innerHTML += adminCard;
+// 			});
+// 		}
+
+
+	function displayAdmins(admins) {
+	const container = document.getElementById('adminsContainer');
+	container.innerHTML = '';
+
+	admins.forEach(admin => {
+		const adminCard = `
+		<div class="col-md-6 col-lg-4 mb-4 d-flex">
+			<div class="admin-card w-100 h-100">
+			<div class="d-flex justify-content-between align-items-start mb-3">
+				<h5 class="text-primary text-break">${admin.email}</h5>
+				<div class="dropdown">
+				<button class="btn btn-sm btn-outline-secondary"
+						data-bs-toggle="dropdown"
+						data-bs-boundary="window"
+						aria-expanded="false">
+					<i class="fas fa-ellipsis-v"></i>
+				</button>
+				<ul class="dropdown-menu dropdown-menu-end">
+					<li>
+					<a class="dropdown-item js-delete-admin"
+						href="#"
+						data-admin-id="${admin.id}"
+						data-admin-email="${encodeURIComponent(admin.email)}">
+						<i class="fas fa-trash text-danger me-2"></i>Delete
+					</a>
+					</li>
+				</ul>
+				</div>
+			</div>
+
+			<div class="referral-code">
+				${admin.referralCode}
+				<button class="copy-btn" onclick="copyToClipboard('${admin.referralCode}')">
+				<i class="fas fa-copy"></i>
+				</button>
+			</div>
+
+			<div class="mt-3">
+				<small class="text-muted d-block mb-2">Referral Links:</small>
+				<div class="d-grid gap-2">
+				<button class="btn btn-sm btn-outline-primary w-100"
+					onclick="copyToClipboard(\`${window.location.origin}/conference.html?ref=${admin.referralCode}\`)">
+					<i class="fas fa-link me-1"></i> Conference Registration
+				</button>
+				<button class="btn btn-sm btn-outline-success w-100"
+					onclick="copyToClipboard(\`${window.location.origin}/presenter.html?ref=${admin.referralCode}\`)">
+					<i class="fas fa-link me-1"></i> Speaker Registration
+				</button>
+				</div>
+			</div>
+
+			<div class="mt-3 d-flex align-items-center">
+				<span class="me-2 text-muted">Referred Users:</span>
+				<span class="badge bg-primary">${admin.referredUsers || 0}</span>
+			</div>
+			</div>
+		</div>
+		`;
+		container.insertAdjacentHTML('beforeend', adminCard);
+	});
+}
+
 
 		async function createAdmin() {
 			const email = document.getElementById('adminEmail').value;
