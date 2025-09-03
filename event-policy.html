@@ -692,24 +692,24 @@
 	<script src="assets/js/main.js"></script>
 
 	<script>
-		// Reveal-on-scroll
-		function handleScroll() {
-			const sections = document.querySelectorAll('.animate-fade-in');
-			sections.forEach(section => {
-				const sectionTop = section.getBoundingClientRect().top;
-				const windowHeight = window.innerHeight;
-				if (sectionTop < windowHeight * 0.85) {
-					section.classList.add('visible');
-				}
-			});
-		}
+		(function () {
+			function handleScroll() {
+				const sections = document.querySelectorAll('.animate-fade-in');
+				const winH = window.innerHeight || document.documentElement.clientHeight;
+				sections.forEach(section => {
+					if (section.getBoundingClientRect().top < winH * 0.92) {
+						section.classList.add('visible');
+					}
+				});
+			}
 
-		// Initialize
-		window.addEventListener('scroll', handleScroll);
-		window.addEventListener('scroll', handleBackToTop);
-		window.addEventListener('load', handleScroll);
-		window.addEventListener('load', handleBackToTop);
+			handleScroll();                              
+			document.addEventListener('DOMContentLoaded', handleScroll);
+			window.addEventListener('load', handleScroll);
+			window.addEventListener('scroll', handleScroll, { passive: true });
+		})();
 	</script>
+
 </body>
 
 </html>
