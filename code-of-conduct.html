@@ -7,7 +7,7 @@
 	<title>Code of Conduct - ICMMCS 2025</title>
 	<meta name="description"
 		content="Code of Conduct for ICMMCS 2025 - Guidelines for respectful, professional, and culturally considerate behavior at the conference.">
-	<meta property="og:image" content="assets/img/sponsors_log/3.png" />
+	<meta property="og:image" content="https://www.icmmcs.org/assets/img/sponsors_logo/3.png" />
 	<meta property="og:title" content="Code of Conduct - ICMMCS 2025" />
 	<meta property="og:description"
 		content="Code of Conduct for ICMMCS 2025 - Guidelines for respectful, professional, and culturally considerate behavior at the conference." />
@@ -16,12 +16,12 @@
 	<meta name="twitter:title" content="Code of Conduct - ICMMCS 2025" />
 	<meta name="twitter:description"
 		content="Code of Conduct for ICMMCS 2025 - Guidelines for respectful, professional, and culturally considerate behavior at the conference." />
-	<meta name="twitter:image" content="assets/img/sponsors_logo/3.png" />
+	<meta name="twitter:image" content="https://www.icmmcs.org/assets/img/sponsors_logo/3.png" />
 
-	<!--=====FAB ICON=======-->
+	<!-- Favicon -->
 	<link rel="shortcut icon" href="assets/img/sponsors_logo/favicon.png" />
 
-	<!--===== CSS LINK =======-->
+	<!-- CSS -->
 	<link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css" />
 	<link rel="stylesheet" href="assets/css/vendor/aos.css" />
 	<link rel="stylesheet" href="assets/css/vendor/fontawesome.css" />
@@ -35,103 +35,127 @@
 	<link rel="stylesheet" href="assets/css/main.css" />
 
 	<style>
+		/* ===== THEME TOKENS (match contact.html) ===== */
+		:root {
+			--accent: #019087;
+			--accent-2: #07a59d;
+			--text: #27303f;
+			--muted: #495057;
+			--border: #dbe7e7;
+			--soft-bg: #f7fbfb;
+			--card: #ffffff;
+			--radius: 14px;
+			--shadow: 0 12px 28px rgba(0, 0, 0, .08);
+			--shadow-hover: 0 16px 34px rgba(0, 0, 0, .12);
+		}
+
+		body {
+			color: var(--text);
+		}
+
+		/* ===== PAGE ===== */
 		.policy-section {
 			padding: 80px 0;
-			background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+			background: var(--soft-bg);
 		}
 
 		.policy-container {
 			max-width: 900px;
 			margin: 0 auto;
-			background: white;
+			background: var(--card);
 			border-radius: 20px;
-			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+			box-shadow: var(--shadow);
 			overflow: hidden;
+			border: 1px solid var(--border);
 		}
 
+		/* Header band themed to teal (like contact hero) */
 		.policy-header {
-			background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
-			color: white;
-			padding: 60px 40px;
+			background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+			color: #fff;
+			padding: 56px 40px;
 			text-align: center;
 			position: relative;
+			border-bottom: 3px solid rgba(255, 255, 255, .18);
 		}
 
 		.policy-header::before {
 			content: '';
 			position: absolute;
-			top: 0;
-			left: 0;
-			right: 0;
-			bottom: 0;
-			background: url('assets/img/bg/header-bg1.png') center/cover;
-			opacity: 0.1;
+			inset: 0;
+			background: url('assets/img/bg/header-bg1.png') center/cover no-repeat;
+			opacity: .08;
+			pointer-events: none;
 		}
 
 		.policy-header h1 {
-			font-size: 3rem;
-			font-weight: 700;
-			margin-bottom: 20px;
+			font-size: 2.6rem;
+			font-weight: 800;
+			margin: 0 0 12px;
+			letter-spacing: .3px;
 			position: relative;
 			z-index: 1;
+			text-transform: none;
 		}
 
 		.policy-header p {
-			font-size: 1.2rem;
-			opacity: 0.9;
+			font-size: 1.05rem;
+			opacity: .95;
 			position: relative;
 			z-index: 1;
+			margin: 0;
 		}
 
 		.policy-content {
-			padding: 60px 40px;
+			padding: 40px;
 		}
 
 		.policy-intro {
-			background: #f8f9fa;
-			padding: 30px;
-			border-radius: 15px;
-			margin-bottom: 40px;
-			border-left: 5px solid #007bff;
+			background: #fff;
+			padding: 22px 24px;
+			border-radius: var(--radius);
+			margin-bottom: 28px;
+			border: 1px solid var(--border);
 		}
 
 		.policy-intro p {
-			font-size: 1.1rem;
-			line-height: 1.8;
+			font-size: 1.05rem;
+			line-height: 1.75;
 			margin: 0;
-			color: #495057;
+			color: var(--muted);
 		}
 
 		.policy-item {
-			margin-bottom: 40px;
-			padding: 30px;
-			border-radius: 15px;
-			background: white;
-			border: 1px solid #e9ecef;
-			transition: all 0.3s ease;
+			margin-bottom: 18px;
+			padding: 20px 22px;
+			border-radius: var(--radius);
+			background: var(--card);
+			border: 1px solid var(--border);
+			transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 		}
 
 		.policy-item:hover {
-			transform: translateY(-5px);
-			box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-			border-color: #007bff;
+			transform: translateY(-3px);
+			box-shadow: var(--shadow-hover);
+			border-color: var(--accent);
 		}
 
 		.policy-item h3 {
-			color: #007bff;
-			font-size: 1.5rem;
-			font-weight: 600;
-			margin-bottom: 20px;
+			color: var(--accent);
+			font-size: 1.25rem;
+			font-weight: 700;
+			margin: 0 0 12px;
 			display: flex;
 			align-items: center;
+			letter-spacing: .2px;
 		}
 
 		.policy-item h3::before {
 			content: '';
-			width: 30px;
+			width: 28px;
 			height: 3px;
-			background: #007bff;
-			margin-right: 15px;
+			background: var(--accent);
+			margin-right: 12px;
 			border-radius: 2px;
 		}
 
@@ -142,13 +166,12 @@
 		}
 
 		.policy-item li {
-			padding: 12px 0;
-			border-bottom: 1px solid #f1f3f4;
+			padding: 10px 0 10px 26px;
+			border-bottom: 1px solid #eef6f6;
 			position: relative;
-			padding-left: 25px;
 			font-size: 1rem;
-			line-height: 1.6;
-			color: #495057;
+			line-height: 1.55;
+			color: var(--muted);
 		}
 
 		.policy-item li:last-child {
@@ -157,65 +180,48 @@
 
 		.policy-item li::before {
 			content: '•';
-			color: #007bff;
-			font-weight: bold;
-			font-size: 1.2rem;
+			color: var(--accent);
+			font-weight: 800;
+			font-size: 1.1rem;
 			position: absolute;
-			left: 0;
-			top: 12px;
+			left: 8px;
+			top: 8px;
 		}
 
 		.policy-footer {
-			background: #f8f9fa;
-			padding: 40px;
+			background: #fff;
+			padding: 28px 32px;
 			text-align: center;
-			border-top: 1px solid #e9ecef;
+			border-top: 1px solid var(--border);
 		}
 
 		.policy-footer p {
-			font-size: 1.1rem;
-			color: #495057;
-			margin-bottom: 20px;
+			font-size: 1.05rem;
+			color: var(--muted);
+			margin-bottom: 10px;
 		}
 
 		.policy-footer .highlight {
-			color: #007bff;
-			font-weight: 600;
+			color: var(--accent);
+			font-weight: 700;
 		}
 
-		.back-to-top {
-			position: fixed;
-			bottom: 30px;
-			right: 30px;
-			width: 50px;
-			height: 50px;
-			background: #007bff;
-			color: white;
-			border-radius: 50%;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			text-decoration: none;
-			transition: all 0.3s ease;
-			z-index: 1000;
+		/* Reveal-on-scroll */
+		.animate-fade-in {
 			opacity: 0;
-			visibility: hidden;
+			transform: translateY(24px);
+			transition: all .6s ease;
 		}
 
-		.back-to-top:hover {
-			background: #0056b3;
-			transform: translateY(-3px);
-			color: white;
-		}
-
-		.back-to-top.show {
+		.animate-fade-in.visible {
 			opacity: 1;
-			visibility: visible;
+			transform: translateY(0);
 		}
 
+		/* Mobile */
 		@media (max-width: 768px) {
 			.policy-header {
-				padding: 40px 20px;
+				padding: 40px 18px;
 			}
 
 			.policy-header h1 {
@@ -223,49 +229,29 @@
 			}
 
 			.policy-content {
-				padding: 40px 20px;
+				padding: 24px 18px;
 			}
 
 			.policy-item {
-				padding: 20px;
+				padding: 18px;
 			}
 
 			.policy-item h3 {
-				font-size: 1.3rem;
+				font-size: 1.15rem;
 			}
 
-			.policy-footer {
-				padding: 30px 20px;
+			.policy-intro {
+				padding: 18px;
 			}
-		}
-
-		.animate-fade-in {
-			opacity: 0;
-			transform: translateY(30px);
-			transition: all 0.6s ease;
-		}
-
-		.animate-fade-in.visible {
-			opacity: 1;
-			transform: translateY(0);
 		}
 	</style>
 
-	<!--=====  JS SCRIPT LINK =======-->
+	<!-- Early jQuery (if any vendor expects it) -->
 	<script src="assets/js/vendor/jquery-3.7.1.min.js"></script>
 </head>
 
 <body class="homepage4-body">
-	<!--===== PRELOADER STARTS =======-->
-	<!-- <div class="preloader">
-		<div class="loading-container">
-			<div class="loading"></div>
-			<div id="loading-icon"><img src="assets/img/sponsors_logo/favicon.png" alt="" /></div>
-		</div>
-	</div> -->
-	<!--===== PRELOADER ENDS =======-->
 
-	<!--===== PAGE PROGRESS START=======-->
 	<div class="paginacontainer">
 		<div class="progress-wrap">
 			<svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
@@ -273,9 +259,7 @@
 			</svg>
 		</div>
 	</div>
-	<!--===== PAGE PROGRESS END=======-->
-
-	<!--=====HEADER START=======-->
+	<!-- HEADER -->
 	<header>
 		<div class="header-area homepage4 header header-sticky d-none d-lg-block" id="header">
 			<div class="container">
@@ -289,9 +273,7 @@
 							</a>
 							<div class="main-menu">
 								<ul>
-									<li>
-										<a href="index.html">Home </a>
-									</li>
+									<li><a href="index.html">Home</a></li>
 									<li>
 										<a href="#">Conference <i class="fa-solid fa-angle-down"></i></a>
 										<ul class="dropdown-padding">
@@ -306,26 +288,15 @@
 									<li>
 										<a href="#">Speakers <i class="fa-solid fa-angle-down"></i></a>
 										<ul class="dropdown-padding">
-											<li><a href="keynote-speakers.html">Keynote Speakers</a>
+											<li><a href="keynote-speakers.html">Keynote Speakers</a></li>
 											<li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a>
+											</li>
+										</ul>
 									</li>
-								</ul>
-								</li>
-									<li>
-										<a href="register.html">Register</i></a>
-									</li>
-									<li>
-										<a href="sponsors.html">Exhibitors</a>
-									</li>
-									<li>
-										<a href="venue.html">Venue</a>
-									</li>
-									<!-- <li>
-										<a href="sponsors.html">Sponsors</a>
-									</li> -->
-									<li>
-										<a href="contact.html">Contact Us</a>
-									</li>
+									<li><a href="register.html">Register</a></li>
+									<li><a href="sponsors.html">Exhibitors</a></li>
+									<li><a href="venue.html">Venue</a></li>
+									<li><a href="contact.html">Contact Us</a></li>
 								</ul>
 							</div>
 							<div class="body-overlay"></div>
@@ -335,9 +306,8 @@
 			</div>
 		</div>
 	</header>
-	<!--=====HEADER END =======-->
 
-	<!--===== MOBILE HEADER STARTS =======-->
+	<!-- MOBILE HEADER -->
 	<div class="mobile-header mobile-haeder4 d-block d-lg-none">
 		<div class="container-fluid">
 			<div class="col-12">
@@ -362,15 +332,11 @@
 					<img src="assets/img/sponsors_logo/new_logo.jpg" alt="logo">
 				</div>
 			</a>
-			<div class="menu-close">
-				<i class="fa-solid fa-xmark"></i>
-			</div>
+			<div class="menu-close"><i class="fa-solid fa-xmark"></i></div>
 		</div>
 		<div class="mobile-nav mobile-nav1">
 			<ul class="mobile-nav-list nav-list1">
-				<li>
-					<a href="index.html">Home </a>
-				</li>
+				<li><a href="index.html">Home</a></li>
 				<li>
 					<a href="#">Conference <i class="fa-solid fa-angle-down"></i></a>
 					<ul class="dropdown-padding">
@@ -383,319 +349,149 @@
 					</ul>
 				</li>
 				<li>
-										<a href="#">Speakers <i class="fa-solid fa-angle-down"></i></a>
-										<ul class="dropdown-padding">
-											<li><a href="keynote-speakers.html">Keynote Speakers</a>
-											<li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a>
-									</li>
-								</ul>
-								</li>
-				<li>
-					<a href="register.html">Register</i></a>
-				</li>
-				<li>
-					<a href="sponsors.html">Exhibitors</a>
-				</li>
-				<li>
-					<a href="venue.html">Venue</a>
-				</li>
-				<li>
-					<a href="contact.html">Contact Us</a>
-				</li>
-
-			</ul>
-			<div class="allmobilesection">
-				<a class="vl-btn4" href="contact.html"><span class="demo">Contact Us</span></a>
-				<div class="single-footer">
-					<h3>Contact Info</h3>
-					<div class="footer1-contact-info">
-						<div class="contact-info-single">
-							<div class="contact-info-icon">
-								<span><i class="fa-solid fa-phone-volume"></i></span>
-							</div>
-							<div class="contact-info-text">
-								<a href="tel:9540111207">+968 93391308, <br>+91-9540111207</a>
-							</div>
-						</div>
-						<div class="contact-info-single">
-							<div class="contact-info-icon">
-								<span><i class="fa-solid fa-envelope"></i></span>
-							</div>
-							<div class="contact-info-text">
-								<a href="mailto:info@icmmcs.org">info@icmmcs.org</a>
-							</div>
-						</div>
-						<div class="single-footer">
-							<h3>Our Location</h3>
-							<div class="contact-info-single">
-								<div class="contact-info-icon">
-									<span><i class="fa-solid fa-location-dot"></i></span>
-								</div>
-								<div class="contact-info-text">
-									<a href="#">
-										Majan University College, Muscat, Oman </a>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!--===== MOBILE HEADER ENDS =======-->
-
-	<!--=====HEADER START=======-->
-	<header>
-		<div class="header-area homepage4 header header-sticky d-none d-lg-block" id="header">
-			<div class="container">
-				<div class="row">
-					<div class="col-lg-12">
-						<div class="header-elements">
-							<a href="index.html">
-								<div class="site-logo">
-									<img src="assets/img/sponsors_logo/new_logo.jpg" alt="logo">
-								</div>
-							</a>
-							<div class="main-menu">
-								<ul>
-									<li>
-										<a href="index.html">Home </a>
-									</li>
-									<li>
-										<a href="#">Conference <i class="fa-solid fa-angle-down"></i></a>
-										<ul class="dropdown-padding">
-											<li><a href="about.html">About Conference</a></li>
-											<li><a href="paper.html">Call For Papers</a></li>
-											<li><a href="agenda.html">Conference Agenda</a></li>
-											<!-- <li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a></li> -->
-											<li><a href="reviewer-expression.html">Reviewer Expression</a></li>
-											<li><a href="faq.html">FAQs</a></li>
-										</ul>
-									</li>
-									<li>
-										<a href="#">Speakers <i class="fa-solid fa-angle-down"></i></a>
-										<ul class="dropdown-padding">
-											<li><a href="keynote-speakers.html">Keynote Speakers</a>
-											<li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a>
-									</li>
-								</ul>
-								</li>
-									<li>
-										<a href="register.html">Register</i></a>
-									</li>
-									<li>
-										<a href="sponsors.html">Exhibitors</a>
-									</li>
-									<li>
-										<a href="venue.html">Venue</a>
-									</li>
-									<li>
-										<a href="contact.html">Contact Us</a>
-									</li>
-								</ul>
-							</div>
-							<div class="body-overlay"></div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</header>
-	<!--=====HEADER END =======-->
-
-	<!--===== MOBILE HEADER STARTS =======-->
-	<div class="mobile-header mobile-haeder4 d-block d-lg-none">
-		<div class="container-fluid">
-			<div class="col-12">
-				<div class="mobile-header-elements">
-					<a href="index.html">
-						<div class="site-logo" style="width: 150px;">
-							<img src="assets/img/sponsors_logo/new_logo.jpg" alt="logo">
-						</div>
-					</a>
-					<div class="mobile-nav-icon dots-menu">
-						<i class="fa-solid fa-bars-staggered"></i>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<div class="mobile-sidebar mobile-sidebar4">
-		<div class="logosicon-area">
-			<a href="index.html">
-				<div class="site-logo" style="width: 150px;">
-					<img src="assets/img/sponsors_logo/new_logo.jpg" alt="logo">
-				</div>
-			</a>
-			<div class="menu-close">
-				<i class="fa-solid fa-xmark"></i>
-			</div>
-		</div>
-		<div class="mobile-nav mobile-nav1">
-			<ul class="mobile-nav-list nav-list1">
-				<li>
-					<a href="index.html">Home </a>
-				</li>
-				<li>
-					<a href="#">Conference <i class="fa-solid fa-angle-down"></i></a>
+					<a href="#">Speakers <i class="fa-solid fa-angle-down"></i></a>
 					<ul class="dropdown-padding">
-						<li><a href="about.html">About Conference</a></li>
-						<li><a href="paper.html">Call For Papers</a></li>
-						<li><a href="agenda.html">Conference Agenda</a></li>
-						<!-- <li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a></li> -->
-						<li><a href="reviewer-expression.html">Reviewer Expression</a></li>
-						<li><a href="faq.html">FAQs</a></li>
+						<li><a href="keynote-speakers.html">Keynote Speakers</a></li>
+						<li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a></li>
 					</ul>
 				</li>
-				<li>
-										<a href="#">Speakers <i class="fa-solid fa-angle-down"></i></a>
-										<ul class="dropdown-padding">
-											<li><a href="keynote-speakers.html">Keynote Speakers</a>
-											<li><a href="keynote-speaker-register.html">Keynote Speaker Registration</a>
-									</li>
-								</ul>
-								</li>
-				<li>
-					<a href="register.html">Register</i></a>
-				</li>
-				<li>
-					<a href="sponsors.html">Exhibitors</a>
-				</li>
-				<li>
-					<a href="venue.html">Venue</a>
-				</li>
-				<li>
-					<a href="contact.html">Contact Us</a>
-				</li>
+				<li><a href="register.html">Register</a></li>
+				<li><a href="sponsors.html">Exhibitors</a></li>
+				<li><a href="venue.html">Venue</a></li>
+				<li><a href="contact.html">Contact Us</a></li>
 			</ul>
+
 			<div class="allmobilesection">
 				<a class="vl-btn4" href="contact.html"><span class="demo">Contact Us</span></a>
 				<div class="single-footer">
 					<h3>Contact Info</h3>
 					<div class="footer1-contact-info">
 						<div class="contact-info-single">
-							<div class="contact-info-icon">
-								<span><i class="fa-solid fa-phone-volume"></i></span>
-							</div>
+							<div class="contact-info-icon"><span><i class="fa-solid fa-phone-volume"></i></span></div>
 							<div class="contact-info-text">
 								<a href="tel:9540111207">+968 93391308, <br>+91-9540111207</a>
 							</div>
 						</div>
 						<div class="contact-info-single">
-							<div class="contact-info-icon">
-								<span><i class="fa-solid fa-envelope"></i></span>
-							</div>
-							<div class="contact-info-text">
-								<a href="mailto:info@icmmcs.org">info@icmmcs.org</a>
-							</div>
+							<div class="contact-info-icon"><span><i class="fa-solid fa-envelope"></i></span></div>
+							<div class="contact-info-text"><a href="mailto:info@icmmcs.org">info@icmmcs.org</a></div>
 						</div>
 						<div class="single-footer">
 							<h3>Our Location</h3>
 							<div class="contact-info-single">
-								<div class="contact-info-icon">
-									<span><i class="fa-solid fa-location-dot"></i></span>
+								<div class="contact-info-icon"><span><i class="fa-solid fa-location-dot"></i></span>
 								</div>
-								<div class="contact-info-text">
-									<a href="#">
-										Majan University College, Muscat, Oman </a>
+								<div class="contact-info-text"><a href="#">Majan University College, Muscat, Oman</a>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-			</div>
+			</div><!-- /.allmobilesection -->
 		</div>
 	</div>
-	<!--===== MOBILE HEADER ENDS =======-->
 
-	<!--===== CODE OF CONDUCT SECTION STARTS =======-->
+	<!-- CODE OF CONDUCT -->
 	<section class="policy-section">
 		<div class="container">
 			<div class="policy-container">
 				<div class="policy-header">
 					<h1>CODE OF CONDUCT</h1>
-					<p>ICMMCS 2025 - Guidelines for Professional and Respectful Behavior</p>
+					<p>ICMMCS 2025 — Guidelines for Professional and Respectful Behavior</p>
 				</div>
 
 				<div class="policy-content">
 					<div class="policy-intro animate-fade-in">
-						<p><strong>ICMMCS 2025</strong> is committed to encourage a respectful, professional, and culturally
-							considerate environment in line with the values, laws, and ethics of the Sultanate of Oman. All attendees,
-							speakers, sponsors, and exhibitors are expected to adhere to the following principles to ensure a positive
+						<p><strong>ICMMCS 2025</strong> is committed to encouraging a respectful, professional, and
+							culturally
+							considerate environment in line with the values, laws, and ethics of the Sultanate of Oman.
+							All attendees,
+							speakers, sponsors, and exhibitors are expected to adhere to the following principles to
+							ensure a positive
 							and enriching conference experience for everyone.</p>
 					</div>
 
 					<div class="policy-item animate-fade-in">
-						<h3>1. Respect & Cultural Sensitivity</h3>
+						<h3>1. Respect &amp; Cultural Sensitivity</h3>
 						<ul>
-							<li>Participants must conduct themselves in a respectful and professional manner at all times.</li>
-							<li>All interactions should reflect the values of mutual respect, inclusivity, and cultural awareness.
-							</li>
-							<li>Attendees are expected to dress modestly and appropriately, in accordance with Omani customs.</li>
+							<li>Participants must conduct themselves in a respectful and professional manner at all
+								times.</li>
+							<li>All interactions should reflect the values of mutual respect, inclusivity, and cultural
+								awareness.</li>
+							<li>Attendees are expected to dress modestly and appropriately, in accordance with Omani
+								customs.</li>
 						</ul>
 					</div>
 
 					<div class="policy-item animate-fade-in">
-						<h3>2. Research Integrity & Intellectual Property</h3>
+						<h3>2. Research Integrity &amp; Intellectual Property</h3>
 						<ul>
-							<li>Plagiarism, falsification, or misrepresentation of research findings is strictly prohibited.</li>
+							<li>Plagiarism, falsification, or misrepresentation of research findings is strictly
+								prohibited.</li>
 							<li>Attendees must respect copyrights, trademarks, and confidential information.</li>
 						</ul>
 					</div>
 
 					<div class="policy-item animate-fade-in">
-						<h3>3. Ethical Communication & Professionalism</h3>
+						<h3>3. Ethical Communication &amp; Professionalism</h3>
 						<ul>
-							<li>Discussions and presentations should be conducted with professionalism and courtesy.</li>
+							<li>Discussions and presentations should be conducted with professionalism and courtesy.
+							</li>
 							<li>Hate speech, offensive remarks, or inappropriate language will not be permitted.</li>
-							<li>Respect for diverse opinions and perspectives is encouraged in all conference sessions.</li>
+							<li>Respect for diverse opinions and perspectives is encouraged in all conference sessions.
+							</li>
 						</ul>
 					</div>
 
 					<div class="policy-item animate-fade-in">
-						<h3>4. Compliance with Omani Laws & Regulations</h3>
+						<h3>4. Compliance with Omani Laws &amp; Regulations</h3>
 						<ul>
 							<li>All participants must comply with local laws and venue regulations.</li>
-							<li>The possession or use of prohibited substances, including alcohol, is strictly forbidden at the event.
-							</li>
-							<li>Unauthorized photography, recording, or sharing of restricted materials without consent is not
-								allowed.</li>
+							<li>The possession or use of prohibited substances, including alcohol, is strictly forbidden
+								at the event.</li>
+							<li>Unauthorized photography, recording, or sharing of restricted materials without consent
+								is not allowed.</li>
 						</ul>
 					</div>
 
 					<div class="policy-item animate-fade-in">
-						<h3>5. Responsible Networking & Engagement</h3>
+						<h3>5. Responsible Networking &amp; Engagement</h3>
 						<ul>
-							<li>Networking and business interactions should be conducted in a professional and respectful manner.</li>
-							<li>Aggressive solicitation, unauthorized marketing, or disruptive promotion is not permitted.</li>
+							<li>Networking and business interactions should be conducted in a professional and
+								respectful manner.</li>
+							<li>Aggressive solicitation, unauthorized marketing, or disruptive promotion is not
+								permitted.</li>
 						</ul>
 					</div>
 
 					<div class="policy-item animate-fade-in">
 						<h3>6. Reporting Violations</h3>
 						<ul>
-							<li>Any breaches of the Code of Conduct should be reported to the event organizers for appropriate action.
-							</li>
-							<li>Violators may be subject to removal from the conference without a refund, in accordance with event
-								policies.</li>
+							<li>Any breaches of the Code of Conduct should be reported to the event organizers for
+								appropriate action.</li>
+							<li>Violators may be subject to removal from the conference without a refund, in accordance
+								with event policies.</li>
 						</ul>
 					</div>
 				</div>
 
 				<div class="policy-footer">
-					<p><strong>ICMMCS 2025</strong> is dedicated to maintaining an inclusive, ethical, and culturally respectful
-						atmosphere. We appreciate your cooperation in upholding these standards to ensure a meaningful and
+					<p><strong>ICMMCS 2025</strong> is dedicated to maintaining an inclusive, ethical, and culturally
+						respectful
+						atmosphere. We appreciate your cooperation in upholding these standards to ensure a meaningful
+						and
 						professional experience for all.</p>
-					<p class="highlight">🔹 Together, let's create a conference environment that is enriching, respectful, and
-						inspiring!</p>
+					<p class="highlight">
+						<i class="fa-solid fa-diamond" style="color:#019087;margin-right:.35ch;" aria-hidden="true"></i>
+						Together, let's create a conference environment that is enriching, respectful, and inspiring!
+					</p>
+
 				</div>
 			</div>
 		</div>
 	</section>
-	<!--===== CODE OF CONDUCT SECTION ENDS =======-->
 
-	<!--===== FOOTER AREA STARTS =======-->
+	<!-- FOOTER -->
 	<div class="footer4-sertion-area">
 		<div class="container">
 			<div class="row">
@@ -707,7 +503,8 @@
 							</div>
 						</a>
 						<div class="space16"></div>
-						<p>We are committed to provide the Intersection of Mathematical Insight, Management Excellence, and
+						<p>We are committed to provide the Intersection of Mathematical Insight, Management Excellence,
+							and
 							Technological Innovation.</p>
 						<div class="space24"></div>
 					</div>
@@ -731,7 +528,8 @@
 						<h3>Contact Us</h3>
 						<ul>
 							<li>
-								<a href="tel:+91-9540111207" target="_blank" style="display: flex;">
+								<a href="tel:+91-9540111207" target="_blank" rel="noopener noreferrer"
+									style="display: flex;">
 									<img src="assets/img/icons/phn1.svg" alt="" />
 									<div class="">
 										<span>+91-9540111207</span> <br>
@@ -740,21 +538,25 @@
 								</a>
 							</li>
 							<li>
-								<a href="#" target="_blank"><img src="assets/img/icons/location1.svg" alt="" />Majan University College,
-									Muscat, Sultanate of Oman
+								<a href="#" target="_blank" rel="noopener noreferrer">
+									<img src="assets/img/icons/location1.svg" alt="" />Majan University
+									College, Muscat, Sultanate of Oman
 								</a>
 							</li>
 							<li>
-								<a href="mailto:info@icmmcs.org" target="_blank"><img src="assets/img/icons/mail1.svg"
-										alt="" />info@icmmcs.org</a>
+								<a href="mailto:info@icmmcs.org" target="_blank" rel="noopener noreferrer">
+									<img src="assets/img/icons/mail1.svg" alt="" />info@icmmcs.org
+								</a>
 							</li>
 							<li>
-								<a href="https://www.icmmcs.org" target="_blank"><img src="assets/img/icons/world1.svg"
-										alt="" />www.icmmcs.org</a>
+								<a href="https://www.icmmcs.org" target="_blank" rel="noopener noreferrer">
+									<img src="assets/img/icons/world1.svg" alt="" />www.icmmcs.org
+								</a>
 							</li>
 						</ul>
 					</div>
 				</div>
+
 				<div class="col-lg-4 col-md-6">
 					<div class="footer-social-box">
 						<h3>Muscat Visuals</h3>
@@ -765,7 +567,10 @@
 									<img src="https://xclusive-oman.s3.amazonaws.com/traveon/packageImg-1752134198441-rkztmg.jpg"
 										alt="" />
 									<div class="icons">
-										<a href="https://www.instagram.com/traveonventures/"><i class="fa-brands fa-instagram"></i></a>
+										<a href="https://www.instagram.com/traveonventures/" target="_blank"
+											rel="noopener noreferrer">
+											<i class="fa-brands fa-instagram"></i>
+										</a>
 									</div>
 								</div>
 							</div>
@@ -774,7 +579,10 @@
 									<img src="https://xclusive-oman.s3.amazonaws.com/traveon/packageImg-1752134290684-u36yz8.jpg"
 										alt="" />
 									<div class="icons">
-										<a href="https://www.instagram.com/traveonventures/"><i class="fa-brands fa-instagram"></i></a>
+										<a href="https://www.instagram.com/traveonventures/" target="_blank"
+											rel="noopener noreferrer">
+											<i class="fa-brands fa-instagram"></i>
+										</a>
 									</div>
 								</div>
 							</div>
@@ -783,7 +591,10 @@
 									<img src="https://xclusive-oman.s3.amazonaws.com/traveon/packageImg-1752134309987-89nqj3.jpg"
 										alt="" />
 									<div class="icons">
-										<a href="https://www.instagram.com/traveonventures/"><i class="fa-brands fa-instagram"></i></a>
+										<a href="https://www.instagram.com/traveonventures/" target="_blank"
+											rel="noopener noreferrer">
+											<i class="fa-brands fa-instagram"></i>
+										</a>
 									</div>
 								</div>
 							</div>
@@ -792,7 +603,10 @@
 									<img src="https://xclusive-oman.s3.amazonaws.com/traveon/packageImg-1752134324458-18ytpl.jpg"
 										alt="" />
 									<div class="icons">
-										<a href="https://www.instagram.com/traveonventures/"><i class="fa-brands fa-instagram"></i></a>
+										<a href="https://www.instagram.com/traveonventures/" target="_blank"
+											rel="noopener noreferrer">
+											<i class="fa-brands fa-instagram"></i>
+										</a>
 									</div>
 								</div>
 							</div>
@@ -801,7 +615,10 @@
 									<img src="https://xclusive-oman.s3.amazonaws.com/traveon/packageImg-1752134351489-auc026.jpg"
 										alt="" />
 									<div class="icons">
-										<a href="https://www.instagram.com/traveonventures/"><i class="fa-brands fa-instagram"></i></a>
+										<a href="https://www.instagram.com/traveonventures/" target="_blank"
+											rel="noopener noreferrer">
+											<i class="fa-brands fa-instagram"></i>
+										</a>
 									</div>
 								</div>
 							</div>
@@ -809,14 +626,18 @@
 								<div class="img1">
 									<img src="assets/img/elements/muscut.jpg" alt="" />
 									<div class="icons">
-										<a href="https://www.instagram.com/traveonventures/"><i class="fa-brands fa-instagram"></i></a>
+										<a href="https://www.instagram.com/traveonventures/" target="_blank"
+											rel="noopener noreferrer">
+											<i class="fa-brands fa-instagram"></i>
+										</a>
 									</div>
 								</div>
 							</div>
-						</div>
+						</div><!-- /.row -->
 					</div>
 				</div>
 			</div>
+
 			<div class="space60"></div>
 			<div class="row">
 				<div class="col-lg-12">
@@ -825,25 +646,16 @@
 					</div>
 					<div class="privacy" style="display: flex; justify-content: end; gap: 20px;">
 						<a href="event-policy.html">Event Policies</a> |
-						<a href="code-of-conduct.html">Code Of Conduct</a>
+						<a href="code-of-conduct.html" aria-current="page">Code Of Conduct</a>
 					</div>
-					<!-- <div class="privacy" style="display: flex; justify-content: end; gap: 20px;">
-						<a href="event-policy.html">Event Policies</a> |
-						<a href="code-of-conduct.html">Code of Conduct</a> |
-						<a href="https://www.traveonventures.com/privacy-policy" target="_blank">Privacy Policy</a>
-					</div> -->
 				</div>
 			</div>
 		</div>
 	</div>
-	<!--===== FOOTER AREA ENDS =======-->
 
-	<!-- Back to Top Button -->
-	<a href="#" class="" id="backToTop">
-		<!-- <i class="fa-solid fa-arrow-up"></i> -->
-	</a>
 
-	<!--===== JS SCRIPT LINK =======-->
+
+	<!-- JS -->
 	<script src="assets/js/vendor/bootstrap.min.js"></script>
 	<script src="assets/js/vendor/fontawesome.js"></script>
 	<script src="assets/js/vendor/aos.js"></script>
@@ -863,45 +675,19 @@
 	<script src="assets/js/main.js"></script>
 
 	<script>
-		// Animation for sections
+		// Reveal-on-scroll
 		function handleScroll() {
 			const sections = document.querySelectorAll('.animate-fade-in');
-
 			sections.forEach(section => {
 				const sectionTop = section.getBoundingClientRect().top;
 				const windowHeight = window.innerHeight;
-
-				if (sectionTop < windowHeight * 0.85) {
-					section.classList.add('visible');
-				}
+				if (sectionTop < windowHeight * 0.85) section.classList.add('visible');
 			});
 		}
 
-		// Back to top functionality
-		function handleBackToTop() {
-			const backToTop = document.getElementById('backToTop');
-
-			if (window.pageYOffset > 300) {
-				backToTop.classList.add('show');
-			} else {
-				backToTop.classList.remove('show');
-			}
-		}
-
-		// Smooth scroll to top
-		document.getElementById('backToTop').addEventListener('click', function (e) {
-			e.preventDefault();
-			window.scrollTo({
-				top: 0,
-				behavior: 'smooth'
-			});
-		});
-
-		// Initialize animations
+		// Init (removed calls to missing handleBackToTop)
 		window.addEventListener('scroll', handleScroll);
-		window.addEventListener('scroll', handleBackToTop);
 		window.addEventListener('load', handleScroll);
-		window.addEventListener('load', handleBackToTop);
 	</script>
 </body>
 
