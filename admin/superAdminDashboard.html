@@ -28,39 +28,44 @@
 			background-color: var(--light-bg);
 			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 		}
-
 		.sidebar {
-			background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
-			min-height: 100vh;
-			padding: 0;
-			position: fixed;
-			top: 0;
-			left: 0;
-			width: 280px;
-			z-index: 1000;
-			transition: all 0.3s ease;
-			box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
-		}
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100dvh;           /* use dvh for accurate mobile viewport */
+  display: flex;            /* <-- */
+  flex-direction: column;   /* <-- */
+  overflow: hidden;         /* prevent double scrollbars */
+  z-index: 1000;
+  transition: width 0.3s ease;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
 
-		.sidebar.collapsed {
-			width: 70px;
-		}
+.sidebar.collapsed { width: 70px; }
 
-		.sidebar-header {
-			padding: 1.5rem 1rem;
-			border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-			background: rgba(0, 0, 0, 0.1);
-		}
+.sidebar-header {
+  padding: 1.5rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  background: rgba(0,0,0,0.1);
+  flex: 0 0 auto;           /* fixed header height */
+}
 
-		.sidebar-header h4 {
-			color: white;
-			margin: 0;
-			font-weight: 600;
-		}
+.sidebar-nav {
+  padding: 1rem 0;
+  margin: 0;
+  list-style: none;
+  overflow-y: auto;         /* <-- scroll only here */
+  flex: 1 1 auto;           /* take remaining height */
+  min-height: 0;            /* allow flex child to shrink for overflow */
+}
 
-		.sidebar-nav {
-			padding: 1rem 0;
-		}
+/* Optional prettier scrollbar (WebKit) */
+.sidebar-nav::-webkit-scrollbar { width: 8px; }
+.sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 4px; }
+.sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+
 
 		.nav-item {
 			margin: 0.25rem 0;
@@ -433,7 +438,7 @@
 	<!-- Sidebar -->
 	<nav class="sidebar" id="sidebar">
 		<div class="sidebar-header">
-			<h4><i class="fas fa-crown me-2"></i>Super Admin</h4>
+			<h4 style="color: #fff"><i class="fas fa-crown me-2"></i>Super Admin</h4>
 		</div>
 		<ul class="navbar-nav sidebar-nav">
 			<li class="nav-item">
