@@ -378,46 +378,49 @@
 
 
 		/* --- Admin Management card fixes --- */
-#adminsSection .admin-card{
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden; /* keep inner elements from spilling out */
-}
+		#adminsSection .admin-card {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+			overflow: hidden;
+			/* keep inner elements from spilling out */
+		}
 
-/* wrap long emails instead of overflowing */
-#adminsSection h5.text-primary{
-  overflow-wrap: anywhere; /* modern wrapping */
-  word-break: break-word;  /* fallback */
-  margin: 0;
-  padding-right: .25rem;
-}
+		/* wrap long emails instead of overflowing */
+		#adminsSection h5.text-primary {
+			overflow-wrap: anywhere;
+			/* modern wrapping */
+			word-break: break-word;
+			/* fallback */
+			margin: 0;
+			padding-right: .25rem;
+		}
 
-/* make space for the copy button inside the dashed referral box */
-#adminsSection .referral-code{
-  padding-right: 2.5rem;  /* room for .copy-btn */
-  min-height: 48px;
-}
+		/* make space for the copy button inside the dashed referral box */
+		#adminsSection .referral-code {
+			padding-right: 2.5rem;
+			/* room for .copy-btn */
+			min-height: 48px;
+		}
 
-/* ensure the floating copy button doesn't collide visually */
-#adminsSection .copy-btn{
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-}
+		/* ensure the floating copy button doesn't collide visually */
+		#adminsSection .copy-btn {
+			right: 8px;
+			top: 50%;
+			transform: translateY(-50%);
+		}
 
-/* links/buttons inside cards can wrap and won’t push width */
-#adminsSection .btn,
-#adminsSection .btn-sm{
-  white-space: normal;
-}
+		/* links/buttons inside cards can wrap and won’t push width */
+		#adminsSection .btn,
+		#adminsSection .btn-sm {
+			white-space: normal;
+		}
 
-/* keep the dropdown aligned to the right and render above neighbors */
-#adminsSection .dropdown-menu{
-  z-index: 2000;
-}
-
+		/* keep the dropdown aligned to the right and render above neighbors */
+		#adminsSection .dropdown-menu {
+			z-index: 2000;
+		}
 	</style>
 </head>
 
@@ -931,10 +934,23 @@
 						<i class="fas fa-download me-2"></i>Export CSV
 					</button> -->
 				</div>
-				<div class="d-flex align-items-center">
-					<span class="me-2">Total:</span>
-					<span class="badge bg-primary" id="contactsCount">0</span>
+				<div class="d-flex justify-content-between align-items-center mb-3">
+					<div class="d-flex gap-2">
+						<!-- (reserved for future buttons) -->
+					</div>
+					<div class="d-flex align-items-center gap-2">
+						<select id="contactStatusFilter" class="form-select form-select-sm" style="width:auto;">
+							<option value="ALL">All</option>
+							<option value="PENDING">Pending</option>
+							<option value="IN_PROGRESS">In-Progress</option>
+							<option value="RESOLVED">Resolved</option>
+							<option value="CLOSED">Closed</option>
+						</select>
+						<span class="ms-2">Total:</span>
+						<span class="badge bg-primary" id="contactsCount">0</span>
+					</div>
 				</div>
+
 			</div>
 			<div class="table-responsive">
 				<table id="contactsTable" class="table table-hover" style="width: 100%;">
@@ -944,11 +960,14 @@
 							<th style="min-width: 180px;">Email</th>
 							<th style="min-width: 120px;">Phone</th>
 							<th style="min-width: 200px;">Subject</th>
-							<th style="min-width: 300px;">Message</th>
+							<th style="min-width: 200px;">Message</th>
+							<th style="min-width: 140px;">Status</th>
 							<th style="min-width: 120px;">Date</th>
+							<th class="d-none">StatusPriority</th> <!-- hidden for sorting -->
 							<th style="min-width: 100px;">Actions</th>
 						</tr>
 					</thead>
+
 					<tbody></tbody>
 				</table>
 			</div>
@@ -1790,78 +1809,78 @@
 			}
 		}
 
-// 		function displayAdmins(admins) {
-// 			const container = document.getElementById('adminsContainer');
-// 			container.innerHTML = '';
+		// 		function displayAdmins(admins) {
+		// 			const container = document.getElementById('adminsContainer');
+		// 			container.innerHTML = '';
 
-// 			admins.forEach(admin => {
-// 				const adminCard = `
-// 					<div class="col-md-6 col-lg-4 mb-4">
-// 						<div class="admin-card">
-// 							<div class="d-flex justify-content-between align-items-start mb-3">
-// 								<h5 class="text-primary">${admin.email}</h5>
-// 								<div class="dropdown">
-// 									<button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
-// 										<i class="fas fa-ellipsis-v"></i>
-// 									</button>
-// 									<ul class="dropdown-menu">
-// 										<li>
-//   <a class="dropdown-item js-delete-admin"
-//      href="#"
-//      data-admin-id="${admin.id}"
-//      data-admin-email="${encodeURIComponent(admin.email)}">
-//     <i class="fas fa-trash text-danger me-2"></i>Delete
-//   </a>
-// </li>
+		// 			admins.forEach(admin => {
+		// 				const adminCard = `
+		// 					<div class="col-md-6 col-lg-4 mb-4">
+		// 						<div class="admin-card">
+		// 							<div class="d-flex justify-content-between align-items-start mb-3">
+		// 								<h5 class="text-primary">${admin.email}</h5>
+		// 								<div class="dropdown">
+		// 									<button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+		// 										<i class="fas fa-ellipsis-v"></i>
+		// 									</button>
+		// 									<ul class="dropdown-menu">
+		// 										<li>
+		//   <a class="dropdown-item js-delete-admin"
+		//      href="#"
+		//      data-admin-id="${admin.id}"
+		//      data-admin-email="${encodeURIComponent(admin.email)}">
+		//     <i class="fas fa-trash text-danger me-2"></i>Delete
+		//   </a>
+		// </li>
 
-// 									</ul>
-// 								</div>
-// 							</div>
-// 							<div class="referral-code">
-// 								${admin.referralCode}
-// 								<button class="copy-btn" onclick="copyToClipboard('${admin.referralCode}')">
-// 									<i class="fas fa-copy"></i>
-// 								</button>
-// 							</div>
-// 							<div class="mt-3">
-// 								<small class="text-muted">Referral Links:</small>
-// 								<div class="d-grid gap-2 mt-2">
-// 									<button class="btn btn-sm btn-outline-primary" onclick="copyToClipboard('${window.location.origin}/../register.html?ref=${admin.referralCode}')">
-// 										<i class="fas fa-link me-1"></i>Conference Registration
-// 									</button>
-// 									<button class="btn btn-sm btn-outline-success" onclick="copyToClipboard('${window.location.origin}/../paper.html?ref=${admin.referralCode}')">
-// 										<i class="fas fa-link me-1"></i>Speaker Registration
-// 									</button>
-// 								</div>
-// 							</div>
-// 							<div class="mt-3">
-// 								<small class="text-muted">Referred Users: </small>
-// 								<span class="badge bg-primary">${admin.referredUsers?.length || 0}</span>
-// 							</div>
-// 							${admin.referredUsers?.length > 0 ? `
-// 								<div class="mt-2">
-// 									<small class="text-muted">Recent Referrals:</small>
-// 									<ul class="list-unstyled mt-1" style="max-height: 100px; overflow-y: auto;">
-// 										${admin.referredUsers.slice(-3).map(user => `
-// 											<li class="small">${user.name} (${user.email})</li>
-// 										`).join('')}
-// 									</ul>
-// 								</div>
-// 							` : ''}
-// 						</div>
-// 					</div>
-// 				`;
-// 				container.innerHTML += adminCard;
-// 			});
-// 		}
+		// 									</ul>
+		// 								</div>
+		// 							</div>
+		// 							<div class="referral-code">
+		// 								${admin.referralCode}
+		// 								<button class="copy-btn" onclick="copyToClipboard('${admin.referralCode}')">
+		// 									<i class="fas fa-copy"></i>
+		// 								</button>
+		// 							</div>
+		// 							<div class="mt-3">
+		// 								<small class="text-muted">Referral Links:</small>
+		// 								<div class="d-grid gap-2 mt-2">
+		// 									<button class="btn btn-sm btn-outline-primary" onclick="copyToClipboard('${window.location.origin}/../register.html?ref=${admin.referralCode}')">
+		// 										<i class="fas fa-link me-1"></i>Conference Registration
+		// 									</button>
+		// 									<button class="btn btn-sm btn-outline-success" onclick="copyToClipboard('${window.location.origin}/../paper.html?ref=${admin.referralCode}')">
+		// 										<i class="fas fa-link me-1"></i>Speaker Registration
+		// 									</button>
+		// 								</div>
+		// 							</div>
+		// 							<div class="mt-3">
+		// 								<small class="text-muted">Referred Users: </small>
+		// 								<span class="badge bg-primary">${admin.referredUsers?.length || 0}</span>
+		// 							</div>
+		// 							${admin.referredUsers?.length > 0 ? `
+		// 								<div class="mt-2">
+		// 									<small class="text-muted">Recent Referrals:</small>
+		// 									<ul class="list-unstyled mt-1" style="max-height: 100px; overflow-y: auto;">
+		// 										${admin.referredUsers.slice(-3).map(user => `
+		// 											<li class="small">${user.name} (${user.email})</li>
+		// 										`).join('')}
+		// 									</ul>
+		// 								</div>
+		// 							` : ''}
+		// 						</div>
+		// 					</div>
+		// 				`;
+		// 				container.innerHTML += adminCard;
+		// 			});
+		// 		}
 
 
-	function displayAdmins(admins) {
-	const container = document.getElementById('adminsContainer');
-	container.innerHTML = '';
+		function displayAdmins(admins) {
+			const container = document.getElementById('adminsContainer');
+			container.innerHTML = '';
 
-	admins.forEach(admin => {
-		const adminCard = `
+			admins.forEach(admin => {
+				const adminCard = `
 		<div class="col-md-6 col-lg-4 mb-4 d-flex">
 			<div class="admin-card w-100 h-100">
 			<div class="d-flex justify-content-between align-items-start mb-3">
@@ -1909,11 +1928,10 @@
 
 			<div class="mt-3 d-flex align-items-center">
 				<span class="me-2 text-muted">Referred Users:</span>
-				<span class="badge bg-primary">${
-					Array.isArray(admin.referredUsers)
+				<span class="badge bg-primary">${Array.isArray(admin.referredUsers)
 						? admin.referredUsers.length
 						: (admin.referredUsersCount ?? admin.referredCount ?? 0)
-				}</span>
+					}</span>
 
 			</div>
 			${admin.referredUsers?.length > 0 ? `
@@ -1929,9 +1947,9 @@
 			</div>
 		</div>
 		`;
-		container.insertAdjacentHTML('beforeend', adminCard);
-	});
-}
+				container.insertAdjacentHTML('beforeend', adminCard);
+			});
+		}
 
 
 		async function createAdmin() {
@@ -2475,8 +2493,8 @@
 						className: 'text-nowrap',
 						render: function (data) {
 							return data
-							? `<span class="badge bg-dark">${data}</span>`
-							: '<span class="text-muted">-</span>';
+								? `<span class="badge bg-dark">${data}</span>`
+								: '<span class="text-muted">-</span>';
 						}
 					},
 					// Turnitin Report 
@@ -2487,7 +2505,7 @@
 						render: function (val, type, row) {
 							const has = !!val;
 							const viewBtn = has
-							? `<a href="${val}" target="_blank" class="btn btn-sm btn-outline-secondary me-1" title="View Turnitin Report">
+								? `<a href="${val}" target="_blank" class="btn btn-sm btn-outline-secondary me-1" title="View Turnitin Report">
 								<i class="fas fa-file-alt"></i>
 								</a>` : '';
 
@@ -2495,13 +2513,13 @@
 												onclick="openTurnitinUploader('${row.id}')">
 												<i class="fas fa-upload"></i>
 											</button>`;
-											
+
 							const deleteBtn = has
-											? `<button class="btn btn-sm btn-outline-danger" title="Delete Turnitin Report"
+								? `<button class="btn btn-sm btn-outline-danger" title="Delete Turnitin Report"
 													onclick="deleteTurnitinReport('${row.id}')">
 												<i class="fas fa-trash-alt"></i>
 											</button>`
-											: '';
+								: '';
 							return `${viewBtn}${uploadBtn}${deleteBtn}`;
 						}
 					},
@@ -2856,21 +2874,21 @@
 
 		async function showSpeakerStats() {
 			try {
-			const res = await fetch(`${API_BASE}/speaker/stats`, { headers: getAuthHeaders() });
-			if (!res.ok) throw new Error('Failed to fetch speaker statistics');
-			const { stats } = await res.json();
+				const res = await fetch(`${API_BASE}/speaker/stats`, { headers: getAuthHeaders() });
+				if (!res.ok) throw new Error('Failed to fetch speaker statistics');
+				const { stats } = await res.json();
 
-			document.getElementById('totalPapers').textContent        = stats.total || 0;
-			document.getElementById('pendingPapers').textContent      = stats.pending || 0;
-			document.getElementById('underReviewPapers').textContent  = stats.underReview || 0;
-			document.getElementById('approvedPapers').textContent     = stats.approved || 0;
-			document.getElementById('rejectedPapers').textContent     = stats.rejected || 0;
-			document.getElementById('needsRevisionPapers').textContent= stats.needsRevision || 0;
+				document.getElementById('totalPapers').textContent = stats.total || 0;
+				document.getElementById('pendingPapers').textContent = stats.pending || 0;
+				document.getElementById('underReviewPapers').textContent = stats.underReview || 0;
+				document.getElementById('approvedPapers').textContent = stats.approved || 0;
+				document.getElementById('rejectedPapers').textContent = stats.rejected || 0;
+				document.getElementById('needsRevisionPapers').textContent = stats.needsRevision || 0;
 
-			// no show/hide toggle anymore
+				// no show/hide toggle anymore
 			} catch (err) {
-			console.error('Error loading speaker statistics:', err);
-			showAlert('Error loading speaker statistics: ' + err.message, 'danger');
+				console.error('Error loading speaker statistics:', err);
+				showAlert('Error loading speaker statistics: ' + err.message, 'danger');
 			}
 		}
 
@@ -3035,27 +3053,27 @@
 
 			try {
 
-			showLoading && showLoading();
+				showLoading && showLoading();
 
-			const res = await fetch(`${API_BASE}/speaker/speakers/${turnitinUploadTargetId}/turnitin-report`, {
-				method: 'POST',
-				headers: { 'Authorization': `Bearer ${localStorage.getItem('adminToken') || ''}` },
-				body: fd
-			});
+				const res = await fetch(`${API_BASE}/speaker/speakers/${turnitinUploadTargetId}/turnitin-report`, {
+					method: 'POST',
+					headers: { 'Authorization': `Bearer ${localStorage.getItem('adminToken') || ''}` },
+					body: fd
+				});
 
-			const out = await res.json();
-			if (!res.ok) throw new Error(out.message || 'Upload failed');
+				const out = await res.json();
+				if (!res.ok) throw new Error(out.message || 'Upload failed');
 
-			showAlert && showAlert('Turnitin report uploaded successfully', 'success');
+				showAlert && showAlert('Turnitin report uploaded successfully', 'success');
 
-			// refresh speakers list
-			await loadSpeakers();
+				// refresh speakers list
+				await loadSpeakers();
 			} catch (err) {
-			alert('Turnitin upload failed: ' + err.message);
+				alert('Turnitin upload failed: ' + err.message);
 			} finally {
-			e.target.value = '';           // reset input
-			turnitinUploadTargetId = null; // reset
-			hideLoading && hideLoading();
+				e.target.value = '';           // reset input
+				turnitinUploadTargetId = null; // reset
+				hideLoading && hideLoading();
 			}
 		});
 
@@ -3066,10 +3084,10 @@
 				showLoading && showLoading();
 
 				const res = await fetch(`${API_BASE}/speaker/speakers/${speakerId}/turnitin-report`, {
-				method: 'DELETE',
-				headers: {
-					'Authorization': `Bearer ${localStorage.getItem('token') || ''}`
-				}
+					method: 'DELETE',
+					headers: {
+						'Authorization': `Bearer ${localStorage.getItem('token') || ''}`
+					}
 				});
 
 				// Backend returns JSON with { success, message, speaker? }
@@ -3848,96 +3866,75 @@
 			}
 		}
 
+		function statusBadge(s) {
+			const classes = {
+				PENDING: 'badge bg-warning text-dark',
+				IN_PROGRESS: 'badge bg-info text-dark',
+				RESOLVED_EMAIL: 'badge bg-success',
+				RESOLVED_PHONE: 'badge bg-success',
+				CLOSED: 'badge bg-secondary'
+			};
+			const label =
+				s === 'RESOLVED_EMAIL' ? 'Resolved (Email)' :
+					s === 'RESOLVED_PHONE' ? 'Resolved (Phone)' :
+						(s || 'PENDING').replace('_', ' ');
+			return `<span class="${classes[s] || 'badge bg-light text-dark'}">${label}</span>`;
+		}
+
+		function statusPriority(s) {
+			return ({ PENDING: 0, IN_PROGRESS: 1, RESOLVED_EMAIL: 2, RESOLVED_PHONE: 3, CLOSED: 4 }[s]) ?? 99;
+		}
+
 		function displayContacts(contacts) {
 			document.getElementById('contactsCount').textContent = contacts.length;
+
+			const rows = contacts.map(c => ({ ...c, __statusPriority: statusPriority(c.status) }));
 
 			if ($.fn.DataTable.isDataTable('#contactsTable')) {
 				$('#contactsTable').DataTable().destroy();
 			}
 
-			$('#contactsTable').DataTable({
-				data: contacts,
+			const dt = $('#contactsTable').DataTable({
+				data: rows,
 				columns: [
-					{
-						data: 'name',
-						title: 'Name',
-						responsivePriority: 1
-					},
-					{
-						data: 'email',
-						title: 'Email',
-						responsivePriority: 2,
-						render: function (data) {
-							return `<a href="mailto:${data}" class="text-decoration-none">${data}</a>`;
-						}
-					},
-					{
-						data: 'phone',
-						title: 'Phone',
-						responsivePriority: 3,
-						render: function (data) {
-							return `<a href="tel:${data}" class="text-decoration-none">${data}</a>`;
-						}
-					},
+					{ data: 'name' },
+					{ data: 'email', render: d => `<a href="mailto:${d}" class="text-decoration-none">${d}</a>` },
+					{ data: 'phone', render: d => `<a href="tel:${d}" class="text-decoration-none">${d}</a>` },
 					{
 						data: 'subject',
-						title: 'Subject',
-						responsivePriority: 4,
-						render: function (data) {
-							if (data && data.length > 50) {
-								return `<span title="${data}">${data.substring(0, 50)}...</span>`;
-							}
+						render: (data) => {
+							if (data && data.length > 50) return `<span title="${data}">${data.substring(0, 50)}...</span>`;
 							return data || '-';
 						}
 					},
 					{
 						data: 'message',
-						title: 'Message',
-						responsivePriority: 5,
 						className: 'text-wrap',
-						render: function (data) {
-							if (data && data.length > 100) {
-								return `<span title="${data}">${data.substring(0, 100)}...</span>`;
-							}
+						render: (data) => {
+							if (data && data.length > 100) return `<span title="${data}">${data.substring(0, 100)}...</span>`;
 							return data || '-';
 						}
 					},
+					{ data: 'status', render: (s) => statusBadge(s) },
+					{ data: 'createdAt', render: d => new Date(d).toLocaleDateString() },
+					{ data: '__statusPriority', visible: false },
 					{
-						data: 'createdAt',
-						title: 'Date',
-						responsivePriority: 6,
-						render: function (data) {
-							return new Date(data).toLocaleDateString();
-						}
-					},
-					{
-						data: null,
-						title: 'Actions',
-						responsivePriority: 1,
-						className: 'text-center',
-						orderable: false,
-						render: function (data, type, row) {
-							return `
-								<div class="btn-group">
-									<button class="btn btn-sm btn-outline-info" onclick="viewContactDetails('${row.id}')" title="View Details">
-										<i class="fas fa-eye"></i>
-									</button>
-									<button class="btn btn-sm btn-outline-danger" onclick="deleteContact('${row.id}')" title="Delete">
-										<i class="fas fa-trash"></i>
-									</button>
-								</div>
-							`;
-						}
+						data: null, orderable: false, className: 'text-center',
+						render: (data, type, row) => `
+				<div class="btn-group">
+					<button class="btn btn-sm btn-outline-info" onclick="viewContactDetails('${row.id}')" title="View Details">
+					<i class="fas fa-eye"></i>
+					</button>
+					<button class="btn btn-sm btn-outline-danger" onclick="deleteContact('${row.id}')" title="Delete">
+					<i class="fas fa-trash"></i>
+					</button>
+				</div>`
 					}
 				],
-				responsive: {
-					details: {
-						type: 'column',
-						target: 'tr'
-					}
-				},
+				// Default ordering: by Status bucket, then newest
+				order: [[7, 'asc'], [6, 'desc']],
+				responsive: { details: { type: 'column', target: 'tr' } },
 				pageLength: 25,
-				order: [[5, 'desc']], // Sort by date (newest first)
 				scrollX: true,
 				autoWidth: false,
 				columnDefs: [
@@ -3946,16 +3943,13 @@
 					{ width: "120px", targets: 2 },
 					{ width: "200px", targets: 3 },
 					{ width: "300px", targets: 4 },
-					{ width: "120px", targets: 5 },
-					{ width: "100px", targets: 6 }
+					{ width: "140px", targets: 5 },
+					{ width: "120px", targets: 6 },
+					{ width: "1px", targets: 7, visible: false }
 				],
 				dom: 'Bfrtip',
 				buttons: [
-					{
-						extend: 'csv',
-						text: '<i class="fas fa-download"></i> CSV',
-						className: 'btn btn-success btn-sm'
-					}
+					{ extend: 'csv', text: '<i class="fas fa-download"></i> CSV', className: 'btn btn-success btn-sm' }
 				],
 				language: {
 					emptyTable: "No contact queries found",
@@ -3964,62 +3958,210 @@
 					infoFiltered: "(filtered from _MAX_ total queries)"
 				}
 			});
+
+			// Connect the filter dropdown
+			const filter = document.getElementById('contactStatusFilter');
+			if (filter) {
+				filter.onchange = () => {
+					const v = filter.value;
+					if (v === 'ALL') {
+						dt.column(5).search('').draw();
+						dt.order([[7, 'asc'], [6, 'desc']]).draw();
+					} else if (v === 'RESOLVED') {
+						dt.column(5).search('Resolved', true, false).draw(); // matches both resolved badges
+						dt.order([[6, 'desc']]).draw();
+					} else {
+						// match the label text produced by the badge (e.g., IN_PROGRESS → "IN PROGRESS")
+						dt.column(5).search(v.replace('_', ' '), true, false).draw();
+						dt.order([[6, 'desc']]).draw();
+					}
+				};
+			}
+		}
+
+		function isResolutionLocked(c) {
+			if (c.status !== 'IN_PROGRESS' || !c.inProgressAt) return false;
+			const diff = Date.now() - new Date(c.inProgressAt).getTime();
+			return diff < 24 * 60 * 60 * 1000;
+		}
+		function lockRemainingHours(c) {
+			if (!c.inProgressAt) return 24;
+			const diff = Date.now() - new Date(c.inProgressAt).getTime();
+			return Math.max(0, 24 - diff / (1000 * 60 * 60));
 		}
 
 		async function viewContactDetails(contactId) {
 			const contact = currentData.contacts.find(c => c.id === contactId);
 			if (!contact) return;
 
-			const content = `
-				<div class="row">
-					<div class="col-md-6">
-						<h6 class="text-primary mb-3">Contact Information</h6>
-						<table class="table table-sm">
-							<tr><td><strong>Name:</strong></td><td>${contact.name}</td></tr>
-							<tr><td><strong>Email:</strong></td><td><a href="mailto:${contact.email}">${contact.email}</a></td></tr>
-							<tr><td><strong>Phone:</strong></td><td><a href="tel:${contact.phone}">${contact.phone}</a></td></tr>
-							<tr><td><strong>Subject:</strong></td><td>${contact.subject}</td></tr>
-							<tr><td><strong>Date:</strong></td><td>${new Date(contact.createdAt).toLocaleString()}</td></tr>
-						</table>
-					</div>
-					<div class="col-md-6">
-						<h6 class="text-primary mb-3">Message</h6>
-						<div class="border rounded p-3 bg-light">
-							${contact.message.replace(/\n/g, '<br>')}
-						</div>
-					</div>
-				</div>
-			`;
+			const locked = isResolutionLocked(contact);
+			const remaining = lockRemainingHours(contact).toFixed(1);
 
-			// Create a modal to show contact details
+			const statusOptions = `
+			<option value="PENDING" ${contact.status === 'PENDING' ? 'selected' : ''}>Pending</option>
+			<option value="IN_PROGRESS" ${contact.status === 'IN_PROGRESS' ? 'selected' : ''}>In-Progress</option>
+			<option value="RESOLVED_EMAIL" ${contact.status === 'RESOLVED_EMAIL' ? 'selected' : ''} ${locked ? 'disabled' : ''}>Resolved (Email)</option>
+			<option value="RESOLVED_PHONE" ${contact.status === 'RESOLVED_PHONE' ? 'selected' : ''} ${locked ? 'disabled' : ''}>Resolved (Phone)</option>
+			<option value="CLOSED" ${contact.status === 'CLOSED' ? 'selected' : ''} ${locked ? 'disabled' : ''}>Closed</option>
+		`;
+
+			const lockInfo = (contact.status === 'CLOSED')
+				? `<div class="alert alert-secondary mb-3"><i class="fas fa-lock me-1"></i> This query is <strong>Closed</strong> and cannot be changed.</div>`
+				: (locked ? `<div class="alert alert-info mb-3"><i class="fas fa-hourglass-half me-1"></i> Resolution options are locked for <strong>${remaining} hour(s)</strong> after moving to In-Progress.</div>` : '');
+
+			const content = `
+			<div class="row">
+			<div class="col-md-6">
+				<h6 class="text-primary mb-3">Contact Information</h6>
+				<table class="table table-sm">
+				<tr><td><strong>Name:</strong></td><td>${contact.name}</td></tr>
+				<tr><td><strong>Email:</strong></td><td><a href="mailto:${contact.email}">${contact.email}</a></td></tr>
+				<tr><td><strong>Phone:</strong></td><td><a href="tel:${contact.phone}">${contact.phone}</a></td></tr>
+				<tr><td><strong>Subject:</strong></td><td>${contact.subject}</td></tr>
+				<tr><td><strong>Date:</strong></td><td>${new Date(contact.createdAt).toLocaleString()}</td></tr>
+				</table>
+			</div>
+			<div class="col-md-6">
+				<h6 class="text-primary mb-3">Message</h6>
+				<div class="border rounded p-3 bg-light">${(contact.message || '').replace(/\n/g, '<br>')}</div>
+			</div>
+			</div>
+
+			<hr class="my-4">
+
+			<div class="row g-3">
+			<div class="col-md-6">
+				<h6 class="text-primary mb-2">Status</h6>
+				${lockInfo}
+				<div class="input-group">
+				<select id="contactStatusSelect" class="form-select" ${(contact.status === 'CLOSED') ? 'disabled' : ''}>
+					${statusOptions}
+				</select>
+				<button id="saveStatusBtn" class="btn btn-primary" ${(contact.status === 'CLOSED') ? 'disabled' : ''}>
+					<i class="fas fa-save me-1"></i> Save Status
+				</button>
+				</div>
+				<small class="text-muted d-block mt-1">Flow: Pending → In-Progress → Resolved/Closed</small>
+			</div>
+
+			<div class="col-md-6">
+				<h6 class="text-primary mb-2">Resolution Notes</h6>
+				<textarea id="resolutionNotesArea" class="form-control" rows="4" placeholder="How did you resolve this? Next steps, call/email details, etc.">${contact.resolutionNotes || ''}</textarea>
+				<button id="saveNotesBtn" class="btn btn-outline-secondary mt-2">
+				<i class="fas fa-save me-1"></i> Save Notes
+				</button>
+			</div>
+			</div>
+		`;
+
 			const modal = document.createElement('div');
 			modal.className = 'modal fade';
 			modal.id = 'contactDetailsModal';
 			modal.innerHTML = `
-				<div class="modal-dialog modal-lg">
-					<div class="modal-content">
-						<div class="modal-header">
-							<h5 class="modal-title"><i class="fas fa-envelope me-2"></i>Contact Query Details</h5>
-							<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-						</div>
-						<div class="modal-body">
-							${content}
-						</div>
-						<div class="modal-footer">
-							<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-						</div>
-					</div>
+			<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+				<h5 class="modal-title"><i class="fas fa-envelope me-2"></i>Contact Query Details</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
 				</div>
-			`;
+				<div class="modal-body">${content}</div>
+				<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+				</div>
+			</div>
+			</div>`;
 
 			document.body.appendChild(modal);
-			const bootstrapModal = new bootstrap.Modal(modal);
-			bootstrapModal.show();
+			const bsModal = new bootstrap.Modal(modal);
+			bsModal.show();
 
-			// Remove modal from DOM after it's hidden
-			modal.addEventListener('hidden.bs.modal', () => {
-				document.body.removeChild(modal);
+			// Save notes
+			modal.querySelector('#saveNotesBtn')?.addEventListener('click', async () => {
+				const btn = modal.querySelector('#saveNotesBtn');
+				const textarea = modal.querySelector('#resolutionNotesArea');
+				try {
+					btn.disabled = true;
+					showLoading();
+
+					const newNotes = textarea.value;
+
+					// IMPORTANT:
+					//  - Do NOT add extra headers (like Cache-Control) — that can trigger CORS preflight.
+					//  - Keep the same headers shape that worked for you earlier.
+					const res = await fetch(`${API_BASE}/contact/${contact.id}/notes`, {
+						method: 'PATCH',
+						headers: getAuthHeaders(), // keep exactly what worked before
+						body: JSON.stringify({ resolutionNotes: newNotes })
+					});
+
+					// Handle non-2xx
+					const isJson = res.headers.get('content-type')?.includes('application/json');
+					if (!res.ok) {
+						const payload = isJson ? await res.json() : await res.text();
+						const msg = (isJson ? (payload?.error || res.statusText) : res.statusText) || 'Failed to save notes';
+						throw new Error(msg);
+					}
+
+					// Parse server response
+					const updated = isJson ? await res.json() : { resolutionNotes: newNotes };
+
+					// --- keep UI/state in sync ---
+
+					// 1) Update this contact object used by the open modal
+					contact.resolutionNotes = (updated?.resolutionNotes ?? newNotes ?? '').toString();
+
+					// 2) Update cached list so reopening shows newest notes
+					const idx = currentData.contacts.findIndex(c => c.id === contact.id);
+					if (idx !== -1) currentData.contacts[idx].resolutionNotes = contact.resolutionNotes;
+
+					// 3) Refresh table from server (keeps counts/order accurate)
+					await loadContacts();
+
+					// 4) Reflect value back in the textarea (handles any backend normalization)
+					textarea.value = contact.resolutionNotes;
+
+					showAlert('Resolution notes saved', 'success');
+				} catch (e) {
+					console.error(e);
+					showAlert(e.message || 'Failed to save notes', 'danger'); // will show "Failed to fetch" if network/CORS blocks
+				} finally {
+					hideLoading();
+					btn.disabled = false;
+				}
 			});
+
+
+
+			// Save status (with confirm for terminal states)
+			modal.querySelector('#saveStatusBtn')?.addEventListener('click', async () => {
+				const select = modal.querySelector('#contactStatusSelect');
+				const newStatus = select.value;
+
+				if (['RESOLVED_EMAIL', 'RESOLVED_PHONE', 'CLOSED'].includes(newStatus)) {
+					const ok = confirm('Are you sure you want to set this status?');
+					if (!ok) return;
+				}
+
+				try {
+					showLoading();
+					const res = await fetch(`${API_BASE}/contact/${contact.id}/status`, {
+						method: 'PATCH',
+						headers: getAuthHeaders(),
+						body: JSON.stringify({ status: newStatus })
+					});
+					const payload = await res.json();
+					if (!res.ok) throw new Error(payload.error || 'Failed to update status');
+
+					showAlert('Status updated', 'success');
+					await loadContacts(); // refresh table
+					bsModal.hide();
+				} catch (e) {
+					console.error(e);
+					showAlert(e.message || 'Could not update status', 'danger');
+				} finally { hideLoading(); }
+			});
+
+			modal.addEventListener('hidden.bs.modal', () => document.body.removeChild(modal));
 		}
 
 		async function deleteContact(contactId) {
