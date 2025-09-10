@@ -138,6 +138,26 @@ Majan University College for a transformative conference exploring the latest a
         /* accessible focus ring */
         outline: none !important;
     }
+
+
+    .venue-map {
+        border-radius: 14px;
+        /* smooth rounded corners */
+        overflow: hidden;
+        /* hides iframe overflow */
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        /* soft shadow */
+        margin-top: 12px;
+        /* space above the map */
+        border: 1px solid #e5e9ec;
+        /* subtle border */
+    }
+
+    .venue-map iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
 </style>
 
 
@@ -264,7 +284,9 @@ Majan University College for a transformative conference exploring the latest a
                             <div class="contact-info-single">
                                 <div class="contact-info-icon"><span><i class="fa-solid fa-location-dot"></i></span>
                                 </div>
-                                <div class="contact-info-text"><a href="https://maps.app.goo.gl/TPcoCrYTzf9Q77Lu5?g_st=aw" target="_blank">Majan University College, Muscat, Oman</a>
+                                <div class="contact-info-text"><a
+                                        href="https://maps.app.goo.gl/TPcoCrYTzf9Q77Lu5?g_st=aw" target="_blank">Majan
+                                        University College, Muscat, Oman</a>
                                 </div>
                             </div>
                         </div>
@@ -312,7 +334,7 @@ Majan University College for a transformative conference exploring the latest a
                             </li>
                             <li class="d-flex align-items-start">
                                 <i class="fa-regular fa-clock venue-icon"></i>
-                                <div><strong>Timings:</strong> 8:00 AM – 6:00 PM</div>
+                                <div><strong>Timings:</strong> 8:00 AM &hyphen; 6:00 PM</div>
                             </li>
                             <li class="d-flex align-items-start">
                                 <i class="fa-solid fa-location-dot venue-icon"></i>
@@ -320,16 +342,26 @@ Majan University College for a transformative conference exploring the latest a
                             </li>
                         </ul>
 
-                        <a class="btn btn-venue" href="https://maps.app.goo.gl/TPcoCrYTzf9Q77Lu5?g_st=aw"
+                        <a class="btn btn-venue mb-3" href="https://maps.app.goo.gl/TPcoCrYTzf9Q77Lu5?g_st=aw"
                             target="_blank" rel="noopener">
                             <i class="fa-solid fa-map-location-dot me-1"></i>
                             View on Google Maps
                         </a>
+
+                        <!-- Embedded Google Map -->
+                        <div class="venue-map ratio ratio-16x9">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3655.683652166584!2d58.54411627478795!3d23.615675793936234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e91f82f10586a9d%3A0xc572cbddbcf467e3!2zTWFqYW4gVW5pdmVyc2l0eSBDb2xsZWdlIE1VQyDZg9mE2YrYqSDZhdis2KfZhiDYp9mE2KzYp9mF2LnZitip!5e0!3m2!1sen!2sin!4v1757484954071!5m2!1sen!2sin"
+                                allowfullscreen loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
 
 
     <!--===== FOOTER AREA STARTS (same as contact.html) =======-->
