@@ -346,6 +346,115 @@ Majan University College for a transformative experience in mathematics, manage
 			max-height: 80vh;
 			overflow-y: auto;
 		}
+
+		.fee-card {
+			border: 2px solid rgba(1, 144, 135, 0.12);
+			border-radius: 12px;
+			padding: 18px;
+			box-shadow: 0 10px 30px rgba(1, 144, 135, 0.04);
+			background: #ffffff;
+		}
+
+		/* center the column on large screens */
+		.fee-row {
+			justify-content: center;
+		}
+
+		/* table styling */
+		.fee-table {
+			border-collapse: separate;
+			border-spacing: 0;
+		}
+
+		.fee-table thead th {
+			background: linear-gradient(90deg, #eaf7f6, #f7fffd);
+			color: #016b66;
+			border: 2px solid #019087;
+			font-weight: 700;
+			vertical-align: middle;
+			padding: 14px 12px;
+		}
+
+		.fee-table tbody td {
+			border: 2px solid #019087;
+			padding: 20px 12px;
+			vertical-align: middle;
+			background: #fff;
+		}
+
+		.fee-table tbody tr td.text-start {
+			padding-left: 18px;
+		}
+
+		/* make table narrower at large widths but responsive on small */
+		.fee-wrapper {
+			max-width: 820px;
+			width: 100%;
+		}
+
+		/* notes box */
+		.notes-box {
+			border: 1.5px solid #019087;
+			background: linear-gradient(180deg, rgba(1, 144, 135, 0.03), #ffffff);
+			border-radius: 10px;
+			padding: 18px;
+			margin-top: 20px;
+		}
+
+		.notes-box h5 {
+			color: #016b66;
+			font-weight: 700;
+			margin-bottom: 8px;
+		}
+
+		.notes-box ol {
+			margin: 0;
+			padding-left: 1.15rem;
+			line-height: 1.6;
+			color: #2b2f33;
+		}
+
+		/* small screen tweaks */
+		@media (max-width: 576px) {
+
+			.fee-table thead th,
+			.fee-table tbody td {
+				padding: 12px 8px;
+				font-size: 14px;
+			}
+
+			.notes-box {
+				padding: 14px;
+			}
+		}
+
+		.custom-list {
+			list-style: none;
+			/* remove default bullets */
+			padding-left: 1.8rem;
+			margin: 0;
+		}
+
+		.custom-list li {
+			position: relative;
+			margin-bottom: 0.8rem;
+			line-height: 1.6;
+		}
+
+		.custom-list li::before {
+			content: "•";
+			/* bullet symbol */
+			color: #019087;
+			/* teal bullet */
+			font-weight: bold;
+			font-size: 1.5rem;
+			/* bullet size */
+			position: absolute;
+			left: -1.4rem;
+			top: 50%;
+			transform: translateY(-50%);
+			/* center align bullet with text */
+		}
 	</style>
 
 	<!--=====  JS SCRIPT LINK =======-->
@@ -569,9 +678,188 @@ Majan University College for a transformative experience in mathematics, manage
 	<!--===== HERO AREA ENDS =======-->
 
 	<!-- Fee Structure -->
-	<h1 style="color: #019087; font-weight: bold; text-align: center; margin-top: 20px;">
+	<!-- <h1 style="color: #019087; font-weight: bold; text-align: center; margin-top: 20px;">
 		Registration and publication charges will be updated soon
-	</h1>
+	</h1> -->
+
+	<section class="fee-section">
+		<div class="container heading6">
+			<div class="text-center mb-4">
+				<h2 class="section-title" style="color: #019087; font-weight: 700; margin-bottom: 1rem;">
+					Registration Fee Structure
+				</h2>
+				<p class="text-muted" style="font-size: 1.05rem; max-width: 700px; margin: 0 auto;">
+					Choose your registration category. Early bird discounts available until October 15, 2025.
+				</p>
+			</div>
+			<div class="row g-4 align-items-start fee-row">
+				<!-- Table: centered column -->
+				<div class="col-12 col-md-10 col-lg-8 fee-wrapper mx-auto">
+					<div class="fee-card">
+						<div class="table-responsive" role="region" aria-label="Registration fee table">
+							<table class="table table-bordered mb-0 text-center align-middle fee-table"
+								style="font-size: clamp(14px, 2.2vw, 16px);">
+								<caption class="visually-hidden">Registration categories and fees — early bird and
+									normal</caption>
+								<thead>
+									<tr>
+										<th class="text-center">Category</th>
+										<th>Early Bird</th>
+										<th>Normal</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td class="text-center">Student - Abstract Presentation</td>
+										<td>$130</td>
+										<td>$150</td>
+									</tr>
+									<tr>
+										<td class="text-center">Regular - Abstract Presentation</td>
+										<td>$150</td>
+										<td>$180</td>
+									</tr>
+									<tr>
+										<td class="text-center">Student (Scopus Proceeding)</td>
+										<td>$250</td>
+										<td>$280</td>
+									</tr>
+									<tr>
+										<td class="text-center">Regular (Scopus-Proceeding)</td>
+										<td>$280</td>
+										<td>$310</td>
+									</tr>
+									<tr>
+										<td class="text-center">Student (Scopus-JIIP/JTCST)</td>
+										<td>$530</td>
+										<td>$550</td>
+									</tr>
+									<tr>
+										<td class="text-center">Regular (Scopus-JIIP/JTCST)</td>
+										<td>$550</td>
+										<td>$580</td>
+									</tr>
+									<tr>
+										<td class="text-center">Participant / Delegate</td>
+										<td>$100</td>
+										<td>$120</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+
+						<div class="text-center mt-3">
+							<p class="text-muted" style="font-size: 0.9rem; font-style: italic; margin-top:6px;">
+								* All applicable taxes are included
+							</p>
+						</div>
+
+						<!-- Notes box below the table -->
+						<div class="notes-box" role="note" aria-label="Fee notes">
+							<h5>Notes:</h5>
+							<ul class="custom-list">
+								<li>Scopus Proceeding fee is for a paper up to 6 pages. A nominal fee of $15 per page
+									will be charged for every page after 6 pages.</li>
+								<li>Scopus Journal fees are for a paper up to 15 pages. A nominal fee of $15 per page
+									will be charged for every page after 15 pages.</li>
+								<li>Multiple authorship is allowed for a single paper but only one author is allowed to present under
+									a single registration. In case more than one author wants to present the same paper, they have to
+									register separately.</li>
+								<li>Early bird registration is open until <strong>15th October 2025</strong>.</li>
+							</ul>
+						</div>
+
+						<!-- small CTA area -->
+						<div class="text-center mt-3">
+							<p class="text-muted mb-0" style="font-size: 0.95rem; font-style: italic;">
+								To register, click <a href="register.html"
+									style="color:#019087; font-weight:700;">Register</a>.
+							</p>
+						</div>
+					</div>
+				</div>
+			</div> <!-- row -->
+		</div>
+	</section>
+
+	<!-- <section class="fee-section">
+		<div class="container heading6">
+			<div class="text-center mb-4">
+				<h2 class="section-title" style="color: #019087; font-weight: 700; margin-bottom: 1rem;">
+					Registration Fee Structure
+				</h2>
+				<p class="text-muted" style="font-size: 1.05rem; max-width: 700px; margin: 0 auto;">
+					Choose your registration category. Early bird discounts available until October 7, 2025.
+				</p>
+			</div>
+
+			<div class="row g-4 align-items-start">
+				<div class="col-lg-8">
+					<div class="venue-card p-3">
+						<div class="table-responsive">
+							<table class="table table-bordered mb-0 text-center align-middle "
+								style="font-size: clamp(14px, 2.5vw, 16px);">
+								<thead>
+									<tr style="background: linear-gradient(90deg,#eaf7f6,#f7fffd);">
+										<th class="text-start" style="color:#019087; font-weight:700;">Category</th>
+										<th style="color:#019087; font-weight:700;">Early Bird</th>
+										<th style="color:#019087; font-weight:700;">Normal</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td class="text-start">Student - Abstract Presentation</td>
+										<td>$130</td>
+										<td>$150</td>
+									</tr>
+									<tr>
+										<td class="text-start">Regular - Abstract Presentation</td>
+										<td>$150</td>
+										<td>$180</td>
+									</tr>
+									<tr>
+										<td class="text-start">Student (Scopus Proceeding)</td>
+										<td>$250</td>
+										<td>$280</td>
+									</tr>
+									<tr>
+										<td class="text-start">Regular (Scopus-Proceeding)</td>
+										<td>$280</td>
+										<td>$310</td>
+									</tr>
+									<tr>
+										<td class="text-start">Student (Scopus-JIIP/JTCST)</td>
+										<td>$530</td>
+										<td>$550</td>
+									</tr>
+									<tr>
+										<td class="text-start">Regular (Scopus-JIIP/JTCST)</td>
+										<td>$550</td>
+										<td>$580</td>
+									</tr>
+									<tr>
+										<td class="text-start">Participant / Delegate</td>
+										<td>$100</td>
+										<td>$120</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div> 
+
+			<div class="text-center mt-4">
+				<p class="text-muted" style="font-size: 0.95rem; font-style: italic;">
+					To register, click <a href="register.html" style="color:#019087; font-weight:700;">Register</a>.
+				</p>
+				<p class="text-muted" style="font-size: 1rem; font-style: italic;">
+					* All applicable taxes are included
+				</p>
+			</div>
+		</div>
+	</section> -->
+
 
 	<!-- <section class="fee-section">
 		<div class="container heading6">
@@ -1064,15 +1352,13 @@ Majan University College for a transformative experience in mathematics, manage
 							<div class="mb-3 dropdown-input">
 								<label for="regType" class="form-label">Region*</label>
 								<select class="" onchange="updatePrice()" id="regType" required>
-									<option value="student-saarc">Student (SAARC Nations)</option>
-									<option value="academician-saarc">Academician (SAARC Nations)</option>
-									<option value="industrialist-saarc">Industrialist (SAARC Nations)</option>
-									<option value="student-gcc">Student (GCC Nations)</option>
-									<option value="academician-gcc">Academician (GCC Nations)</option>
-									<option value="industrialist-gcc">Industrialist (GCC Nations)</option>
-									<option value="student-world">Student (Rest of the World)</option>
-									<option value="academician-world">Academician (Rest of the World)</option>
-									<option value="industrialist-world">Industrialist (Rest of the World)</option>
+									<option value="student-abstract">Student - Abstract Presentation</option>
+									<option value="regular-abstract">Regular - Abstract Presentation</option>
+									<option value="student-scoups">Student (Scoups - Proceeding)</option>
+									<option value="regular-scoups">Regular (Scoups - Proceeding)</option>
+									<option value="student-jiip">Student (Scoups - JIIP/JTCST)</option>
+									<option value="regular-jiip">Regular (Scoups - JIIP/JTCST)</option>
+									<option value="pd">Participant/Delegate</option>
 								</select>
 							</div>
 
@@ -1080,7 +1366,7 @@ Majan University College for a transformative experience in mathematics, manage
 								<div class="form-check">
 									<input class="form-check-input" type="checkbox" id="earlyBird">
 									<label class="form-check-label" for="earlyBird">
-										Apply for Early Bird Discount (Valid until 7th October 2025)
+										Apply for Early Bird Discount (Valid until 15th October 2025)
 									</label>
 								</div>
 							</div>
@@ -1410,7 +1696,7 @@ Majan University College for a transformative experience in mathematics, manage
 						<div class="venue-details">
 							<div class="d-flex align-items-center mb-3">
 								<i class="bi bi-geo-alt-fill me-3"></i>
-								<h4 class="mb-0">Majan University College</h4>
+								<h4 class="mb-0">Majan University College, Muscat, Oman</h4>
 							</div>
 							<div class="d-flex align-items-center mb-3">
 								<i class="bi bi-building me-3"></i>
@@ -1430,7 +1716,7 @@ Majan University College for a transformative experience in mathematics, manage
 								<ul class="list-unstyled" style="color: gray;">
 									<li class="mb-3">
 										<i class="bi bi-calendar-event me-2"></i>
-										Event Dates: November 10 - 11, 2025
+										Event Dates: November 10, 2025
 									</li>
 									<li class="mb-3">
 										<i class="bi bi-clock me-2"></i>
@@ -1729,19 +2015,17 @@ Majan University College for a transformative experience in mathematics, manage
 
 		function updatePrice() {
 			const prices = {
-				'student-saarc': { normal: 120, early: 110 },
-				'academician-saarc': { normal: 150, early: 140 },
-				'industrialist-saarc': { normal: 200, early: 190 },
-				'student-gcc': { normal: 220, early: 200 },
-				'academician-gcc': { normal: 320, early: 300 },
-				'industrialist-gcc': { normal: 420, early: 400 },
-				'student-world': { normal: 320, early: 300 },
-				'academician-world': { normal: 400, early: 370 },
-				'industrialist-world': { normal: 500, early: 480 }
+				'student-abstract': { normal: 150, early: 130 },
+				'regular-abstract': { normal: 180, early: 150 },
+				'student-scoups': { normal: 280, early: 250 },
+				'regular-scoups': { normal: 310, early: 280 },
+				'student-jiip': { normal: 550, early: 530 },
+				'regular-jiip': { normal: 580, early: 550 },
+				'pd': { normal: 120, early: 100 },
 			};
 
 			const selected = regType.value
-			const earlyBirdDate = new Date('2025-10-07');
+			const earlyBirdDate = new Date('2025-10-15');
 			const currentDate = new Date();
 
 			if (selected) {
