@@ -28,43 +28,63 @@
 			background-color: var(--light-bg);
 			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 		}
+
 		.sidebar {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 280px;
-  height: 100dvh;           /* use dvh for accurate mobile viewport */
-  display: flex;            /* <-- */
-  flex-direction: column;   /* <-- */
-  overflow: hidden;         /* prevent double scrollbars */
-  z-index: 1000;
-  transition: width 0.3s ease;
-  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
-}
+			background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 280px;
+			height: 100dvh;
+			/* use dvh for accurate mobile viewport */
+			display: flex;
+			/* <-- */
+			flex-direction: column;
+			/* <-- */
+			overflow: hidden;
+			/* prevent double scrollbars */
+			z-index: 1000;
+			transition: width 0.3s ease;
+			box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+		}
 
-.sidebar.collapsed { width: 70px; }
+		.sidebar.collapsed {
+			width: 70px;
+		}
 
-.sidebar-header {
-  padding: 1.5rem 1rem;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  background: rgba(0,0,0,0.1);
-  flex: 0 0 auto;           /* fixed header height */
-}
+		.sidebar-header {
+			padding: 1.5rem 1rem;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+			background: rgba(0, 0, 0, 0.1);
+			flex: 0 0 auto;
+			/* fixed header height */
+		}
 
-.sidebar-nav {
-  padding: 1rem 0;
-  margin: 0;
-  list-style: none;
-  overflow-y: auto;         /* <-- scroll only here */
-  flex: 1 1 auto;           /* take remaining height */
-  min-height: 0;            /* allow flex child to shrink for overflow */
-}
+		.sidebar-nav {
+			padding: 1rem 0;
+			margin: 0;
+			list-style: none;
+			overflow-y: auto;
+			/* <-- scroll only here */
+			flex: 1 1 auto;
+			/* take remaining height */
+			min-height: 0;
+			/* allow flex child to shrink for overflow */
+		}
 
-/* Optional prettier scrollbar (WebKit) */
-.sidebar-nav::-webkit-scrollbar { width: 8px; }
-.sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 4px; }
-.sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+		/* Optional prettier scrollbar (WebKit) */
+		.sidebar-nav::-webkit-scrollbar {
+			width: 8px;
+		}
+
+		.sidebar-nav::-webkit-scrollbar-thumb {
+			background: rgba(255, 255, 255, 0.3);
+			border-radius: 4px;
+		}
+
+		.sidebar-nav::-webkit-scrollbar-track {
+			background: transparent;
+		}
 
 
 		.nav-item {
@@ -584,6 +604,9 @@
 							<th style="min-width: 180px;">Email</th>
 							<th style="min-width: 120px;">Type</th>
 							<th style="min-width: 100px;">Fee</th>
+							<th style="min-width: 120px;">Paper ID</th>
+							<th style="min-width: 150px;">Transaction ID</th>
+							<th style="min-width: 150px;">Payment Receipt</th>
 							<th style="min-width: 100px;">Status</th>
 							<th style="min-width: 150px;">Referred By</th>
 							<th style="min-width: 120px;">Date</th>
@@ -1059,6 +1082,34 @@
 								<div class="mb-3">
 									<label for="editRegCountry" class="form-label">Country</label>
 									<input type="text" class="form-control" id="editRegCountry">
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-6">
+								<div class="mb-3">
+									<label for="editRegPaperId" class="form-label">Paper ID</label>
+									<input type="text" class="form-control" id="editRegPaperId">
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="mb-3">
+									<label for="editRegTransactionId" class="form-label">Transaction ID</label>
+									<input type="text" class="form-control" id="editRegTransactionId">
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="mb-3">
+									<label for="editRegPaymentReceiptUrl" class="form-label">Payment Receipt URL</label>
+									<div class="input-group">
+										<input type="url" class="form-control" id="editRegPaymentReceiptUrl" readonly>
+										<button class="btn btn-outline-secondary" type="button" id="viewReceiptBtn"
+											onclick="viewPaymentReceipt()">
+											<i class="fas fa-eye"></i> View
+										</button>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -2215,6 +2266,37 @@
 						}
 					},
 					{
+						data: 'paperId',
+						title: 'Paper ID',
+						responsivePriority: 7,
+						className: 'd-none d-xl-table-cell',
+						render: function (data) {
+							return data || '<span class="text-muted">-</span>';
+						}
+					},
+					{
+						data: 'transactionId',
+						title: 'Transaction ID',
+						responsivePriority: 8,
+						className: 'd-none d-xl-table-cell',
+						render: function (data) {
+							return data || '<span class="text-muted">-</span>';
+						}
+					},
+					{
+						data: 'uploadPaymentReceipt',
+						title: 'Payment Receipt',
+						responsivePriority: 9,
+						className: 'd-none d-xl-table-cell',
+						render: function (data) {
+							return data ?
+								`<a href="${data}" target="_blank" class="btn btn-sm btn-outline-primary mt-1">
+									<i class="fas fa-receipt"></i> View
+								</a>` :
+								'<span class="text-muted">-</span>';
+						}
+					},
+					{
 						data: 'isPaid',
 						title: 'Status',
 						responsivePriority: 2,
@@ -2280,9 +2362,12 @@
 					{ width: "120px", targets: 3 },
 					{ width: "100px", targets: 4 },
 					{ width: "100px", targets: 5 },
-					{ width: "150px", targets: 6 },
-					{ width: "120px", targets: 7 },
-					{ width: "120px", targets: 8 }
+					{ width: "120px", targets: 6 },  // Paper ID
+					{ width: "150px", targets: 7 },  // Transaction ID
+					{ width: "150px", targets: 8 },  // Payment Receipt
+					{ width: "150px", targets: 9 },
+					{ width: "120px", targets: 10 },
+					{ width: "120px", targets: 11 }
 				],
 				dom: 'Bfrtip',
 				buttons: [
@@ -2301,6 +2386,15 @@
 			});
 		}
 
+		function viewPaymentReceipt() {
+			const receiptUrl = document.getElementById('editRegPaymentReceiptUrl').value;
+			if (receiptUrl) {
+				window.open(receiptUrl, '_blank');
+			} else {
+				showAlert('No payment receipt available', 'warning');
+			}
+		}
+
 		function editRegistration(registrationId) {
 			const registration = currentData.registrations.find(r => r.id === registrationId);
 			if (!registration) return;
@@ -2312,11 +2406,16 @@
 			document.getElementById('editRegType').value = registration.registrationType;
 			document.getElementById('editRegInstitution').value = registration.institutionName || '';
 			document.getElementById('editRegCountry').value = registration.country || '';
+			document.getElementById('editRegPaperId').value = registration.paperId || '';
+			document.getElementById('editRegTransactionId').value = registration.transactionId || '';
+			document.getElementById('editRegPaymentReceiptUrl').value = registration.uploadPaymentReceipt;
 			document.getElementById('editRegFee').value = registration.regFee;
 			document.getElementById('editRegStatus').value = registration.isPaid.toString();
 
 			new bootstrap.Modal(document.getElementById('editRegistrationModal')).show();
 		}
+
+		// In your frontend JavaScript
 
 		async function updateRegistration() {
 			const formData = {
@@ -2327,24 +2426,40 @@
 				institutionName: document.getElementById('editRegInstitution').value,
 				country: document.getElementById('editRegCountry').value,
 				regFee: document.getElementById('editRegFee').value,
-				isPaid: document.getElementById('editRegStatus').value === 'true'
+				isPaid: document.getElementById('editRegStatus').value === 'true',
+				paperId: document.getElementById('editRegPaperId').value,
+				transactionId: document.getElementById('editRegTransactionId').value,
 			};
 
 			try {
 				showLoading();
 				const id = document.getElementById('editRegId').value;
+				
+				// Update the registration through the admin API
 				const response = await fetch(`${API_BASE}/admin/registrations/${id}`, {
-					method: 'PUT',
-					headers: getAuthHeaders(),
-					body: JSON.stringify(formData)
+				method: 'PUT',
+				headers: getAuthHeaders(),
+				body: JSON.stringify(formData)
 				});
 
+				const result = await response.json();
+				
 				if (response.ok) {
-					showAlert('Registration updated successfully', 'success');
-					bootstrap.Modal.getInstance(document.getElementById('editRegistrationModal')).hide();
-					loadRegistrations();
+				// Check if email was sent and show appropriate message
+				if (result.email) {
+					if (result.email.ok) {
+					showAlert('Registration updated successfully and payment confirmation email sent', 'success');
+					} else {
+					showAlert('Registration updated but email could not be sent: ' + result.email.error, 'warning');
+					}
 				} else {
-					throw new Error('Error updating registration');
+					showAlert('Registration updated successfully', 'success');
+				}
+				
+				bootstrap.Modal.getInstance(document.getElementById('editRegistrationModal')).hide();
+				loadRegistrations();
+				} else {
+				throw new Error(result.message || 'Error updating registration');
 				}
 			} catch (error) {
 				console.error('Error updating registration:', error);
@@ -2353,6 +2468,47 @@
 				hideLoading();
 			}
 		}
+
+		// frontend — improved sendPaymentConfirmationEmail
+		// async function sendPaymentConfirmationEmail(registrationId) {
+		// 	try {
+		// 		const response = await fetch(`${API_BASE}/conference/update-payment`, {
+		// 			method: 'POST',
+		// 			headers: {
+		// 				'Content-Type': 'application/json',
+		// 				'Authorization': `Bearer ${localStorage.getItem('adminToken')}`
+		// 			},
+		// 			body: JSON.stringify({
+		// 				id: registrationId,
+		// 				isPaid: true
+		// 			})
+		// 		});
+
+		// 		const data = await response.json();
+				
+		// 		if (response.ok) {
+		// 			if (data.email && data.email.ok) {
+		// 				console.log('Payment confirmation email sent successfully');
+		// 				showAlert('Payment confirmation email sent successfully', 'success');
+		// 			} else if (data.email && !data.email.ok) {
+		// 				console.warn('Payment updated but email send failed:', data.email.error);
+		// 				showAlert('Payment updated but email could not be sent', 'warning');
+		// 			} else {
+		// 				console.log('Payment status updated but email not attempted');
+		// 			}
+		// 			return true;
+		// 		} else {
+		// 			console.error('Failed to update payment status:', data.message);
+		// 			showAlert('Failed to send payment confirmation: ' + (data.message || 'Unknown error'), 'danger');
+		// 			return false;
+		// 		}
+		// 	} catch (error) {
+		// 		console.error('Error sending payment confirmation email:', error);
+		// 		showAlert('Error sending payment confirmation email', 'danger');
+		// 		return false;
+		// 	}
+		// }
+
 
 		async function deleteRegistration(registrationId) {
 			if (!confirm('Are you sure you want to delete this registration?')) return;
