@@ -8,7 +8,7 @@ _Generated automatically from the uploaded zip (well-known.zip)._
 
 - **Dynamic features:** Forms (registration, sponsors, keynote-speakers, contact) and **Admin/Super Admin** dashboards interact with a remote API.
 
-- **Backend API base:** Endpoints point to `https://https://icmmcs-backend.onrender.com/api`.
+- **Backend API base:** Endpoints point to `https://private.compareunlistedshares.com/icmmcs-backend/`.
 
 
 ## Quick File Tree (depth 2)
@@ -133,23 +133,23 @@ Vendor JS files:
 | File | <title> | API endpoints (inline) | CSS | JS | Inline JS |
 |---|---|---|---:|---:|---:|
 | `about.html` | About | ICMMCS 2025 | - | 11 | 18 | 1 |
-| `admin/adminDashboard.html` | Admin Dashboard | ICMMCS 2025 | http://localhost:5000/api, https://https://icmmcs-backend.onrender.com/api | 3 | 4 | 1 |
-| `admin/index.html` | Admin Login | ICMMCS 2025 | https://https://icmmcs-backend.onrender.com/api | 2 | 2 | 1 |
-| `admin/superAdminDashboard.html` | Super Admin Dashboard | ICMMCS 2025 | https://https://icmmcs-backend.onrender.com/api | 4 | 9 | 1 |
+| `admin/adminDashboard.html` | Admin Dashboard | ICMMCS 2025 | http://localhost:5000/api, https://private.compareunlistedshares.com/icmmcs-backend/ | 3 | 4 | 1 |
+| `admin/index.html` | Admin Login | ICMMCS 2025 | https://private.compareunlistedshares.com/icmmcs-backend/ | 2 | 2 | 1 |
+| `admin/superAdminDashboard.html` | Super Admin Dashboard | ICMMCS 2025 | https://private.compareunlistedshares.com/icmmcs-backend/ | 4 | 9 | 1 |
 | `agenda.html` | Conference Agenda | ICMMCS 2025 | - | 11 | 18 | 1 |
 | `code-of-conduct.html` | Code of Conduct - ICMMCS 2025 | - | 11 | 18 | 1 |
-| `contact.html` | Contact Us | ICMMCS 2025 | https://https://icmmcs-backend.onrender.com/api/contact | 11 | 18 | 1 |
+| `contact.html` | Contact Us | ICMMCS 2025 | https://private.compareunlistedshares.com/icmmcs-backend//contact | 11 | 18 | 1 |
 | `event-policy.html` | Event Policies - ICMMCS 2025 | - | 11 | 18 | 1 |
 | `exhibition.html` | Sponsors | ICMMCS 2025 | - | 11 | 18 | 1 |
 | `faq.html` | FAQ | ICMMCS 2025 | - | 11 | 18 | 0 |
 | `features.html` | Features | ICMMCS 2025 | - | 11 | 18 | 1 |
-| `index.html` | ICMMCS 2025 | https://https://icmmcs-backend.onrender.com/api/contact | 11 | 18 | 1 |
-| `keynote-speaker-register.html` | ICMMCS 2025 | http://localhost:5000/api/keynote-speaker/register, https://https://icmmcs-backend.onrender.com/api/keynote-speaker/register | 11 | 18 | 1 |
-| `paper-review.html` | Paper Review | ICMMCS 2025 | https://https://icmmcs-backend.onrender.com/api/speaker/speakers/${id}`); | 11 | 18 | 1 |
-| `paper.html` | Paper Submission | ICMMCS 2025 | https://https://icmmcs-backend.onrender.com/api/speaker/register | 11 | 18 | 1 |
-| `register.html` | Register | ICMMCS 2025 | https://https://icmmcs-backend.onrender.com/api/conference/register | 11 | 18 | 1 |
+| `index.html` | ICMMCS 2025 | https://private.compareunlistedshares.com/icmmcs-backend//contact | 11 | 18 | 1 |
+| `keynote-speaker-register.html` | ICMMCS 2025 | http://localhost:5000/api/keynote-speaker/register, https://private.compareunlistedshares.com/icmmcs-backend//keynote-speaker/register | 11 | 18 | 1 |
+| `paper-review.html` | Paper Review | ICMMCS 2025 | https://private.compareunlistedshares.com/icmmcs-backend//speaker/speakers/${id}`); | 11 | 18 | 1 |
+| `paper.html` | Paper Submission | ICMMCS 2025 | https://private.compareunlistedshares.com/icmmcs-backend//speaker/register | 11 | 18 | 1 |
+| `register.html` | Register | ICMMCS 2025 | https://private.compareunlistedshares.com/icmmcs-backend//conference/register | 11 | 18 | 1 |
 | `speakers.html` | Our Speakers | ICMMCS 2025 | - | 11 | 18 | 1 |
-| `sponsor-register.html` | Sponsor Register | ICMMCS 2025 | https://https://icmmcs-backend.onrender.com/api/sponsor/register | 11 | 18 | 1 |
+| `sponsor-register.html` | Sponsor Register | ICMMCS 2025 | https://private.compareunlistedshares.com/icmmcs-backend//sponsor/register | 11 | 18 | 1 |
 | `sponsors.html` | Sponsors | ICMMCS 2025 | - | 11 | 18 | 0 |
 
 ## Where to Change What (Most Common Edits)
@@ -221,7 +221,7 @@ Vendor JS files:
 
 ## Configuration & Constants
 
-- Detected `API_BASE` constants: https://https://icmmcs-backend.onrender.com/api
+- Detected `API_BASE` constants: https://private.compareunlistedshares.com/icmmcs-backend/
 
 - Token key in `localStorage`: adminToken
 
