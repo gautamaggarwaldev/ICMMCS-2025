@@ -607,6 +607,7 @@
 							<th style="min-width: 120px;">Paper ID</th>
 							<th style="min-width: 150px;">Transaction ID</th>
 							<th style="min-width: 150px;">Payment Receipt</th>
+							<th style="min-width: 120px;">Joining Mode</th>
 							<th style="min-width: 100px;">Status</th>
 							<th style="min-width: 150px;">Referred By</th>
 							<th style="min-width: 120px;">Date</th>
@@ -1097,6 +1098,16 @@
 									<label for="editRegTransactionId" class="form-label">Transaction ID</label>
 									<input type="text" class="form-control" id="editRegTransactionId">
 								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="mb-3">
+								<label for="editRegJoiningMode" class="form-label">Joining Mode</label>
+								<select class="form-select" id="editRegJoiningMode">
+									<option value="">Select Mode</option>
+									<option value="InPerson">In-Person</option>
+									<option value="Online">Online</option>
+								</select>
 							</div>
 						</div>
 						<div class="row">
@@ -2305,6 +2316,22 @@
 						}
 					},
 					{
+						data: 'conferenceJoiningMode', // or whatever field name you use in your backend
+						title: 'Joining Mode',
+						responsivePriority: 4,
+						className: 'd-none d-lg-table-cell',
+						render: function (data) {
+							if (!data) return '<span class="text-muted">-</span>';
+
+							// Add badges for different joining modes
+							const badgeClass = data.toLowerCase() === 'online' ? 'bg-info' :
+								data.toLowerCase() === 'in-person' ? 'bg-success' :
+									data.toLowerCase() === 'hybrid' ? 'bg-primary' : 'bg-secondary';
+
+							return `<span class="badge ${badgeClass}">${data}</span>`;
+						}
+					},
+					{
 						data: 'referredBy',
 						title: 'Referred By',
 						responsivePriority: 7,
@@ -2362,12 +2389,13 @@
 					{ width: "120px", targets: 3 },
 					{ width: "100px", targets: 4 },
 					{ width: "100px", targets: 5 },
-					{ width: "120px", targets: 6 },  // Paper ID
-					{ width: "150px", targets: 7 },  // Transaction ID
-					{ width: "150px", targets: 8 },  // Payment Receipt
-					{ width: "150px", targets: 9 },
-					{ width: "120px", targets: 10 },
-					{ width: "120px", targets: 11 }
+					{ width: "120px", targets: 6 },
+					{ width: "120px", targets: 7 },  // Paper ID
+					{ width: "150px", targets: 8 },  // Transaction ID
+					{ width: "150px", targets: 9 },  // Payment Receipt
+					{ width: "150px", targets: 10 },
+					{ width: "120px", targets: 11 },
+					{ width: "120px", targets: 12 }
 				],
 				dom: 'Bfrtip',
 				buttons: [
@@ -2409,6 +2437,7 @@
 			document.getElementById('editRegPaperId').value = registration.paperId || '';
 			document.getElementById('editRegTransactionId').value = registration.transactionId || '';
 			document.getElementById('editRegPaymentReceiptUrl').value = registration.uploadPaymentReceipt;
+			document.getElementById('editRegJoiningMode').value = registration.conferenceJoiningMode || '';
 			document.getElementById('editRegFee').value = registration.regFee;
 			document.getElementById('editRegStatus').value = registration.isPaid.toString();
 
@@ -2428,38 +2457,39 @@
 				regFee: document.getElementById('editRegFee').value,
 				isPaid: document.getElementById('editRegStatus').value === 'true',
 				paperId: document.getElementById('editRegPaperId').value,
+				conferenceJoiningMode: document.getElementById('editRegJoiningMode').value,
 				transactionId: document.getElementById('editRegTransactionId').value,
 			};
 
 			try {
 				showLoading();
 				const id = document.getElementById('editRegId').value;
-				
+
 				// Update the registration through the admin API
 				const response = await fetch(`${API_BASE}/admin/registrations/${id}`, {
-				method: 'PUT',
-				headers: getAuthHeaders(),
-				body: JSON.stringify(formData)
+					method: 'PUT',
+					headers: getAuthHeaders(),
+					body: JSON.stringify(formData)
 				});
 
 				const result = await response.json();
-				
+
 				if (response.ok) {
-				// Check if email was sent and show appropriate message
-				if (result.email) {
-					if (result.email.ok) {
-					showAlert('Registration updated successfully and payment confirmation email sent', 'success');
+					// Check if email was sent and show appropriate message
+					if (result.email) {
+						if (result.email.ok) {
+							showAlert('Registration updated successfully and payment confirmation email sent', 'success');
+						} else {
+							showAlert('Registration updated but email could not be sent: ' + result.email.error, 'warning');
+						}
 					} else {
-					showAlert('Registration updated but email could not be sent: ' + result.email.error, 'warning');
+						showAlert('Registration updated successfully', 'success');
 					}
+
+					bootstrap.Modal.getInstance(document.getElementById('editRegistrationModal')).hide();
+					loadRegistrations();
 				} else {
-					showAlert('Registration updated successfully', 'success');
-				}
-				
-				bootstrap.Modal.getInstance(document.getElementById('editRegistrationModal')).hide();
-				loadRegistrations();
-				} else {
-				throw new Error(result.message || 'Error updating registration');
+					throw new Error(result.message || 'Error updating registration');
 				}
 			} catch (error) {
 				console.error('Error updating registration:', error);
@@ -2485,7 +2515,7 @@
 		// 		});
 
 		// 		const data = await response.json();
-				
+
 		// 		if (response.ok) {
 		// 			if (data.email && data.email.ok) {
 		// 				console.log('Payment confirmation email sent successfully');
