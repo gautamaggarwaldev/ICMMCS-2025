@@ -346,8 +346,7 @@
 		.table td {
 			white-space: nowrap;
 			overflow: hidden;
-			text-overflow: ellipsis;
-			max-width: 200px;
+			text-overflow: clip;
 		}
 
 		.table td.text-wrap {
@@ -2915,14 +2914,35 @@
 					<div class="row">
 						<div class="col-md-6">
 							<h6 class="text-primary mb-3">Paper Information</h6>
-							<table class="table table-sm">
-								<tr><td><strong>Paper ID:</strong></td><td>${speaker.paperId || '-'}</td></tr>  <!-- ⬅️ add this -->
-								<tr><td><strong>Paper Title:</strong></td><td>${speaker.paperTitle || '-'}</td></tr>
-								<tr><td><strong>Primary Subject:</strong></td><td>${speaker.primarySubject ? speaker.primarySubject.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : '-'}</td></tr>
-								<tr><td><strong>Keywords:</strong></td><td>${speaker.keywords || '-'}</td></tr>
-								<tr><td><strong>Abstract:</strong></td><td>${speaker.paperAbstract ? speaker.paperAbstract.substring(0, 200) + '...' : '-'}</td></tr>
-								${additionalSubjects.length > 0 ? `<tr><td><strong>Additional Subjects:</strong></td><td>${additionalSubjects.map(s => s.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())).join(', ')}</td></tr>` : ''}
-							</table>
+							<table style="border-collapse:collapse; width:100%; font-family:Arial, sans-serif; font-size:14px; color:#333;">
+  <tr>
+    <td style="border:1px solid #ddd; padding:8px; font-weight:bold; width:200px; vertical-align:top;">Paper ID:</td>
+    <td style="border:1px solid #ddd; padding:8px; vertical-align:top;">${speaker.paperId || '-'}</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #ddd; padding:8px; font-weight:bold; vertical-align:top;">Paper Title:</td>
+    <td style="border:1px solid #ddd; padding:8px; vertical-align:top;">${speaker.paperTitle || '-'}</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #ddd; padding:8px; font-weight:bold; vertical-align:top;">Primary Subject:</td>
+    <td style="border:1px solid #ddd; padding:8px; vertical-align:top;">${speaker.primarySubject ? speaker.primarySubject.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : '-'}</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #ddd; padding:8px; font-weight:bold; vertical-align:top;">Keywords:</td>
+    <td style="border:1px solid #ddd; padding:8px; vertical-align:top;">${speaker.keywords || '-'}</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #ddd; padding:8px; font-weight:bold; vertical-align:top;">Abstract:</td>
+    <td style="border:1px solid #ddd; padding:8px; vertical-align:top; text-align:justify; line-height:1.5; word-break:break-word; white-space:normal;">${speaker.paperAbstract || '-'}</td>
+  </tr>
+  ${additionalSubjects.length > 0 ? `
+  <tr>
+    <td style="border:1px solid #ddd; padding:8px; font-weight:bold; vertical-align:top;">Additional Subjects:</td>
+    <td style="border:1px solid #ddd; padding:8px; vertical-align:top;">${additionalSubjects.map(s => s.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())).join(', ')}</td>
+  </tr>` : ''}
+</table>
+
+
 						</div>
 						<div class="col-md-6">
 							<h6 class="text-primary mb-3">Author Information</h6>
