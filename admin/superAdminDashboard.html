@@ -1238,115 +1238,113 @@
 
 	<!-- Edit Keynote Speaker Modal -->
 	<div class="modal fade" id="editKeynoteSpeakerModal" tabindex="-1">
-		<div class="modal-dialog modal-xl">
-			<div class="modal-content">
-				<div class="modal-header">
-					<h5 class="modal-title"><i class="fas fa-edit me-2"></i>Edit Keynote Speaker</h5>
-					<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-				</div>
-				<div class="modal-body">
-					<form id="editKeynoteSpeakerForm">
-						<input type="hidden" id="editKeynoteSpeakerId">
+	<div class="modal-dialog modal-xl">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title"><i class="fas fa-edit me-2"></i>Edit Keynote Speaker</h5>
+				<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body">
+				<form id="editKeynoteSpeakerForm">
+					<input type="hidden" id="editKeynoteSpeakerId">
 
-						<!-- Personal Information -->
-						<h6 class="text-primary mb-3"><i class="fas fa-user me-2"></i>Personal Information</h6>
-						<div class="row">
-							<div class="col-md-6">
-								<div class="mb-3">
-									<label for="editKeynoteSpeakerName" class="form-label">Full Name *</label>
-									<input type="text" class="form-control" id="editKeynoteSpeakerName" required>
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="mb-3">
-									<label for="editKeynoteSpeakerEmail" class="form-label">Email *</label>
-									<input type="email" class="form-control" id="editKeynoteSpeakerEmail" required>
-								</div>
+					<!-- Personal Information -->
+					<h6 class="text-primary mb-3"><i class="fas fa-user me-2"></i>Personal Information</h6>
+					<div class="row">
+						<div class="col-md-6">
+							<div class="mb-3">
+								<label for="editKeynoteSpeakerName" class="form-label">Full Name *</label>
+								<input type="text" class="form-control" id="editKeynoteSpeakerName" readonly>
 							</div>
 						</div>
-						<div class="row">
-							<div class="col-md-6">
-								<div class="mb-3">
-									<label for="editKeynoteSpeakerPhone" class="form-label">Phone</label>
-									<input type="text" class="form-control" id="editKeynoteSpeakerPhone">
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="mb-3">
-									<label for="editKeynoteSpeakerCountry" class="form-label">Country</label>
-									<input type="text" class="form-control" id="editKeynoteSpeakerCountry">
-								</div>
+						<div class="col-md-6">
+							<div class="mb-3">
+								<label for="editKeynoteSpeakerEmail" class="form-label">Email *</label>
+								<input type="email" class="form-control" id="editKeynoteSpeakerEmail" readonly>
 							</div>
 						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-6">
+							<div class="mb-3">
+								<label for="editKeynoteSpeakerPhone" class="form-label">Phone</label>
+								<input type="text" class="form-control" id="editKeynoteSpeakerPhone" readonly>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="mb-3">
+								<label for="editKeynoteSpeakerCountry" class="form-label">Country</label>
+								<input type="text" class="form-control" id="editKeynoteSpeakerCountry" readonly>
+							</div>
+						</div>
+					</div>
 
-						<!-- Professional Information -->
-						<h6 class="text-primary mb-3 mt-4"><i class="fas fa-briefcase me-2"></i>Professional Information
-						</h6>
-						<div class="row">
-							<div class="col-md-6">
-								<div class="mb-3">
-									<label for="editKeynoteSpeakerDesignation" class="form-label">Designation</label>
-									<input type="text" class="form-control" id="editKeynoteSpeakerDesignation">
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="mb-3">
-									<label for="editKeynoteSpeakerInstitution" class="form-label">Institution</label>
-									<input type="text" class="form-control" id="editKeynoteSpeakerInstitution">
-								</div>
+					<!-- Professional Information -->
+					<h6 class="text-primary mb-3 mt-4"><i class="fas fa-briefcase me-2"></i>Professional Information</h6>
+					<div class="row">
+						<div class="col-md-6">
+							<div class="mb-3">
+								<label for="editKeynoteSpeakerDesignation" class="form-label">Designation</label>
+								<input type="text" class="form-control" id="editKeynoteSpeakerDesignation" readonly>
 							</div>
 						</div>
-						<div class="row">
-							<div class="col-md-6">
-								<div class="mb-3">
-									<label for="editKeynoteSpeakerExperience" class="form-label">Experience
-										Years</label>
-									<input type="number" class="form-control" id="editKeynoteSpeakerExperience">
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="mb-3">
-									<label for="editKeynoteSpeakerSpecialization"
-										class="form-label">Specialization</label>
-									<input type="text" class="form-control" id="editKeynoteSpeakerSpecialization">
-								</div>
+						<div class="col-md-6">
+							<div class="mb-3">
+								<label for="editKeynoteSpeakerInstitution" class="form-label">Institution</label>
+								<input type="text" class="form-control" id="editKeynoteSpeakerInstitution" readonly>
 							</div>
 						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-6">
+							<div class="mb-3">
+								<label for="editKeynoteSpeakerExperience" class="form-label">Experience Years</label>
+								<input type="number" class="form-control" id="editKeynoteSpeakerExperience" readonly>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="mb-3">
+								<label for="editKeynoteSpeakerSpecialization" class="form-label">Specialization</label>
+								<input type="text" class="form-control" id="editKeynoteSpeakerSpecialization" readonly>
+							</div>
+						</div>
+					</div>
 
-						<!-- Keynote Details -->
-						<h6 class="text-primary mb-3 mt-4"><i class="fas fa-microphone me-2"></i>Keynote Details</h6>
-						<div class="mb-3">
-							<label for="editKeynoteSpeakerTitle" class="form-label">Keynote Title</label>
-							<input type="text" class="form-control" id="editKeynoteSpeakerTitle">
-						</div>
-						<div class="mb-3">
-							<label for="editKeynoteSpeakerAbstract" class="form-label">Abstract</label>
-							<textarea class="form-control" id="editKeynoteSpeakerAbstract" rows="4"></textarea>
-						</div>
+					<!-- Keynote Details -->
+					<h6 class="text-primary mb-3 mt-4"><i class="fas fa-microphone me-2"></i>Keynote Details</h6>
+					<div class="mb-3">
+						<label for="editKeynoteSpeakerTitle" class="form-label">Keynote Title</label>
+						<input type="text" class="form-control" id="editKeynoteSpeakerTitle" readonly>
+					</div>
+					<div class="mb-3">
+						<label for="editKeynoteSpeakerAbstract" class="form-label">Abstract</label>
+						<textarea class="form-control" id="editKeynoteSpeakerAbstract" rows="4" readonly></textarea>
+					</div>
 
-						<!-- Status -->
-						<h6 class="text-primary mb-3 mt-4"><i class="fas fa-flag me-2"></i>Status</h6>
-						<div class="mb-3">
-							<label for="editKeynoteSpeakerStatus" class="form-label">Status</label>
-							<select class="form-control" id="editKeynoteSpeakerStatus">
-								<option value="PENDING">Pending</option>
-								<option value="UNDER_REVIEW">Under Review</option>
-								<option value="APPROVED">Approved</option>
-								<option value="REJECTED">Rejected</option>
-								<option value="CONFIRMED">Confirmed</option>
-							</select>
-						</div>
-					</form>
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-					<button type="button" class="btn btn-primary-custom" onclick="updateKeynoteSpeaker()">
-						<i class="fas fa-save me-2"></i>Save Changes
-					</button>
-				</div>
+					<!-- Status -->
+					<h6 class="text-primary mb-3 mt-4"><i class="fas fa-flag me-2"></i>Status</h6>
+					<div class="mb-3">
+						<label for="editKeynoteSpeakerStatus" class="form-label">Status</label>
+						<select class="form-control" id="editKeynoteSpeakerStatus">
+							<option value="PENDING">Pending</option>
+							<option value="UNDER_REVIEW">Under Review</option>
+							<option value="APPROVED">Approved</option>
+							<option value="REJECTED">Rejected</option>
+							<option value="CONFIRMED">Confirmed</option>
+						</select>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-primary-custom" onclick="updateKeynoteSpeaker()">
+					<i class="fas fa-save me-2"></i>Save Changes
+				</button>
 			</div>
 		</div>
 	</div>
+</div>
+
 
 	<!-- Edit Sponsor Modal -->
 	<div class="modal fade" id="editSponsorModal" tabindex="-1">
