@@ -2922,6 +2922,10 @@
     <td style="border:1px solid #ddd; padding:8px; vertical-align:top;">${speaker.paperTitle || '-'}</td>
   </tr>
   <tr>
+    <td style="border:1px solid #ddd; padding:8px; font-weight:bold; vertical-align:top;">Paper Subtitle:</td>
+    <td style="border:1px solid #ddd; padding:8px; vertical-align:top;">${speaker.subtitle || '-'}</td>
+  </tr>
+  <tr>
     <td style="border:1px solid #ddd; padding:8px; font-weight:bold; vertical-align:top;">Primary Subject:</td>
     <td style="border:1px solid #ddd; padding:8px; vertical-align:top;">${speaker.primarySubject ? speaker.primarySubject.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) : '-'}</td>
   </tr>
@@ -2949,6 +2953,16 @@
 								<tr><td><strong>Email:</strong></td><td><a href="mailto:${speaker.email}">${speaker.email || '-'}</a></td></tr>
 								<tr><td><strong>Phone:</strong></td><td>${speaker.phone || '-'}</td></tr>
 								<tr><td><strong>Institution:</strong></td><td>${speaker.institutionName || '-'}</td></tr>
+								<tr><td><strong>Institution Address:</strong></td><td>${speaker.institutionAddress || '-'}</td></tr>
+								<tr><td><strong>Affiliated University:</strong></td><td>${speaker.affiliation || '-'}</td></tr>
+								<tr>
+									<td><strong>Author Biography:</strong></td>
+									<td style="max-width:400px; max-height:150px; white-space:normal; word-wrap:break-word; overflow:auto; line-height:1.5; text-align:justify;">
+										${speaker.authorBiography || '-'}
+									</td>
+								</tr>
+
+
 								<tr><td><strong>Country:</strong></td><td>${speaker.country || '-'}</td></tr>
 								<tr><td><strong>ORCID ID:</strong></td><td>${speaker.orcidId || '-'}</td></tr>
 								<tr><td><strong>Corresponding Author:</strong></td><td>${speaker.isCorrespondingAuthor ? 'Yes' : 'No'}</td></tr>
@@ -2996,6 +3010,8 @@
 							<table class="table table-sm">
 								<tr><td><strong>Paper File:</strong></td><td>${speaker.paperFileUrl ? `<a href="${speaker.paperFileUrl}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="fas fa-file-pdf"></i> View</a>` : 'Not uploaded'}</td></tr>
 								<tr><td><strong>Supplementary Files:</strong></td><td>${speaker.supplementaryFileUrl ? `<a href="${speaker.supplementaryFileUrl}" target="_blank" class="btn btn-sm btn-outline-info"><i class="fas fa-file-archive"></i> View</a>` : 'Not uploaded'}</td></tr>
+								<tr><td><strong>DOCX Paper File:</strong></td><td>${speaker.paperDocxUrl ? `<a href="${speaker.paperDocxUrl}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="fas fa-file-word"></i> View DOCX</a>` : 'Not uploaded'}</td></tr>
+								<tr><td><strong>ZIP Folder (Images/Figures):</strong></td><td>${speaker.zipFolderUrl ? `<a href="${speaker.zipFolderUrl}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fas fa-file-archive"></i> View ZIP</a>` : 'Not uploaded'}</td></tr>
 								<tr><td><strong>Source Code:</strong></td><td>${speaker.sourceCodeFileUrl ? `<a href="${speaker.sourceCodeFileUrl}" target="_blank" class="btn btn-sm btn-outline-success"><i class="fas fa-code"></i> View</a>` : 'Not uploaded'}</td></tr>
 							</table>
 						</div>

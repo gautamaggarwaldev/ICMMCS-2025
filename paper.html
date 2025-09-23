@@ -1043,6 +1043,14 @@ Majan University College for a transformative conference exploring the latest a
 										research</small>
 								</div>
 								<div class="mb-3">
+									<label for="subtitle" class="form-label">Paper Sub-Title*</label>
+									<input type="text" class="form-control" id="subtitle"
+										placeholder="Enter the full sub-title of your paper" required>
+									<small class="form-text text-muted">Use a clear, descriptive sub-title that accurately
+										reflects your
+										research</small>
+								</div>
+								<div class="mb-3">
 									<label for="paperAbstract" class="form-label">Abstract*</label>
 									<textarea class="form-control" id="paperAbstract" rows="8"
 										placeholder="Provide a comprehensive summary of your paper including: background, objectives, methodology, results, and conclusions (250-500 words)"
@@ -1091,9 +1099,28 @@ Majan University College for a transformative conference exploring the latest a
 										<div class="row">
 											<div class="col-md-6 mb-3">
 												<label for="authorInstitution"
-													class="form-label">Institution/Affiliation*</label>
+													class="form-label">Institution Name*</label>
 												<input type="text" class="form-control" id="authorInstitution"
 													placeholder="Enter your institution or organization" required>
+											</div>
+											<div class="col-md-6 mb-3">
+												<label for="authorInstitutionaddress"
+													class="form-label">Institution Address*</label>
+												<input type="text" class="form-control" id="authorInstitutionaddress"
+													placeholder="Enter your institution address" required>
+											</div>
+											<div class="col-md-6 mb-3">
+												<label for="affiliation"
+													class="form-label">Affiliated University*</label>
+												<input type="text" class="form-control" id="affiliation"
+													placeholder="Enter your affiliation" required>
+											</div>
+											<div class="mb-3">
+												<label for="authorBiography" class="form-label">Author Biography (50-200 words)*</label>
+												<textarea class="form-control" id="authorBiography" rows="4" 
+													placeholder="Write your biography (50-200 words)" required></textarea>
+												<small class="form-text text-muted">Word count: <span id="biographyWordCount">0</span>/200 | 
+													<span id="biographyStatus">Please enter your biography</span></small>
 											</div>
 											<div class="col-md-6 mb-3">
 												<label for="authorCountry" class="form-label">Country*</label>
@@ -1461,43 +1488,39 @@ Majan University College for a transformative conference exploring the latest a
 							</div>
 
 							<!-- File Upload Section -->
+							<!-- File Upload Section -->
 							<div class="mb-4">
-								<h4 class="text-teal mb-3"
-									style="border-bottom: 2px solid #019087; padding-bottom: 8px;">
+								<h4 class="text-teal mb-3" style="border-bottom: 2px solid #019087; padding-bottom: 8px;">
 									<i class="fa-solid fa-upload me-2"></i>File Upload
 								</h4>
 								<div class="mb-3">
-									<label for="paperFile" class="form-label">Paper File (PDF/DOCX/LaTeX)*</label>
-									<input type="file" accept=".pdf,.docx,.doc,.tex" id="paperFile" class="form-control"
-										required />
-									<small class="form-text text-muted">Upload your paper in PDF, DOCX, or LaTeX format
-										(max 10MB). Ensure
-										the paper is properly formatted and includes all sections.</small>
+									<label for="paperFile" class="form-label">Paper File (PDF Only)*</label>
+									<input type="file" accept=".pdf" id="paperFile" class="form-control" required />
+									<small class="form-text text-muted">Upload your paper in PDF format only (max 10MB). Ensure the paper is properly formatted and includes all sections.</small>
 								</div>
 								<div class="mb-3">
-									<label for="supplementaryFile" class="form-label">Supplementary Material
-										(Optional)</label>
-									<input type="file" accept=".pdf,.zip,.rar,.doc,.docx" id="supplementaryFile"
-										class="form-control" />
-									<small class="form-text text-muted">Additional data, code, appendices, or extended
-										results (max 10MB).
-										This will be made available to reviewers.</small>
+									<label for="paperDocxFile" class="form-label">Paper File (Docx Only)*</label>
+									<input type="file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" id="paperDocxFile" class="form-control" required />
+									<small class="form-text text-muted">Upload your paper in DOCX format only (max 10MB). Ensure the paper is properly formatted and includes all sections.</small>
 								</div>
 								<div class="mb-3">
-									<label for="sourceCodeFile" class="form-label">Source Code / Reproducibility
-										Artifacts
-										(Optional)</label>
-									<input type="file" accept=".zip,.rar,.tar.gz,.py,.java,.cpp,.c,.js,.html,.css"
-										id="sourceCodeFile" class="form-control" />
-									<small class="form-text text-muted">Source code, datasets, or reproducibility
-										materials. This helps
-										reviewers verify your results and promotes open science.</small>
+									<label for="zipFolderFile" class="form-label">Upload ZIP Folder*</label>
+									<input type="file" accept=".zip,application/zip,application/x-zip-compressed" id="zipFolderFile" class="form-control" required />
+									<small class="form-text text-muted">Zip folder containing all images or figures used in the paper (max 10MB).</small>
+								</div>
+								<div class="mb-3">
+									<label for="supplementaryFile" class="form-label">Supplementary Material (Optional)</label>
+									<input type="file" accept=".pdf,.zip,.rar,.doc,.docx,.txt,.xlsx,.xls" id="supplementaryFile" class="form-control" />
+									<small class="form-text text-muted">Additional data, code, appendices, or extended results (max 10MB). This will be made available to reviewers.</small>
+								</div>
+								<div class="mb-3">
+									<label for="sourceCodeFile" class="form-label">Source Code / Reproducibility Artifacts (Optional)</label>
+									<input type="file" accept=".zip,.rar,.tar.gz,.py,.java,.cpp,.c,.js,.html,.css,.txt,.csv,.json" id="sourceCodeFile" class="form-control" />
+									<small class="form-text text-muted">Source code, datasets, or reproducibility materials. This helps reviewers verify your results and promotes open science.</small>
 								</div>
 								<div class="alert alert-info">
 									<i class="fa-solid fa-info-circle me-2"></i>
-									<strong>File Requirements:</strong> All files should be properly named and
-									virus-free. Large files may
-									take longer to upload.
+									<strong>File Requirements:</strong> All files should be properly named and virus-free. Large files may take longer to upload.
 								</div>
 							</div>
 
@@ -1724,8 +1747,10 @@ Majan University College for a transformative conference exploring the latest a
 								<h6><i class="fa-solid fa-info-circle me-2"></i>Submission Tips:</h6>
 								<ul class="mb-0" style="font-size: 0.9rem;">
 									<li>Ensure all required fields (marked with *) are completed</li>
-									<li>Paper file must be in PDF, DOCX, or LaTeX format (max 10MB)</li>
+									<li>Paper file must be in PDF, DOCX(max 10MB)</li>
+									<li>Zip folder upto max 10MB only</li>
 									<li>Abstract should be between 50-500 words</li>
+									<li>Author Biography should be between 50-200 words</li>
 									<li>Use a stable internet connection for file uploads</li>
 									<li>If you encounter issues, try refreshing the page and resubmitting</li>
 									<li>For technical support, contact: <a
@@ -1773,14 +1798,14 @@ Majan University College for a transformative conference exploring the latest a
 					<div class="venue-details">
 						<div class="d-flex align-items-center mb-3">
 							<i class="bi bi-geo-alt-fill me-3"></i>
-							<h4 class="mb-0">Majan University College, Muscat, Oman</h4>
+							<h4 class="mb-0">Majan University College, Muscat, Oman</h4>
 						</div>
 						<div class="d-flex align-items-center mb-3">
 							<i class="bi bi-building me-3"></i>
 							<h5 class="mb-0">Organized by: Traveon</h5>
 						</div>
 						<div class="mt-4">
-							<a href="https://www.google.com/maps/place/Majan+University+College/@23.5900001,58.3900001,15z/data=!4m6!3m5!1s0x3e8f900000000000:0x7176092047777777!8m2!3d23.5900001!4d58.3900001!16s%2Fg%2F11c40000000000000000000000000000?entry=ttu&g_ep=EgoyMDI1MDIxMi4wIKXMDSoASAFQAw%3D%3D"
+							<a href="https://maps.app.goo.gl/MLPiEK5gGgT9vawN6"
 								target="_blank" class="btn btn-light">View Location on Map</a>
 
 						</div>
@@ -2240,6 +2265,9 @@ Majan University College for a transformative conference exploring the latest a
 			const abstractTextarea = document.getElementById('paperAbstract');
 			const wordCountSpan = document.getElementById('abstractWordCount');
 			const abstractStatusSpan = document.getElementById('abstractStatus');
+			const biographyTextarea = document.getElementById('authorBiography');
+			const biographyWordCountSpan = document.getElementById('biographyWordCount');
+			const biographyStatusSpan = document.getElementById('biographyStatus');
 
 			if (abstractTextarea && wordCountSpan && abstractStatusSpan) {
 				abstractTextarea.addEventListener('input', function () {
@@ -2267,6 +2295,33 @@ Majan University College for a transformative conference exploring the latest a
 						wordCountSpan.style.color = '#dc3545';
 						abstractStatusSpan.textContent = `Too long (maximum 500 words)`;
 						abstractStatusSpan.style.color = '#dc3545';
+					}
+				});
+			}
+
+			// Add this to the initializeForm() function
+			if (biographyTextarea && biographyWordCountSpan && biographyStatusSpan) {
+				biographyTextarea.addEventListener('input', function () {
+					const words = this.value.trim().split(/\s+/).filter(word => word.length > 0);
+					const wordCount = words.length;
+					biographyWordCountSpan.textContent = wordCount;
+
+					if (wordCount === 0) {
+						biographyWordCountSpan.style.color = '#6c757d';
+						biographyStatusSpan.textContent = 'Please enter your biography';
+						biographyStatusSpan.style.color = '#6c757d';
+					} else if (wordCount < 50) {
+						biographyWordCountSpan.style.color = '#dc3545';
+						biographyStatusSpan.textContent = `Too short (minimum 50 words)`;
+						biographyStatusSpan.style.color = '#dc3545';
+					} else if (wordCount <= 200) {
+						biographyWordCountSpan.style.color = '#28a745';
+						biographyStatusSpan.textContent = `Good length`;
+						biographyStatusSpan.style.color = '#28a745';
+					} else {
+						biographyWordCountSpan.style.color = '#dc3545';
+						biographyStatusSpan.textContent = `Too long (maximum 200 words)`;
+						biographyStatusSpan.style.color = '#dc3545';
 					}
 				});
 			}
@@ -2829,9 +2884,13 @@ Majan University College for a transformative conference exploring the latest a
 					'email': 'authorEmail',
 					'phone': 'phone',
 					'institutionName': 'authorInstitution',
+					'institutionAddress': 'authorInstitutionaddress',
+					'affiliatedUniversity': 'affiliation',
+					'authorBiography': 'authorBiography',
 					'country': 'authorCountry',
 					'orcidId': 'authorOrcid',
 					'paperTitle': 'paperTitle',
+					'subtitle': 'subtitle',
 					'paperAbstract': 'paperAbstract',
 					'keywords': 'keywords',
 					'primarySubject': 'primarySubject',
@@ -3010,32 +3069,67 @@ Majan University College for a transformative conference exploring the latest a
 		// Function to validate file uploads
 		function validateFileUploads() {
 			const paperFile = document.getElementById('paperFile');
+			const paperDocxFile = document.getElementById('paperDocxFile');
+    		const zipFolderFile = document.getElementById('zipFolderFile');
 			const supplementaryFile = document.getElementById('supplementaryFile');
 			const sourceCodeFile = document.getElementById('sourceCodeFile');
 
 			// Check if paper file is uploaded
 			if (!paperFile.files[0]) {
-				showModal('File Upload Error', 'Please upload your paper file (PDF, DOCX, or LaTeX format).', 'error');
+				showModal('File Upload Error', 'Please upload your paper file (PDF format).', 'error');
+				return false;
+			}
+			if (!paperDocxFile.files[0]) {
+				showModal('File Upload Error', 'Please upload your paper file (DOCX format).', 'error');
+				return false;
+			}
+			if (!zipFolderFile.files[0]) {
+				showModal('File Upload Error', 'Please upload the ZIP folder containing images/figures.', 'error');
 				return false;
 			}
 
 			// Validate paper file size (10MB limit)
 			const maxSize = 10 * 1024 * 1024; // 10MB in bytes
 			if (paperFile.files[0].size > maxSize) {
-				showModal('File Size Error', 'Paper file size must be less than 10MB. Please compress your file and try again.', 'error');
+				showModal('File Size Error', 'PDF paper file size must be less than 10MB. Please compress your file and try again.', 'error');
+				return false;
+			}
+
+			if (paperDocxFile.files[0].size > maxSize) {
+				showModal('File Size Error', 'DOCX paper file size must be less than 10MB. Please compress your file and try again.', 'error');
+				return false;
+			}
+
+			if (zipFolderFile.files[0].size > maxSize) {
+				showModal('File Size Error', 'ZIP folder size must be less than 10MB. Please compress your files and try again.', 'error');
 				return false;
 			}
 
 			// Validate paper file type
-			const allowedTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword', 'text/plain'];
-			if (!allowedTypes.includes(paperFile.files[0].type) && !paperFile.files[0].name.endsWith('.tex')) {
-				showModal('File Type Error', 'Paper file must be in PDF, DOCX, DOC, or LaTeX format.', 'error');
-				return false;
-			}
+			    const allowedPdfTypes = ['application/pdf'];
+				if (!allowedPdfTypes.includes(paperFile.files[0].type)) {
+					showModal('File Type Error', 'Paper file must be in PDF format.', 'error');
+					return false;
+				}
+
+				
+				// Validate DOCX file type
+				const allowedDocxTypes = ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/msword'];
+				if (!allowedDocxTypes.includes(paperDocxFile.files[0].type) && !paperDocxFile.files[0].name.toLowerCase().endsWith('.docx')) {
+					showModal('File Type Error', 'Paper file must be in DOCX format.', 'error');
+					return false;
+				}
+
+				// Validate ZIP file type
+				const allowedZipTypes = ['application/zip', 'application/x-zip-compressed'];
+				if (!allowedZipTypes.includes(zipFolderFile.files[0].type) && !zipFolderFile.files[0].name.toLowerCase().endsWith('.zip')) {
+					showModal('File Type Error', 'Images/figures must be uploaded as a ZIP folder.', 'error');
+					return false;
+				}
 
 			// Validate supplementary file if uploaded
 			if (supplementaryFile.files[0]) {
-				if (supplementaryFile.files[0].size > 10 * 1024 * 1024) { // 10MB limit
+				if (supplementaryFile.files[0].size > maxSize) {
 					showModal('File Size Error', 'Supplementary file size must be less than 10MB. Please compress your file and try again.', 'error');
 					return false;
 				}
@@ -3043,7 +3137,7 @@ Majan University College for a transformative conference exploring the latest a
 
 			// Validate source code file if uploaded
 			if (sourceCodeFile.files[0]) {
-				if (sourceCodeFile.files[0].size > 10 * 1024 * 1024) { // 10MB limit
+				if (sourceCodeFile.files[0].size > maxSize) {
 					showModal('File Size Error', 'Source code file size must be less than 10MB. Please compress your file and try again.', 'error');
 					return false;
 				}
@@ -3122,6 +3216,12 @@ Majan University College for a transformative conference exploring the latest a
 			const phone = document.getElementById('phone');
 			const message = document.getElementById('message');
 			const referralCode = document.getElementById('referralCode');
+			const subtitle = document.getElementById('subtitle');
+			const authorBiography = document.getElementById('authorBiography');
+			const authorInstitutionAddress = document.getElementById('authorInstitutionaddress');
+			const affiliation = document.getElementById('affiliation');
+			const paperDocxFile = document.getElementById('paperDocxFile');
+			const zipFolderFile = document.getElementById('zipFolderFile');
 
 			// Validate required fields
 			if (!paperTitle.value.trim()) {
@@ -3212,6 +3312,56 @@ Majan University College for a transformative conference exploring the latest a
 
 			if (!agreePublication.checked) {
 				showModal('Validation Error', 'You must agree to the publication terms.', 'error');
+				return;
+			}
+
+			// Add these validation checks after the existing validations
+
+
+			// Validate subtitle
+			if (!subtitle.value.trim()) {
+				showModal('Validation Error', 'Please enter the paper sub-title.', 'error');
+				return;
+			}
+
+			// Validate author biography
+			if (!authorBiography.value.trim()) {
+				showModal('Validation Error', 'Please enter the author biography.', 'error');
+				return;
+			}
+
+			// Validate biography word count (50-200 words)
+			const biographyWords = authorBiography.value.trim().split(/\s+/).filter(word => word.length > 0);
+			if (biographyWords.length < 50) {
+				showModal('Validation Error', 'Author biography must be at least 50 words long.', 'error');
+				return;
+			}
+			if (biographyWords.length > 200) {
+				showModal('Validation Error', 'Author biography must not exceed 200 words.', 'error');
+				return;
+			}
+
+			// Validate institution address
+			if (!authorInstitutionAddress.value.trim()) {
+				showModal('Validation Error', 'Please enter the institution address.', 'error');
+				return;
+			}
+
+			// Validate affiliated university
+			if (!affiliation.value.trim()) {
+				showModal('Validation Error', 'Please enter the affiliated university.', 'error');
+				return;
+			}
+
+			// Validate DOCX file upload
+			if (!paperDocxFile.files[0]) {
+				showModal('Validation Error', 'Please upload your paper file in DOCX format.', 'error');
+				return;
+			}
+
+			// Validate ZIP folder upload
+			if (!zipFolderFile.files[0]) {
+				showModal('Validation Error', 'Please upload the ZIP folder containing images/figures.', 'error');
 				return;
 			}
 
@@ -3309,10 +3459,19 @@ Majan University College for a transformative conference exploring the latest a
 			formData.append('primarySubject', primarySubject.value);
 			formData.append('phone', phone.value);
 			formData.append('message', message.value);
-
+			formData.append('subtitle', subtitle.value);
+			formData.append('authorBiography', authorBiography.value);
+			formData.append('institutionAddress', authorInstitutionAddress.value);
+			formData.append('affiliatedUniversity', affiliation.value);
 			// Add files
 			if (paperFile.files[0]) {
 				formData.append('paperFile', paperFile.files[0]);
+			}
+			if (paperDocxFile.files[0]) {
+				formData.append('paperDocxFile', paperDocxFile.files[0]);
+			}
+			if (zipFolderFile.files[0]) {
+				formData.append('zipFolderFile', zipFolderFile.files[0]);
 			}
 			if (supplementaryFile.files[0]) {
 				formData.append('supplementaryFile', supplementaryFile.files[0]);
@@ -3472,6 +3631,12 @@ Majan University College for a transformative conference exploring the latest a
 					document.getElementById('abstractStatus').textContent = 'Please enter your abstract';
 					document.getElementById('abstractWordCount').style.color = '#6c757d';
 					document.getElementById('abstractStatus').style.color = '#6c757d';
+
+					// Reset biography word count and status
+					document.getElementById('biographyWordCount').textContent = '0';
+					document.getElementById('biographyStatus').textContent = 'Please enter your biography';
+					document.getElementById('biographyWordCount').style.color = '#6c757d';
+					document.getElementById('biographyStatus').style.color = '#6c757d';
 
 					// Hide conditional fields
 					document.getElementById('preprintDetails').style.display = 'none';
